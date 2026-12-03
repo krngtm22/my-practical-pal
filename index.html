@@ -1,0 +1,3360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>My Practical Pal — Karan Gautam, PGT Physics</title>
+  <meta name="description" content="My Practical Pal — CBSE Physics Lab Submission, Practical Syllabus & Live Classroom Tracker by Karan Gautam, PGT Physics." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="My Practical Pal" />
+
+  <!-- PWA App Icon & Inline Web App Manifest -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%23312e81'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='40' fill='none' stroke='%2338bdf8' stroke-width='4' stroke-dasharray='12 6'/%3E%3Cellipse cx='64' cy='64' rx='44' ry='16' transform='rotate(30 64 64)' fill='none' stroke='%23818cf8' stroke-width='4'/%3E%3Cellipse cx='64' cy='64' rx='44' ry='16' transform='rotate(-30 64 64)' fill='none' stroke='%2334d399' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='9' fill='%23f8fafc'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Cellipse cx='64' cy='64' rx='44' ry='16' transform='rotate(30 64 64)' fill='none' stroke='%23818cf8' stroke-width='5'/%3E%3Cellipse cx='64' cy='64' rx='44' ry='16' transform='rotate(-30 64 64)' fill='none' stroke='%2334d399' stroke-width='5'/%3E%3Ccircle cx='64' cy='64' r='10' fill='%23f8fafc'/%3E%3C/svg%3E" />
+  <link rel="manifest" id="pwa-manifest-link" href="data:application/manifest+json,%7B%22name%22%3A%22My%20Practical%20Pal%22%2C%22short_name%22%3A%22PracticalPal%22%2C%22description%22%3A%22CBSE%20Physics%20Lab%20%26%20Practical%20Submission%20Portal%20by%20Karan%20Gautam%2C%20PGT%20Physics%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22orientation%22%3A%22portrait-primary%22%7D" />
+
+  <!-- Fonts & Tailwind CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .hero-lab-bg {
+      background: linear-gradient(135deg, #090d1a 0%, #0f172a 45%, #1e1b4b 100%);
+      position: relative;
+    }
+    .hero-lab-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(99, 102, 241, 0.22) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Print Center Styles */
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .no-print, #app-root { display: none !important; }
+      #print-area {
+        display: block !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      @page { margin: 12mm; }
+      table { page-break-inside: auto; border-collapse: collapse; width: 100%; }
+      tr { page-break-inside: avoid; page-break-after: auto; }
+      thead { display: table-header-group; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-600 selection:text-white">
+
+  <!-- Main Application Root -->
+  <div id="app-root" class="min-h-screen flex flex-col"></div>
+
+  <!-- Dedicated Print Container -->
+  <div id="print-area" class="hidden bg-white text-black p-6"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="no-print fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Firebase v10 Modular SDKs & Complete Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, onSnapshot, enableIndexedDbPersistence
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getStorage, ref as storageRef, uploadBytes, getDownloadURL
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+    // =========================================================================
+    // 1. EMBEDDED FIREBASE CONFIGURATION (my-project-pal-fc093)
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBTKTIrIjVOjJqSwxu1gVtxbu8QlFZsQXk",
+      authDomain: "my-project-pal-fc093.firebaseapp.com",
+      projectId: "my-project-pal-fc093",
+      storageBucket: "my-project-pal-fc093.firebasestorage.app",
+      messagingSenderId: "364411449696",
+      appId: "1:364411449696:web:9b2d514a566e781833ee05",
+      measurementId: "G-D6DPCWYGPR"
+    };
+
+    const firebaseApp = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(firebaseApp);
+    const db = getFirestore(firebaseApp);
+    let storage = null;
+    try {
+      storage = getStorage(firebaseApp);
+    } catch (_) {
+      storage = null;
+    }
+
+    // Enable offline IndexedDB persistence for seamless mobile/Android usage
+    enableIndexedDbPersistence(db).catch(() => {});
+
+    // =========================================================================
+    // 2. PWA MANIFEST & SERVICE WORKER SETUP
+    // =========================================================================
+    (function setupPWA() {
+      try {
+        const iconSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%230f172a'/><ellipse cx='256' cy='256' rx='176' ry='64' transform='rotate(30 256 256)' fill='none' stroke='%23818cf8' stroke-width='18'/><ellipse cx='256' cy='256' rx='176' ry='64' transform='rotate(-30 256 256)' fill='none' stroke='%2334d399' stroke-width='18'/><circle cx='256' cy='256' r='36' fill='%23f8fafc'/></svg>`;
+        const manifestObj = {
+          name: "My Practical Pal",
+          short_name: "PracticalPal",
+          description: "CBSE Physics Lab & Practical Submission Portal by Karan Gautam, PGT Physics",
+          start_url: window.location.href,
+          display: "standalone",
+          background_color: "#0f172a",
+          theme_color: "#0f172a",
+          icons: [
+            {
+              src: "data:image/svg+xml," + iconSvg,
+              sizes: "512x512",
+              type: "image/svg+xml",
+              purpose: "any maskable"
+            }
+          ]
+        };
+        const manifestLink = document.getElementById("pwa-manifest-link");
+        if (manifestLink) {
+          manifestLink.setAttribute("href", "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifestObj)));
+        }
+
+        if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
+          const swCode = `
+            self.addEventListener('install', () => self.skipWaiting());
+            self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+            self.addEventListener('fetch', (e) => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+            });
+          `;
+          const blob = new Blob([swCode], { type: "application/javascript" });
+          navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+        }
+      } catch (_) {}
+    })();
+
+    // =========================================================================
+    // 3. SAMPLE CBSE PHYSICS PDF GENERATOR & SYLLABUS PRESETS
+    // =========================================================================
+    function generateSamplePhysicsPDFDataUrl(title, aim, apparatus) {
+      const sanitize = (str) => String(str || "")
+        .replace(/[^\x20-\x7E]/g, " ")
+        .replace(/\\/g, "\\\\")
+        .replace(/\(/g, "\\(")
+        .replace(/\)/g, "\\)")
+        .slice(0, 82);
+
+      const lines = [
+        "MY PRACTICAL PAL - CBSE PHYSICS LABORATORY MANUAL",
+        "Mentor: Karan Gautam, PGT Physics",
+        "--------------------------------------------------------------------------",
+        "EXPERIMENT: " + sanitize(title),
+        "--------------------------------------------------------------------------",
+        "1. AIM:",
+        "   " + sanitize(aim),
+        "",
+        "2. APPARATUS REQUIRED:",
+        "   " + sanitize(apparatus),
+        "",
+        "3. FORMULA & OBSERVATION INSTRUCTIONS:",
+        "   - Record least count and zero error clearly before taking readings.",
+        "   - Plot neat pencil graphs on standard millimeter graph paper.",
+        "   - Submit completed practical file before the fixed cutoff timestamp.",
+        "",
+        "Generated via My Practical Pal | Karan Gautam, PGT Physics"
+      ];
+
+      let contentStream = "BT\n/F1 14 Tf\n50 770 Td\n";
+      lines.forEach((line, idx) => {
+        if (idx === 0) {
+          contentStream += `(${line}) Tj\n/F1 10 Tf\n0 -20 Td\n`;
+        } else {
+          contentStream += `(${line}) Tj\n0 -18 Td\n`;
+        }
+      });
+      contentStream += "ET";
+
+      const obj1 = "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n";
+      const obj2 = "2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n";
+      const obj3 = "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n";
+      const obj4 = `4 0 obj << /Length ${contentStream.length} >> stream\n${contentStream}\nendstream\nendobj\n`;
+      const obj5 = "5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n";
+
+      const header = "%PDF-1.4\n";
+      const off1 = header.length;
+      const off2 = off1 + obj1.length;
+      const off3 = off2 + obj2.length;
+      const off4 = off3 + obj3.length;
+      const off5 = off4 + obj4.length;
+      const xrefOffset = off5 + obj5.length;
+      const pad = (n) => String(n).padStart(10, "0");
+
+      const xref =
+        `xref\n0 6\n` +
+        `0000000000 65535 f \n` +
+        `${pad(off1)} 00000 n \n` +
+        `${pad(off2)} 00000 n \n` +
+        `${pad(off3)} 00000 n \n` +
+        `${pad(off4)} 00000 n \n` +
+        `${pad(off5)} 00000 n \n` +
+        `trailer << /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+
+      return "data:application/pdf;base64," + btoa(header + obj1 + obj2 + obj3 + obj4 + obj5 + xref);
+    }
+
+    const CBSE_PRESETS = [
+      {
+        classLevel: "Class 12",
+        type: "Practical",
+        title: "Exp 1: Ohm's Law — Resistivity of Two Wires",
+        aim: "To determine resistivity of two / three wires by plotting a graph for potential difference versus current.",
+        apparatus: "Resistance wire, voltmeter (0-3V), ammeter (0-3A), battery eliminator, rheostat, meter scale, screw gauge.",
+        maxMarks: 10
+      },
+      {
+        classLevel: "Class 12",
+        type: "Practical",
+        title: "Exp 2: Meter Bridge — Unknown Resistance",
+        aim: "To find resistance of a given wire / standard resistor using a metre bridge.",
+        apparatus: "Metre bridge, galvanometer, resistance box, jockey, Leclanche cell, unknown resistance wire.",
+        maxMarks: 10
+      },
+      {
+        classLevel: "Class 12",
+        type: "Practical",
+        title: "Exp 3: Concave Mirror — Focal Length (u-v Method)",
+        aim: "To find the value of v for different values of u in case of a concave mirror and to find the focal length.",
+        apparatus: "Optical bench with three uprights, concave mirror, mirror holder, two optical needles, half-metre scale.",
+        maxMarks: 10
+      },
+      {
+        classLevel: "Class 12",
+        type: "Practical",
+        title: "Exp 4: Convex Lens — Focal Length Graph Method",
+        aim: "To find the focal length of a convex lens by plotting graphs between u and v or between 1/u and 1/v.",
+        apparatus: "Optical bench, convex lens, lens holder, two pins, knitting needle, spirit level.",
+        maxMarks: 10
+      },
+      {
+        classLevel: "Class 12",
+        type: "Practical",
+        title: "Exp 5: PN Junction Diode — I-V Characteristics",
+        aim: "To draw the I-V characteristic curve for a p-n junction diode in forward and reverse bias.",
+        apparatus: "p-n junction diode kit, DC power supply (0-3V & 0-30V), milliammeter, microammeter, voltmeter.",
+        maxMarks: 10
+      },
+      {
+        classLevel: "Class 11",
+        type: "Practical",
+        title: "Exp 1: Vernier Callipers — Diameter & Internal Volume",
+        aim: "To measure diameter of a small spherical/cylindrical body and internal diameter/depth of a beaker using Vernier Callipers.",
+        apparatus: "Vernier callipers, spherical bob, cylindrical calorimeter/beaker, magnifying glass.",
+        maxMarks: 10
+      },
+      {
+        classLevel: "Class 11",
+        type: "Practical",
+        title: "Exp 2: Screw Gauge — Diameter of Given Wire",
+        aim: "To measure diameter of a given wire and thickness of a given sheet using screw gauge.",
+        apparatus: "Micrometer screw gauge, thin metallic wire, irregular lamina/sheet, half-metre scale.",
+        maxMarks: 10
+      }
+    ];
+
+    function getRelativeDateStr(daysOffset) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysOffset);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function createDefaultDemoData() {
+      const pastDate = getRelativeDateStr(-3);
+      const nearFutureDate = getRelativeDateStr(2);
+      const futureDate = getRelativeDateStr(7);
+      const projectDate = getRelativeDateStr(14);
+
+      return {
+        updatedAt: new Date().toISOString(),
+        batches: [
+          { id: "batch-12a", name: "Class 12 - Sec A", academicYear: "2026-27" },
+          { id: "batch-11a", name: "Class 11 - Sec A", academicYear: "2026-27" }
+        ],
+        students: [
+          { id: "stu-101", batchId: "batch-12a", rollNo: "101", name: "Aarav Sharma", password: "phy101" },
+          { id: "stu-102", batchId: "batch-12a", rollNo: "102", name: "Diya Verma", password: "phy102" },
+          { id: "stu-103", batchId: "batch-12a", rollNo: "103", name: "Rohan Nair", password: "phy103" },
+          { id: "stu-201", batchId: "batch-11a", rollNo: "201", name: "Ananya Iyer", password: "phy201" },
+          { id: "stu-202", batchId: "batch-11a", rollNo: "202", name: "Kabir Malhotra", password: "phy202" }
+        ],
+        practicals: [
+          {
+            id: "prac-12-1",
+            batchId: "batch-12a",
+            order: 1,
+            type: "Practical",
+            title: "Exp 1: Ohm's Law — Resistivity of Two Wires",
+            description: "Plot V-I characteristics for two metallic wires and compute specific resistance using screw gauge measurements.",
+            dueDate: pastDate,
+            cutoffTime: "14:00",
+            maxMarks: 10,
+            isLive: true,
+            pdfUrl: generateSamplePhysicsPDFDataUrl(
+              "Exp 1: Ohm's Law - Resistivity of Two Wires",
+              "Determine resistivity of two wires by plotting V vs I graph.",
+              "Battery eliminator, Voltmeter, Ammeter, Rheostat, Resistance wire, Screw gauge."
+            ),
+            pdfLabel: "CBSE_Exp1_Ohms_Law_Manual.pdf"
+          },
+          {
+            id: "prac-12-2",
+            batchId: "batch-12a",
+            order: 2,
+            type: "Practical",
+            title: "Exp 2: Meter Bridge — Unknown Resistance",
+            description: "Determine unknown resistance using null deflection method and verify series/parallel laws.",
+            dueDate: nearFutureDate,
+            cutoffTime: "16:30",
+            maxMarks: 10,
+            isLive: true,
+            pdfUrl: generateSamplePhysicsPDFDataUrl(
+              "Exp 2: Meter Bridge - Unknown Resistance",
+              "Find unknown resistance of a wire using Wheatstone Meter Bridge.",
+              "Meter bridge, Galvanometer, Resistance Box, Jockey, Cell."
+            ),
+            pdfLabel: "CBSE_Exp2_Meter_Bridge_Guide.pdf"
+          },
+          {
+            id: "prac-12-3",
+            batchId: "batch-12a",
+            order: 3,
+            type: "Practical",
+            title: "Exp 3: Concave Mirror — Focal Length (u-v Method)",
+            description: "Determine focal length of a concave mirror by parallax removal on an optical bench.",
+            dueDate: futureDate,
+            cutoffTime: "15:00",
+            maxMarks: 10,
+            isLive: false,
+            pdfUrl: "",
+            pdfLabel: ""
+          },
+          {
+            id: "prac-12-4",
+            batchId: "batch-12a",
+            order: 4,
+            type: "Investigatory Project",
+            title: "CBSE Investigatory Project: Full-Wave Bridge Rectifier",
+            description: "Working circuit model, observation log, and 12-page handwritten investigatory report with viva preparation.",
+            dueDate: projectDate,
+            cutoffTime: "17:00",
+            maxMarks: 15,
+            isLive: true,
+            pdfUrl: generateSamplePhysicsPDFDataUrl(
+              "Investigatory Project: Full-Wave Bridge Rectifier",
+              "Construct and study ripple factor of PN diode bridge rectifier.",
+              "Step-down transformer, 4x IN4007 diodes, capacitor, breadboard, LED."
+            ),
+            pdfLabel: "CBSE_Project_Format_2026.pdf"
+          },
+          {
+            id: "prac-11-1",
+            batchId: "batch-11a",
+            order: 1,
+            type: "Practical",
+            title: "Exp 1: Vernier Callipers — Diameter & Internal Volume",
+            description: "Determine least count, zero error, and calculate volume of cylinder using Vernier Callipers.",
+            dueDate: nearFutureDate,
+            cutoffTime: "15:30",
+            maxMarks: 10,
+            isLive: true,
+            pdfUrl: generateSamplePhysicsPDFDataUrl(
+              "Exp 1: Vernier Callipers Measurement",
+              "Measure diameter of spherical bob and internal volume of beaker.",
+              "Vernier Callipers, metal sphere, beaker."
+            ),
+            pdfLabel: "Class11_Exp1_Vernier_Manual.pdf"
+          }
+        ],
+        submissions: {
+          "prac-12-1__stu-101": {
+            status: "Completed",
+            submittedAt: `${pastDate}T11:25`,
+            marks: 10,
+            remarks: "Crisp V-I graph with accurate slope calculation and zero parallax error. Keep it up!"
+          },
+          "prac-12-1__stu-102": {
+            status: "Completed",
+            submittedAt: `${pastDate}T16:40`,
+            marks: 8.5,
+            remarks: "Good observations and neat diagram, however submitted 2h 40m past the 2:00 PM cutoff."
+          },
+          "prac-12-1__stu-103": {
+            status: "Not Completed",
+            submittedAt: "",
+            marks: null,
+            remarks: "Complete your graph sheet and submit during tomorrow's remedial lab slot."
+          },
+          "prac-12-2__stu-101": {
+            status: "Completed",
+            submittedAt: `${getRelativeDateStr(-1)}T13:10`,
+            marks: 9.5,
+            remarks: "Null point obtained cleanly near 50 cm mark. Well done."
+          },
+          "prac-11-1__stu-201": {
+            status: "Completed",
+            submittedAt: `${getRelativeDateStr(-1)}T10:15`,
+            marks: 10,
+            remarks: "Zero error correction applied accurately."
+          }
+        }
+      };
+    }
+
+    // =========================================================================
+    // 4. APPLICATION STATE & REAL-TIME FIRESTORE LISTENER
+    // =========================================================================
+    const LOCAL_CACHE_KEY = "my_practical_pal_cloud_cache_v2";
+    const SESSION_KEY = "my_practical_pal_session_v2";
+    const STATE_DOC_REF = doc(db, "my_practical_pal", "global_state");
+
+    let appData = loadCachedData();
+    let cloudEmptyOnServer = false;
+    let currentTeacherUser = null; // Firebase Auth User object
+    let session = loadSession(); // { role: 'guest' | 'student' | 'teacher' | 'board', studentId?, batchId? }
+
+    let syncState = {
+      status: "connecting", // 'connecting' | 'connected' | 'error'
+      message: "Connecting to Firebase Cloud...",
+      lastSync: null
+    };
+
+    let uiState = {
+      studentLoginBatchId: appData.batches[0]?.id || "batch-12a",
+      studentLoginRoll: "",
+      studentLoginPass: "",
+      teacherLoginEmail: "krngtm22@gmail.com",
+      teacherLoginPass: "",
+      isLoggingInTeacher: false,
+      studentTab: "live",
+      showNotificationsDrawer: false,
+      inspectPracticalId: null,
+      teacherTab: "submissions",
+      teacherBatchId: appData.batches[0]?.id || "batch-12a",
+      teacherSelectedPracticalId: null,
+      bulkSelectedStudentIds: [],
+      editSubmissionTarget: null,
+      practicalModal: null,
+      studentModal: null,
+      confirmDialog: null,
+      boardBatchId: appData.batches[0]?.id || "batch-12a",
+      boardPracticalId: null,
+      deferredInstallPrompt: null
+    };
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      uiState.deferredInstallPrompt = e;
+      render();
+    });
+
+    function loadCachedData() {
+      try {
+        const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.batches) && Array.isArray(parsed.students)) {
+            return parsed;
+          }
+        }
+      } catch (_) {}
+      return createDefaultDemoData();
+    }
+
+    function saveCachedData(data) {
+      try {
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(data));
+      } catch (_) {}
+    }
+
+    function loadSession() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return { role: "guest" };
+    }
+
+    function saveSession(newSession) {
+      session = newSession;
+      try {
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(newSession));
+      } catch (_) {}
+    }
+
+    // Monitor Firebase Auth State for Teacher Security
+    onAuthStateChanged(auth, (user) => {
+      currentTeacherUser = user;
+      if (user && session.role !== "teacher") {
+        saveSession({ role: "teacher" });
+      } else if (!user && session.role === "teacher") {
+        saveSession({ role: "guest" });
+      }
+      render();
+    });
+
+    // Real-Time Firestore Listener (Updates all student/teacher/board screens instantaneously)
+    onSnapshot(
+      STATE_DOC_REF,
+      (snapshot) => {
+        syncState = {
+          status: "connected",
+          message: "Cloud Live Synced",
+          lastSync: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+        };
+
+        if (snapshot.exists()) {
+          cloudEmptyOnServer = false;
+          const remote = snapshot.data();
+          if (remote && Array.isArray(remote.batches)) {
+            appData = remote;
+            saveCachedData(appData);
+            if (!appData.batches.some((b) => b.id === uiState.teacherBatchId)) {
+              uiState.teacherBatchId = appData.batches[0]?.id || "";
+            }
+            if (!appData.batches.some((b) => b.id === uiState.studentLoginBatchId)) {
+              uiState.studentLoginBatchId = appData.batches[0]?.id || "";
+            }
+            if (!appData.batches.some((b) => b.id === uiState.boardBatchId)) {
+              uiState.boardBatchId = appData.batches[0]?.id || "";
+            }
+          }
+        } else {
+          // Server Firestore document not seeded yet — keep local demo preview until teacher seeds cloud
+          cloudEmptyOnServer = true;
+        }
+        render();
+      },
+      (error) => {
+        console.error("Firestore real-time listener error:", error);
+        syncState = {
+          status: "error",
+          message: "Offline / Check Firestore Rules",
+          lastSync: null
+        };
+        render();
+      }
+    );
+
+    // Teacher-Authorized Cloud Write Dispatcher (Protected by Firebase Auth + Security Rules)
+    async function commitCloudChange(mutatorFn, successToast = null) {
+      if (!currentTeacherUser) {
+        showToast("Unauthorized: Please log in with your Teacher Email & Password first.", "error");
+        return;
+      }
+
+      // Clone and mutate
+      const nextData = JSON.parse(JSON.stringify(appData));
+      mutatorFn(nextData);
+      nextData.updatedAt = new Date().toISOString();
+      nextData.updatedBy = currentTeacherUser.email;
+
+      try {
+        await setDoc(STATE_DOC_REF, nextData);
+        appData = nextData;
+        cloudEmptyOnServer = false;
+        saveCachedData(appData);
+        if (successToast) showToast(successToast + " • Synced Live", "success");
+        render();
+      } catch (err) {
+        console.error("Firestore write denied:", err);
+        showToast(
+          "Write blocked by Firebase Security Rules! Verify your signed-in email matches your Firestore Rules.",
+          "error"
+        );
+      }
+    }
+
+    // =========================================================================
+    // 5. DEADLINE, LATE DETECTION, COUNTDOWN & ANALYTICS HELPERS
+    // =========================================================================
+    function getDeadlineDateObj(practical) {
+      if (!practical || !practical.dueDate) return null;
+      const dt = new Date(`${practical.dueDate}T${practical.cutoffTime || "23:59"}:00`);
+      return isNaN(dt.getTime()) ? null : dt;
+    }
+
+    function isSubmissionLate(practical, submission) {
+      if (!submission || submission.status !== "Completed" || !submission.submittedAt) return false;
+      const deadline = getDeadlineDateObj(practical);
+      if (!deadline) return false;
+      const subTime = new Date(submission.submittedAt);
+      return !isNaN(subTime.getTime()) && subTime.getTime() > deadline.getTime();
+    }
+
+    function formatDateTimeDisplay(isoStr) {
+      if (!isoStr) return "—";
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return isoStr;
+      return d.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      });
+    }
+
+    function formatDeadlineDisplay(practical) {
+      if (!practical?.dueDate) return "No fixed deadline";
+      const d = getDeadlineDateObj(practical);
+      if (!d) return `${practical.dueDate} ${practical.cutoffTime || ""}`;
+      return d.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      });
+    }
+
+    function getCountdownInfo(practical) {
+      const deadline = getDeadlineDateObj(practical);
+      if (!deadline) return { text: "No Deadline", overdue: false, urgent: false };
+      const diffMs = deadline.getTime() - Date.now();
+      if (diffMs <= 0) {
+        const agoHrs = Math.floor(Math.abs(diffMs) / 3600000);
+        const agoDays = Math.floor(agoHrs / 24);
+        return {
+          text: agoDays > 0 ? `Cutoff passed ${agoDays}d ago` : `Cutoff passed ${agoHrs}h ago`,
+          overdue: true,
+          urgent: true
+        };
+      }
+      const totalSecs = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSecs / 86400);
+      const hrs = Math.floor((totalSecs % 86400) / 3600);
+      const mins = Math.floor((totalSecs % 3600) / 60);
+      const secs = totalSecs % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return {
+        text: `${days}d ${pad(hrs)}h ${pad(mins)}m ${pad(secs)}s left`,
+        overdue: false,
+        urgent: days === 0 && hrs < 12
+      };
+    }
+
+    function getSubKey(practicalId, studentId) {
+      return `${practicalId}__${studentId}`;
+    }
+
+    function getBatchPracticals(batchId) {
+      return appData.practicals
+        .filter((p) => p.batchId === batchId)
+        .sort((a, b) => (a.order || 0) - (b.order || 0));
+    }
+
+    function getBatchStudents(batchId) {
+      return appData.students
+        .filter((s) => s.batchId === batchId)
+        .sort((a, b) => String(a.rollNo).localeCompare(String(b.rollNo), undefined, { numeric: true }));
+    }
+
+    function computeGlobalStats() {
+      const totalStudents = appData.students.length;
+      const livePracticals = appData.practicals.filter((p) => p.isLive).length;
+      let totalExpected = 0;
+      let totalCompleted = 0;
+
+      appData.batches.forEach((b) => {
+        const bStudents = getBatchStudents(b.id);
+        const bPracs = getBatchPracticals(b.id);
+        totalExpected += bStudents.length * bPracs.length;
+        bPracs.forEach((p) => {
+          bStudents.forEach((s) => {
+            const sub = appData.submissions[getSubKey(p.id, s.id)];
+            if (sub && sub.status === "Completed") totalCompleted++;
+          });
+        });
+      });
+
+      const completionRate = totalExpected > 0 ? Math.round((totalCompleted / totalExpected) * 100) : 0;
+      return { totalStudents, livePracticals, totalCompleted, totalExpected, completionRate };
+    }
+
+    function computeBatchLeaderboard(batchId) {
+      const students = getBatchStudents(batchId);
+      const practicals = getBatchPracticals(batchId);
+      return students
+        .map((stu) => {
+          let completed = 0;
+          let onTime = 0;
+          let totalMarks = 0;
+          practicals.forEach((p) => {
+            const sub = appData.submissions[getSubKey(p.id, stu.id)];
+            if (sub && sub.status === "Completed") {
+              completed++;
+              if (!isSubmissionLate(p, sub)) onTime++;
+              if (typeof sub.marks === "number") totalMarks += sub.marks;
+            }
+          });
+          const rankScore = completed * 100 + onTime * 15 + totalMarks;
+          return { student: stu, completed, onTime, totalPracticals: practicals.length, totalMarks, rankScore };
+        })
+        .sort((a, b) => b.rankScore - a.rankScore);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Live countdown ticker
+    setInterval(() => {
+      document.querySelectorAll("[data-countdown-practical]").forEach((el) => {
+        const pid = el.getAttribute("data-countdown-practical");
+        const prac = appData.practicals.find((p) => p.id === pid);
+        if (prac) {
+          const info = getCountdownInfo(prac);
+          el.textContent = info.text;
+          el.className = `font-mono text-xs font-semibold px-2.5 py-1 rounded-full tabular-nums ${
+            info.overdue
+              ? "bg-rose-100 text-rose-800 border border-rose-200"
+              : info.urgent
+              ? "bg-amber-100 text-amber-800 border border-amber-200"
+              : "bg-indigo-100 text-indigo-800 border border-indigo-200"
+          }`;
+        }
+      });
+    }, 1000);
+
+    // =========================================================================
+    // 6. TOASTS, CLIPBOARD & PDF DOWNLOAD
+    // =========================================================================
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const el = document.createElement("div");
+      const colors =
+        type === "success"
+          ? "bg-emerald-900 text-white border-emerald-600"
+          : type === "error"
+          ? "bg-rose-900 text-white border-rose-600"
+          : "bg-slate-900 text-white border-slate-700";
+      el.className = `pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-xl border shadow-xl text-sm font-medium transition-all duration-300 ${colors}`;
+      el.innerHTML = `
+        <span>${escapeHtml(message)}</span>
+        <button class="text-white/70 hover:text-white font-bold px-1" onclick="this.parentElement.remove()">✕</button>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        setTimeout(() => el.remove(), 300);
+      }, 4200);
+    }
+
+    function copyTextToClipboard(text, successMsg = "Copied to clipboard!") {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(successMsg, "success");
+      } catch (_) {
+        showToast("Unable to copy automatically.", "error");
+      }
+    }
+
+    function triggerPdfDownload(practicalId) {
+      const prac = appData.practicals.find((p) => p.id === practicalId);
+      if (!prac || !prac.pdfUrl) {
+        showToast("No PDF manual attached to this practical yet.", "error");
+        return;
+      }
+      const url = prac.pdfUrl.trim();
+      const fileName =
+        (prac.pdfLabel || prac.title || "Physics_Lab_Manual").replace(/[^a-zA-Z0-9._-]/g, "_") +
+        (prac.pdfLabel?.toLowerCase().endsWith(".pdf") ? "" : ".pdf");
+
+      if (url.startsWith("data:application/pdf")) {
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast(`Downloading ${fileName}...`, "success");
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    // =========================================================================
+    // 7. PRINT CENTER GENERATORS (@media print)
+    // =========================================================================
+    function printSubmissionRegister(batchId) {
+      const batch = appData.batches.find((b) => b.id === batchId);
+      if (!batch) return;
+      const students = getBatchStudents(batchId);
+      const practicals = getBatchPracticals(batchId);
+      const totalMax = practicals.reduce((acc, p) => acc + (Number(p.maxMarks) || 0), 0);
+
+      const printArea = document.getElementById("print-area");
+      printArea.innerHTML = `
+        <style>@page { size: landscape; margin: 10mm; }</style>
+        <div style="font-family: 'Inter', Arial, sans-serif;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:14px;">
+            <div>
+              <h1 style="font-size:20px; font-weight:800; margin:0; text-transform:uppercase;">My Practical Pal — Official Physics Lab Submission Register</h1>
+              <p style="font-size:13px; margin:4px 0 0 0; color:#334155;">Batch / Class: <strong>${escapeHtml(batch.name)}</strong> &nbsp;|&nbsp; Academic Session: <strong>${escapeHtml(batch.academicYear || "2026-27")}</strong></p>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:14px; font-weight:700;">Karan Gautam, PGT Physics</div>
+              <div style="font-size:11px; color:#475569;">Printed on: ${new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}</div>
+            </div>
+          </div>
+
+          <table style="width:100%; border-collapse:collapse; font-size:11px;">
+            <thead>
+              <tr style="background:#f1f5f9;">
+                <th style="border:1px solid #334155; padding:6px; text-align:center; width:55px;">Roll No.</th>
+                <th style="border:1px solid #334155; padding:6px; text-align:left; min-width:135px;">Student Name</th>
+                ${practicals
+                  .map(
+                    (p, idx) => `
+                  <th style="border:1px solid #334155; padding:6px; text-align:center;">
+                    <div style="font-weight:700;">#${idx + 1} (${p.type === "Investigatory Project" ? "Project" : "Prac"})</div>
+                    <div style="font-weight:400; font-size:10px;">${escapeHtml(p.title.slice(0, 26))}${p.title.length > 26 ? "..." : ""}</div>
+                    <div style="font-size:9px; color:#475569;">Max: ${p.maxMarks}</div>
+                  </th>`
+                  )
+                  .join("")}
+                <th style="border:1px solid #334155; padding:6px; text-align:center; width:75px;">Total<br/>(${totalMax})</th>
+                <th style="border:1px solid #334155; padding:6px; text-align:center; width:105px;">Student / Teacher<br/>Signature</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${students
+                .map((stu) => {
+                  let stuTotal = 0;
+                  const cells = practicals
+                    .map((p) => {
+                      const sub = appData.submissions[getSubKey(p.id, stu.id)];
+                      if (sub && sub.status === "Completed") {
+                        const late = isSubmissionLate(p, sub);
+                        const m = typeof sub.marks === "number" ? sub.marks : "✓";
+                        if (typeof sub.marks === "number") stuTotal += sub.marks;
+                        return `<td style="border:1px solid #334155; padding:5px; text-align:center;">
+                          <strong>${m}</strong>${late ? ' <span style="font-size:9px;">(LATE)</span>' : ""}
+                        </td>`;
+                      }
+                      const statusText = sub?.status === "Absent" ? "ABS" : "PENDING";
+                      return `<td style="border:1px solid #334155; padding:5px; text-align:center; color:#64748b;">${statusText}</td>`;
+                    })
+                    .join("");
+
+                  return `
+                    <tr>
+                      <td style="border:1px solid #334155; padding:6px; text-align:center; font-weight:700;">${escapeHtml(stu.rollNo)}</td>
+                      <td style="border:1px solid #334155; padding:6px; font-weight:600;">${escapeHtml(stu.name)}</td>
+                      ${cells}
+                      <td style="border:1px solid #334155; padding:6px; text-align:center; font-weight:800;">${stuTotal}</td>
+                      <td style="border:1px solid #334155; padding:6px;"></td>
+                    </tr>`;
+                })
+                .join("")}
+            </tbody>
+          </table>
+
+          <div style="display:flex; justify-content:space-between; margin-top:28px; font-size:12px;">
+            <div>Checked & Verified By: <strong>Karan Gautam, PGT Physics</strong></div>
+            <div>Principal / External Examiner Signature: ___________________________</div>
+          </div>
+        </div>
+      `;
+      setTimeout(() => window.print(), 120);
+    }
+
+    function printDefaulterList(batchId) {
+      const batch = appData.batches.find((b) => b.id === batchId);
+      if (!batch) return;
+      const students = getBatchStudents(batchId);
+      const practicals = getBatchPracticals(batchId);
+
+      const defaulters = students
+        .map((stu) => {
+          const missing = practicals.filter((p) => {
+            const sub = appData.submissions[getSubKey(p.id, stu.id)];
+            return !sub || sub.status !== "Completed";
+          });
+          return { stu, missing };
+        })
+        .filter((item) => item.missing.length > 0);
+
+      const printArea = document.getElementById("print-area");
+      printArea.innerHTML = `
+        <style>@page { size: portrait; margin: 14mm; }</style>
+        <div style="font-family: 'Inter', Arial, sans-serif;">
+          <div style="border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:16px;">
+            <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:#475569;">Department of Physics — Notice Board Circular</div>
+            <h1 style="font-size:20px; font-weight:800; margin:4px 0;">Pending Practical & Investigatory Project Defaulter List</h1>
+            <div style="display:flex; justify-content:space-between; font-size:13px; margin-top:6px;">
+              <span>Batch: <strong>${escapeHtml(batch.name)}</strong></span>
+              <span>Issued by: <strong>Karan Gautam, PGT Physics</strong></span>
+              <span>Date: ${new Date().toLocaleDateString("en-IN")}</span>
+            </div>
+          </div>
+
+          ${
+            defaulters.length === 0
+              ? `<p style="font-size:15px; padding:20px; border:1px solid #cbd5e1; text-align:center;">All students in ${escapeHtml(batch.name)} have completed 100% of assigned practicals!</p>`
+              : `<table style="width:100%; border-collapse:collapse; font-size:12px;">
+                  <thead>
+                    <tr style="background:#f1f5f9;">
+                      <th style="border:1px solid #334155; padding:8px; width:75px; text-align:center;">Roll No.</th>
+                      <th style="border:1px solid #334155; padding:8px; width:180px; text-align:left;">Student Name</th>
+                      <th style="border:1px solid #334155; padding:8px; text-align:left;">Pending Practicals / Projects & Cutoff Deadlines</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${defaulters
+                      .map(
+                        ({ stu, missing }) => `
+                      <tr>
+                        <td style="border:1px solid #334155; padding:8px; text-align:center; font-weight:700;">${escapeHtml(stu.rollNo)}</td>
+                        <td style="border:1px solid #334155; padding:8px; font-weight:600;">${escapeHtml(stu.name)}</td>
+                        <td style="border:1px solid #334155; padding:8px;">
+                          <ul style="margin:0; padding-left:18px;">
+                            ${missing
+                              .map(
+                                (m) => `<li><strong>${escapeHtml(m.title)}</strong> — Due: ${escapeHtml(formatDeadlineDisplay(m))}</li>`
+                              )
+                              .join("")}
+                          </ul>
+                        </td>
+                      </tr>`
+                      )
+                      .join("")}
+                  </tbody>
+                </table>`
+          }
+          <p style="margin-top:18px; font-size:12px; color:#334155;">Note: Listed students must submit their pending lab records immediately to Karan Gautam, PGT Physics.</p>
+        </div>
+      `;
+      setTimeout(() => window.print(), 120);
+    }
+
+    function printPasswordSlips(batchId) {
+      const batch = appData.batches.find((b) => b.id === batchId);
+      if (!batch) return;
+      const students = getBatchStudents(batchId);
+      const printArea = document.getElementById("print-area");
+      printArea.innerHTML = `
+        <style>@page { size: portrait; margin: 12mm; }</style>
+        <div style="font-family: 'Inter', Arial, sans-serif;">
+          <h2 style="margin:0 0 4px 0; font-size:18px;">My Practical Pal — Student Login Credential Slips</h2>
+          <p style="margin:0 0 14px 0; font-size:12px; color:#475569;">Batch: <strong>${escapeHtml(batch.name)}</strong> &nbsp;|&nbsp; Issued by: <strong>Karan Gautam, PGT Physics</strong></p>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+            ${students
+              .map(
+                (s) => `
+              <div style="border:1.5px dashed #334155; border-radius:8px; padding:10px 12px; font-size:12px;">
+                <div style="font-weight:800; font-size:13px; color:#0f172a;">MY PRACTICAL PAL</div>
+                <div style="color:#475569; font-size:11px; margin-bottom:6px;">Karan Gautam, PGT Physics</div>
+                <div>Class / Batch: <strong>${escapeHtml(batch.name)}</strong></div>
+                <div>Student Name: <strong>${escapeHtml(s.name)}</strong></div>
+                <div style="margin-top:4px; font-family:monospace; font-size:13px;">
+                  Roll No (ID): <strong>${escapeHtml(s.rollNo)}</strong> &nbsp;|&nbsp; Password: <strong>${escapeHtml(s.password)}</strong>
+                </div>
+              </div>`
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+      setTimeout(() => window.print(), 120);
+    }
+
+    // =========================================================================
+    // 8. SHARED TOP HEADER & CONFIRMATION MODAL
+    // =========================================================================
+    function renderTopHeader() {
+      const badge =
+        syncState.status === "connected"
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Cloud Live Synced
+            </span>`
+          : syncState.status === "connecting"
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+              Syncing...
+            </span>`
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-200 border border-rose-400/30">
+              <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+              Offline / Rules Check
+            </span>`;
+
+      return `
+        <header class="no-print sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg">
+          <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <button data-action="go-home" class="flex items-center gap-2.5 text-left group focus:outline-none">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-sky-500 to-emerald-400 p-0.5 shadow-md group-hover:scale-105 transition-transform">
+                <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+                  <svg class="w-6 h-6 text-sky-400" viewBox="0 0 64 64" fill="none">
+                    <ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(30 32 32)" stroke="currentColor" stroke-width="3.5"/>
+                    <ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(-30 32 32)" stroke="#34d399" stroke-width="3.5"/>
+                    <circle cx="32" cy="32" r="5" fill="#f8fafc"/>
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <div class="font-extrabold text-base sm:text-lg tracking-tight leading-tight">My Practical Pal</div>
+                <div class="text-[11px] text-slate-400 font-medium leading-tight">Karan Gautam, PGT Physics</div>
+              </div>
+            </button>
+
+            <div class="flex items-center gap-2">
+              ${badge}
+
+              ${
+                uiState.deferredInstallPrompt
+                  ? `<button data-action="install-pwa" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow transition">
+                      Install App
+                    </button>`
+                  : ""
+              }
+
+              ${
+                session.role !== "guest"
+                  ? `<button data-action="logout" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-200 text-xs font-semibold transition">
+                      Sign Out
+                    </button>`
+                  : ""
+              }
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderConfirmDialog() {
+      if (!uiState.confirmDialog) return "";
+      const { title, message } = uiState.confirmDialog;
+      return `
+        <div class="fixed inset-0 z-[60] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 p-5 space-y-4">
+            <h3 class="font-bold text-lg text-slate-900">${escapeHtml(title)}</h3>
+            <p class="text-sm text-slate-600">${escapeHtml(message)}</p>
+            <div class="flex justify-end gap-2 pt-2">
+              <button data-action="cancel-confirm" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">Cancel</button>
+              <button data-action="accept-confirm" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow">Confirm</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. WELCOME & GREETINGS LANDING SCREEN (THREE ENTRY GATEWAYS)
+    // =========================================================================
+    function renderLandingView() {
+      const stats = computeGlobalStats();
+      const batchOptions = appData.batches
+        .map(
+          (b) =>
+            `<option value="${escapeHtml(b.id)}" ${uiState.studentLoginBatchId === b.id ? "selected" : ""}>${escapeHtml(b.name)}</option>`
+        )
+        .join("");
+
+      return `
+        <main class="flex-1">
+          <!-- Hero Welcome Banner Signed Under Karan Gautam, PGT Physics -->
+          <section class="hero-lab-bg text-white py-10 sm:py-14 px-4 sm:px-6 border-b border-slate-800">
+            <div class="max-w-6xl mx-auto relative z-10">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold mb-4">
+                <span>⚛ CBSE Senior Secondary Physics Laboratory Portal</span>
+              </div>
+
+              <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                  <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                    Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-300 to-emerald-400">My Practical Pal</span>
+                  </h1>
+                  <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                    "Precision in observation, clarity in analysis, and discipline in submission form the foundation of experimental Physics. Track your live lab experiments, download experiment manuals, and stay ahead of every cutoff deadline."
+                  </p>
+                  <div class="pt-1 flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center font-extrabold text-slate-950 text-base shadow-lg">
+                      KG
+                    </div>
+                    <div>
+                      <div class="font-bold text-white text-base">Karan Gautam</div>
+                      <div class="text-xs text-sky-300 font-semibold tracking-wide uppercase">PGT Physics • Lab Mentor & Coordinator</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Live Synced Class Highlights Card -->
+                <div class="lg:col-span-5">
+                  <div class="bg-slate-900/80 backdrop-blur-md border border-slate-700/80 rounded-2xl p-5 shadow-2xl space-y-4">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Live Synced Lab Highlights</span>
+                      <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
+                        ● Firebase Cloud
+                      </span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3">
+                      <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 text-center">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 tabular-nums">${stats.completionRate}%</div>
+                        <div class="text-[11px] text-slate-400 font-medium mt-0.5">Completion</div>
+                      </div>
+                      <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 text-center">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-sky-400 tabular-nums">${stats.livePracticals}</div>
+                        <div class="text-[11px] text-slate-400 font-medium mt-0.5">Live Exp.</div>
+                      </div>
+                      <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 text-center">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-indigo-300 tabular-nums">${stats.totalStudents}</div>
+                        <div class="text-[11px] text-slate-400 font-medium mt-0.5">Students</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div class="flex justify-between text-xs text-slate-400 mb-1">
+                        <span>Overall Submission Progress</span>
+                        <span class="font-mono text-slate-200">${stats.totalCompleted} / ${stats.totalExpected} Records</span>
+                      </div>
+                      <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 rounded-full transition-all duration-500" style="width:${stats.completionRate}%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Three Entry Gateways -->
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+            <div class="grid md:grid-cols-3 gap-6 items-stretch">
+
+              <!-- Gateway 1: Student Login -->
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl font-bold">🎓</span>
+                    <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Portal 01</span>
+                  </div>
+                  <h2 class="text-xl font-extrabold text-slate-900">Student Login</h2>
+                  <p class="text-sm text-slate-500 mt-1 mb-5">Check live experiments, download lab manuals, view class rosters & your private remarks.</p>
+
+                  <form id="student-login-form" class="space-y-3.5">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Select Class / Batch</label>
+                      <select id="stu-login-batch" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-indigo-500">
+                        ${batchOptions}
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Roll Number (Login ID)</label>
+                      <input id="stu-login-roll" type="text" value="${escapeHtml(uiState.studentLoginRoll)}" placeholder="e.g. 101" required
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-indigo-500" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Personal Password</label>
+                      <input id="stu-login-pass" type="password" value="${escapeHtml(uiState.studentLoginPass)}" placeholder="Enter assigned password" required
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-indigo-500" />
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+                      Enter Student Dashboard →
+                    </button>
+                  </form>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                  <span class="text-slate-500">Demo: Roll <strong>101</strong> / <strong>phy101</strong></span>
+                  <button type="button" data-action="fill-demo-student" class="text-indigo-600 hover:text-indigo-800 font-bold underline">
+                    Quick Fill Demo
+                  </button>
+                </div>
+              </div>
+
+              <!-- Gateway 2: Teacher Login (Secured via Firebase Email/Password Auth) -->
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="w-11 h-11 rounded-xl bg-slate-900 text-sky-400 flex items-center justify-center text-xl font-bold">🔒</span>
+                    <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Firebase Auth</span>
+                  </div>
+                  <h2 class="text-xl font-extrabold text-slate-900">Teacher Workspace</h2>
+                  <p class="text-sm text-slate-500 mt-1 mb-5">Protected admin console for <strong>Karan Gautam, PGT Physics</strong>. Secured by Firebase Authentication.</p>
+
+                  <form id="teacher-login-form" class="space-y-3.5">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Authorized Teacher Email</label>
+                      <input id="teacher-login-email" type="email" value="${escapeHtml(uiState.teacherLoginEmail)}" placeholder="krngtm22@gmail.com" required
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-slate-800" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Firebase Teacher Password</label>
+                      <input id="teacher-login-pass" type="password" value="${escapeHtml(uiState.teacherLoginPass)}" placeholder="Enter Firebase Auth password" required
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-slate-800" />
+                    </div>
+                    <button type="submit" ${uiState.isLoggingInTeacher ? "disabled" : ""}
+                      class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white font-bold text-sm shadow-sm transition">
+                      ${uiState.isLoggingInTeacher ? "Verifying with Firebase..." : "Unlock Teacher Console →"}
+                    </button>
+                  </form>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+                  Server-enforced protection: only your verified Firebase email can edit marks or statuses.
+                </div>
+              </div>
+
+              <!-- Gateway 3: Live Classroom Board -->
+              <div class="bg-gradient-to-b from-slate-900 to-slate-950 text-white rounded-2xl border border-slate-800 shadow-md p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-xl font-bold">📺</span>
+                    <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">Public Board</span>
+                  </div>
+                  <h2 class="text-xl font-extrabold text-white">Live Classroom Board</h2>
+                  <p class="text-sm text-slate-300 mt-1 mb-5">
+                    Projector-friendly smartboard view displaying real-time <strong>Submitted</strong> vs. <strong>Not Submitted</strong> student rosters for any batch.
+                  </p>
+
+                  <ul class="space-y-2.5 text-xs text-slate-300 mb-6">
+                    <li class="flex items-center gap-2">
+                      <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">✓</span>
+                      <span>Zero login required for smartboard projection</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">✓</span>
+                      <span>Strict privacy: marks & remarks completely hidden</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">✓</span>
+                      <span>Instant live updates as teacher logs submissions</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <button data-action="open-classroom-board" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg transition">
+                  Launch Live Classroom Board →
+                </button>
+              </div>
+
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    // =========================================================================
+    // 10. LIVE CLASSROOM BOARD (PROJECTOR-FRIENDLY PUBLIC VIEW)
+    // =========================================================================
+    function renderClassroomBoardView() {
+      const batchId = uiState.boardBatchId || appData.batches[0]?.id;
+      const batch = appData.batches.find((b) => b.id === batchId) || appData.batches[0];
+      const practicals = batch ? getBatchPracticals(batch.id) : [];
+      const students = batch ? getBatchStudents(batch.id) : [];
+
+      let selectedPrac = practicals.find((p) => p.id === uiState.boardPracticalId) || practicals.find((p) => p.isLive) || practicals[0];
+
+      const submittedList = [];
+      const pendingList = [];
+
+      if (selectedPrac) {
+        students.forEach((stu) => {
+          const sub = appData.submissions[getSubKey(selectedPrac.id, stu.id)];
+          if (sub && sub.status === "Completed") {
+            submittedList.push({ stu, sub, late: isSubmissionLate(selectedPrac, sub) });
+          } else {
+            pendingList.push({ stu, status: sub?.status || "Not Completed" });
+          }
+        });
+      }
+
+      return `
+        <main class="flex-1 bg-slate-950 text-white px-4 sm:px-6 py-6">
+          <div class="max-w-7xl mx-auto space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Live Classroom Projector Board • Privacy Protected</span>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-extrabold mt-1">Physics Lab Submission Status</h1>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <select id="board-batch-select" class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm font-bold text-white">
+                  ${appData.batches
+                    .map((b) => `<option value="${escapeHtml(b.id)}" ${batch?.id === b.id ? "selected" : ""}>${escapeHtml(b.name)}</option>`)
+                    .join("")}
+                </select>
+
+                <select id="board-prac-select" class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm font-bold text-white max-w-xs sm:max-w-md">
+                  ${practicals
+                    .map(
+                      (p) =>
+                        `<option value="${escapeHtml(p.id)}" ${selectedPrac?.id === p.id ? "selected" : ""}>${p.isLive ? "🟢 " : ""}${escapeHtml(p.title)}</option>`
+                    )
+                    .join("")}
+                </select>
+
+                <button data-action="toggle-fullscreen" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold">
+                  ⛶ Full Screen
+                </button>
+              </div>
+            </div>
+
+            ${
+              !selectedPrac
+                ? `<div class="bg-slate-900 rounded-2xl p-10 text-center text-slate-400">No practicals configured for this batch yet.</div>`
+                : `
+              <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <span class="text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+                    ${escapeHtml(selectedPrac.type)}
+                  </span>
+                  <h2 class="text-lg sm:text-2xl font-extrabold mt-1.5">${escapeHtml(selectedPrac.title)}</h2>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                    Fixed Cutoff Deadline: <strong class="text-slate-200">${escapeHtml(formatDeadlineDisplay(selectedPrac))}</strong>
+                  </p>
+                </div>
+
+                <div class="flex items-center gap-4">
+                  <div class="text-center px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+                    <div class="text-2xl font-extrabold text-emerald-400 tabular-nums">${submittedList.length}</div>
+                    <div class="text-[11px] uppercase font-bold text-emerald-300">Submitted</div>
+                  </div>
+                  <div class="text-center px-4 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30">
+                    <div class="text-2xl font-extrabold text-amber-400 tabular-nums">${pendingList.length}</div>
+                    <div class="text-[11px] uppercase font-bold text-amber-300">Pending</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-slate-900 border border-emerald-500/30 rounded-2xl overflow-hidden">
+                  <div class="bg-emerald-950/70 px-5 py-3.5 border-b border-emerald-500/30 flex items-center justify-between">
+                    <h3 class="font-extrabold text-emerald-300 text-base">✓ Submitted Students (${submittedList.length})</h3>
+                    <span class="text-xs text-emerald-400/80">Verified by PGT Physics</span>
+                  </div>
+                  <div class="p-4 space-y-2.5 max-h-[60vh] overflow-y-auto">
+                    ${
+                      submittedList.length === 0
+                        ? `<div class="text-center py-8 text-slate-500 text-sm">No submissions logged yet.</div>`
+                        : submittedList
+                            .map(
+                              ({ stu, sub, late }) => `
+                          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800">
+                            <div class="flex items-center gap-3">
+                              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono font-bold text-sm tabular-nums">
+                                #${escapeHtml(stu.rollNo)}
+                              </span>
+                              <div>
+                                <div class="font-bold text-white text-sm sm:text-base">${escapeHtml(stu.name)}</div>
+                                <div class="text-xs text-slate-400">Submitted: ${escapeHtml(formatDateTimeDisplay(sub.submittedAt))}</div>
+                              </div>
+                            </div>
+                            ${
+                              late
+                                ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-orange-500/20 text-orange-300 border border-orange-400/40">LATE SUBMISSION</span>`
+                                : `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">ON TIME</span>`
+                            }
+                          </div>`
+                            )
+                            .join("")
+                    }
+                  </div>
+                </div>
+
+                <div class="bg-slate-900 border border-amber-500/30 rounded-2xl overflow-hidden">
+                  <div class="bg-amber-950/60 px-5 py-3.5 border-b border-amber-500/30 flex items-center justify-between">
+                    <h3 class="font-extrabold text-amber-300 text-base">⏳ Not Submitted / Pending (${pendingList.length})</h3>
+                    <span class="text-xs text-amber-400/80">Action Required</span>
+                  </div>
+                  <div class="p-4 space-y-2.5 max-h-[60vh] overflow-y-auto">
+                    ${
+                      pendingList.length === 0
+                        ? `<div class="text-center py-8 text-emerald-400 font-semibold text-sm">🎉 100% Class Submission Achieved!</div>`
+                        : pendingList
+                            .map(
+                              ({ stu, status }) => `
+                          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800">
+                            <div class="flex items-center gap-3">
+                              <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-mono font-bold text-sm tabular-nums">
+                                #${escapeHtml(stu.rollNo)}
+                              </span>
+                              <div class="font-bold text-slate-200 text-sm sm:text-base">${escapeHtml(stu.name)}</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${
+                              status === "Absent"
+                                ? "bg-rose-500/20 text-rose-300 border border-rose-400/40"
+                                : "bg-amber-500/20 text-amber-300 border border-amber-400/40"
+                            }">
+                              ${status === "Absent" ? "ABSENT" : "NOT COMPLETED"}
+                            </span>
+                          </div>`
+                            )
+                            .join("")
+                    }
+                  </div>
+                </div>
+              </div>
+            `
+            }
+          </div>
+        </main>
+      `;
+    }
+
+    // =========================================================================
+    // 11. STUDENT HOME PAGE & DASHBOARD (LIVE SYNCED + STRICT PRIVACY)
+    // =========================================================================
+    function renderStudentDashboardView() {
+      const student = appData.students.find((s) => s.id === session.studentId);
+      if (!student) {
+        saveSession({ role: "guest" });
+        return renderLandingView();
+      }
+      const batch = appData.batches.find((b) => b.id === student.batchId);
+      const allPracticals = getBatchPracticals(student.batchId);
+      const livePracticals = allPracticals.filter((p) => p.isLive);
+
+      const pendingItems = [];
+      let completedCount = 0;
+      let earnedMarks = 0;
+      let possibleMarks = 0;
+
+      allPracticals.forEach((p) => {
+        possibleMarks += Number(p.maxMarks) || 0;
+        const sub = appData.submissions[getSubKey(p.id, student.id)];
+        if (sub && sub.status === "Completed") {
+          completedCount++;
+          if (typeof sub.marks === "number") earnedMarks += sub.marks;
+        } else {
+          pendingItems.push(p);
+        }
+      });
+
+      const pct = allPracticals.length > 0 ? Math.round((completedCount / allPracticals.length) * 100) : 0;
+      const leaderboard = computeBatchLeaderboard(student.batchId);
+      const displayedList = uiState.studentTab === "live" ? livePracticals : allPracticals;
+
+      return `
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+          ${
+            pendingItems.length > 0
+              ? `
+            <div class="bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 border border-amber-300 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <span class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold shrink-0 mt-0.5">⚠</span>
+                <div>
+                  <div class="font-extrabold text-amber-950 text-sm sm:text-base">
+                    Action Needed: ${pendingItems.length} Pending ${pendingItems.length === 1 ? "Item" : "Items"} in Your Lab Record
+                  </div>
+                  <p class="text-xs sm:text-sm text-amber-800 mt-0.5">
+                    Next Due: <strong>${escapeHtml(pendingItems[0].title)}</strong> — Cutoff: <strong>${escapeHtml(formatDeadlineDisplay(pendingItems[0]))}</strong>
+                  </p>
+                </div>
+              </div>
+              <button data-action="toggle-notif-drawer" class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm shrink-0">
+                View All Pending (${pendingItems.length})
+              </button>
+            </div>`
+              : `
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold">✓</span>
+                <div>
+                  <div class="font-extrabold text-emerald-950 text-sm">All Assigned Practicals & Projects Completed!</div>
+                  <div class="text-xs text-emerald-700">Great work maintaining an up-to-date Physics practical file.</div>
+                </div>
+              </div>
+            </div>`
+          }
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex flex-col items-center justify-center shadow">
+                <span class="text-[10px] uppercase font-bold opacity-80">Roll</span>
+                <span class="text-lg font-extrabold font-mono leading-none">${escapeHtml(student.rollNo)}</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">${escapeHtml(student.name)}</h1>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                    ${escapeHtml(batch?.name || "")}
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Physics Practical Portfolio • Mentor: Karan Gautam, PGT Physics</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button data-action="toggle-notif-drawer" class="relative p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition" title="Missing Work Notifications">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                </svg>
+                ${
+                  pendingItems.length > 0
+                    ? `<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-[11px] font-extrabold flex items-center justify-center">${pendingItems.length}</span>`
+                    : ""
+                }
+              </button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-8 space-y-4">
+              <div class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-2 gap-1.5">
+                <button data-action="set-student-tab" data-tab="live"
+                  class="py-2.5 px-4 rounded-xl text-sm font-extrabold transition flex items-center justify-center gap-2 ${
+                    uiState.studentTab === "live"
+                      ? "bg-indigo-600 text-white shadow"
+                      : "text-slate-600 hover:bg-slate-50"
+                  }">
+                  <span>🟢 Live Practicals</span>
+                  <span class="px-2 py-0.5 rounded-full text-xs ${uiState.studentTab === "live" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"}">${livePracticals.length}</span>
+                </button>
+                <button data-action="set-student-tab" data-tab="all"
+                  class="py-2.5 px-4 rounded-xl text-sm font-extrabold transition flex items-center justify-center gap-2 ${
+                    uiState.studentTab === "all"
+                      ? "bg-slate-900 text-white shadow"
+                      : "text-slate-600 hover:bg-slate-50"
+                  }">
+                  <span>📋 Full Practical List</span>
+                  <span class="px-2 py-0.5 rounded-full text-xs ${uiState.studentTab === "all" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"}">${allPracticals.length}</span>
+                </button>
+              </div>
+
+              <div class="space-y-4">
+                ${
+                  displayedList.length === 0
+                    ? `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500">
+                        No experiments in this tab right now. Switch to <strong>Full Practical List</strong> to inspect the entire syllabus.
+                      </div>`
+                    : displayedList
+                        .map((prac) => {
+                          const sub = appData.submissions[getSubKey(prac.id, student.id)];
+                          const completed = sub && sub.status === "Completed";
+                          const late = isSubmissionLate(prac, sub);
+                          const countdown = getCountdownInfo(prac);
+
+                          return `
+                          <article class="bg-white rounded-2xl border ${
+                            completed ? "border-emerald-200" : "border-slate-200"
+                          } shadow-sm hover:shadow-md transition overflow-hidden">
+                            <div class="p-5 space-y-4">
+                              <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex flex-wrap items-center gap-2">
+                                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-700">
+                                    ${escapeHtml(prac.type)}
+                                  </span>
+                                  ${
+                                    prac.isLive
+                                      ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">● LIVE</span>`
+                                      : ""
+                                  }
+                                  ${
+                                    completed
+                                      ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">COMPLETED</span>`
+                                      : `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${
+                                          sub?.status === "Absent"
+                                            ? "bg-rose-100 text-rose-800 border border-rose-200"
+                                            : "bg-amber-100 text-amber-800 border border-amber-200"
+                                        }">${sub?.status === "Absent" ? "ABSENT" : "NOT COMPLETED"}</span>`
+                                  }
+                                  ${
+                                    late
+                                      ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-orange-100 text-orange-800 border border-orange-300">LATE SUBMISSION</span>`
+                                      : ""
+                                  }
+                                </div>
+
+                                ${
+                                  prac.isLive && !completed
+                                    ? `<span data-countdown-practical="${escapeHtml(prac.id)}" class="font-mono text-xs font-semibold px-2.5 py-1 rounded-full tabular-nums ${
+                                        countdown.overdue
+                                          ? "bg-rose-100 text-rose-800 border border-rose-200"
+                                          : "bg-indigo-100 text-indigo-800 border border-indigo-200"
+                                      }">${escapeHtml(countdown.text)}</span>`
+                                    : ""
+                                }
+                              </div>
+
+                              <div>
+                                <h3 class="text-lg font-extrabold text-slate-900">${escapeHtml(prac.title)}</h3>
+                                <p class="text-sm text-slate-600 mt-1">${escapeHtml(prac.description || "Follow standard CBSE lab instructions and record observations accurately.")}</p>
+                              </div>
+
+                              <div class="grid sm:grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <div>
+                                  <span class="text-slate-500">Fixed Cutoff Deadline:</span>
+                                  <div class="font-bold text-slate-800 mt-0.5">${escapeHtml(formatDeadlineDisplay(prac))}</div>
+                                </div>
+                                <div>
+                                  <span class="text-slate-500">Your Submission Log:</span>
+                                  <div class="font-bold ${completed ? "text-emerald-700" : "text-slate-600"} mt-0.5">
+                                    ${completed ? escapeHtml(formatDateTimeDisplay(sub.submittedAt)) : "Awaiting physical/file verification"}
+                                  </div>
+                                </div>
+                              </div>
+
+                              ${
+                                sub && (typeof sub.marks === "number" || sub.remarks)
+                                  ? `
+                                <div class="p-3.5 rounded-xl bg-indigo-50/80 border border-indigo-200 space-y-1.5">
+                                  <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-800">🔒 Private Evaluation & Teacher Remarks</span>
+                                    ${
+                                      typeof sub.marks === "number"
+                                        ? `<span class="font-mono font-extrabold text-sm text-indigo-950 bg-white px-2.5 py-0.5 rounded-lg border border-indigo-200 tabular-nums">
+                                            Marks: ${sub.marks} / ${prac.maxMarks}
+                                          </span>`
+                                        : ""
+                                    }
+                                  </div>
+                                  ${
+                                    sub.remarks
+                                      ? `<p class="text-xs sm:text-sm text-slate-800 italic">"${escapeHtml(sub.remarks)}" <span class="not-italic text-xs font-semibold text-indigo-700">— Karan Gautam, PGT Physics</span></p>`
+                                      : ""
+                                  }
+                                </div>`
+                                  : ""
+                              }
+
+                              <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-100">
+                                ${
+                                  prac.pdfUrl
+                                    ? `<button data-action="download-pdf" data-id="${escapeHtml(prac.id)}"
+                                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition">
+                                        <span>📄 Download PDF</span>
+                                        <span class="hidden sm:inline opacity-90 font-normal truncate max-w-[140px]">(${escapeHtml(prac.pdfLabel || "Lab Manual")})</span>
+                                      </button>`
+                                    : `<span class="text-xs text-slate-400 italic">No PDF manual attached</span>`
+                                }
+
+                                <button data-action="inspect-practical" data-id="${escapeHtml(prac.id)}"
+                                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition ml-auto">
+                                  <span>👥 Class Submission Roster</span>
+                                </button>
+                              </div>
+                            </div>
+                          </article>`;
+                        })
+                        .join("")
+                }
+              </div>
+            </div>
+
+            <aside class="lg:col-span-4 space-y-6">
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                <h2 class="font-extrabold text-base text-slate-900">Your Lab Progress Summary</h2>
+
+                <div class="flex items-center gap-4">
+                  <div class="relative w-20 h-20 shrink-0">
+                    <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                      <circle cx="40" cy="40" r="32" stroke="#e2e8f0" stroke-width="8" fill="none" />
+                      <circle cx="40" cy="40" r="32" stroke="#10b981" stroke-width="8" fill="none"
+                        stroke-dasharray="${2 * Math.PI * 32}"
+                        stroke-dashoffset="${2 * Math.PI * 32 * (1 - pct / 100)}"
+                        stroke-linecap="round" />
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center font-extrabold text-base text-slate-900 tabular-nums">
+                      ${pct}%
+                    </div>
+                  </div>
+
+                  <div class="space-y-1 text-sm">
+                    <div class="font-bold text-slate-800">${completedCount} of ${allPracticals.length} Completed</div>
+                    <div class="text-xs text-slate-500">Pending Items: <strong class="text-amber-700">${pendingItems.length}</strong></div>
+                    <div class="text-xs text-slate-500">Evaluated Marks: <strong class="font-mono text-indigo-700">${earnedMarks} / ${possibleMarks}</strong></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-extrabold text-base text-slate-900">🏆 Class Top Performers</h2>
+                  <span class="text-[11px] font-bold text-slate-400 uppercase">${escapeHtml(batch?.name || "")}</span>
+                </div>
+                <p class="text-xs text-slate-500">Ranked by completed practicals & on-time submission discipline.</p>
+
+                <div class="space-y-2 pt-1">
+                  ${leaderboard
+                    .slice(0, 5)
+                    .map((entry, idx) => {
+                      const isMe = entry.student.id === student.id;
+                      const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+                      return `
+                        <div class="flex items-center justify-between p-2.5 rounded-xl border ${
+                          isMe ? "bg-indigo-50 border-indigo-200" : "bg-slate-50 border-slate-100"
+                        }">
+                          <div class="flex items-center gap-2.5">
+                            <span class="w-7 text-center font-extrabold text-sm">${medal}</span>
+                            <div>
+                              <div class="font-bold text-xs sm:text-sm text-slate-900">
+                                ${escapeHtml(entry.student.name)} ${isMe ? '<span class="text-indigo-600">(You)</span>' : ""}
+                              </div>
+                              <div class="text-[11px] text-slate-500 font-mono">Roll #${escapeHtml(entry.student.rollNo)} • ${entry.onTime} On-Time</div>
+                            </div>
+                          </div>
+                          <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-mono text-xs font-extrabold text-emerald-700 tabular-nums">
+                            ${entry.completed}/${entry.totalPracticals}
+                          </span>
+                        </div>`;
+                    })
+                    .join("")}
+                </div>
+              </div>
+            </aside>
+          </div>
+        </main>
+
+        ${renderNotificationsDrawer(pendingItems)}
+        ${renderInspectPracticalModal(student.batchId)}
+      `;
+    }
+
+    function renderNotificationsDrawer(pendingItems) {
+      if (!uiState.showNotificationsDrawer) return "";
+      return `
+        <div class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex justify-end">
+          <div class="bg-white w-full max-w-md h-full shadow-2xl border-l border-slate-200 flex flex-col">
+            <div class="p-4 bg-slate-900 text-white flex items-center justify-between">
+              <div>
+                <h3 class="font-extrabold text-base">🔔 Missing Work & Deadlines</h3>
+                <p class="text-xs text-slate-400">Live synced pending practicals & projects</p>
+              </div>
+              <button data-action="toggle-notif-drawer" class="p-1.5 rounded-lg text-slate-300 hover:text-white">✕</button>
+            </div>
+            <div class="p-4 flex-1 overflow-y-auto space-y-3">
+              ${
+                pendingItems.length === 0
+                  ? `<div class="text-center py-12 text-slate-500 text-sm">🎉 Zero pending items! You are completely caught up.</div>`
+                  : pendingItems
+                      .map((p) => {
+                        const cd = getCountdownInfo(p);
+                        return `
+                        <div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/70 space-y-1.5">
+                          <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold uppercase text-amber-800">${escapeHtml(p.type)}</span>
+                            <span class="text-[11px] font-mono font-bold ${cd.overdue ? "text-rose-700" : "text-indigo-700"}">${escapeHtml(cd.text)}</span>
+                          </div>
+                          <div class="font-bold text-sm text-slate-900">${escapeHtml(p.title)}</div>
+                          <div class="text-xs text-slate-700">Due: <strong>${escapeHtml(formatDeadlineDisplay(p))}</strong></div>
+                          ${
+                            p.pdfUrl
+                              ? `<button data-action="download-pdf" data-id="${escapeHtml(p.id)}" class="mt-1 inline-flex items-center gap-1 text-xs font-bold text-rose-700 hover:underline">
+                                  📄 Download Experiment PDF
+                                </button>`
+                              : ""
+                          }
+                        </div>`;
+                      })
+                      .join("")
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderInspectPracticalModal(batchId) {
+      if (!uiState.inspectPracticalId) return "";
+      const prac = appData.practicals.find((p) => p.id === uiState.inspectPracticalId);
+      if (!prac) return "";
+      const students = getBatchStudents(batchId);
+      const submitted = [];
+      const notSubmitted = [];
+
+      students.forEach((stu) => {
+        const sub = appData.submissions[getSubKey(prac.id, stu.id)];
+        if (sub && sub.status === "Completed") {
+          submitted.push({ stu, sub, late: isSubmissionLate(prac, sub) });
+        } else {
+          notSubmitted.push({ stu, status: sub?.status || "Not Completed" });
+        }
+      });
+
+      return `
+        <div class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+            <div class="bg-slate-900 text-white p-5 flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-indigo-500/30 text-indigo-200">${escapeHtml(prac.type)}</span>
+                  <span class="text-xs text-slate-400">Shared Class Roster (Marks & Remarks Private)</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold mt-1">${escapeHtml(prac.title)}</h3>
+                <p class="text-xs text-slate-300 mt-1">Cutoff Deadline: <strong>${escapeHtml(formatDeadlineDisplay(prac))}</strong></p>
+              </div>
+              <button data-action="close-inspect-practical" class="text-slate-400 hover:text-white p-1.5 rounded-lg">✕</button>
+            </div>
+
+            <div class="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
+              ${
+                prac.pdfUrl
+                  ? `<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-3">
+                      <div class="text-xs sm:text-sm font-bold text-rose-950">📄 Attached Manual: ${escapeHtml(prac.pdfLabel || "Experiment PDF")}</div>
+                      <button data-action="download-pdf" data-id="${escapeHtml(prac.id)}" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shrink-0">
+                        Download PDF
+                      </button>
+                    </div>`
+                  : ""
+              }
+
+              <div class="grid md:grid-cols-2 gap-4">
+                <div class="border border-emerald-200 rounded-xl overflow-hidden">
+                  <div class="bg-emerald-50 px-3.5 py-2.5 border-b border-emerald-200 font-extrabold text-xs uppercase text-emerald-900">
+                    ✓ Submitted Students (${submitted.length})
+                  </div>
+                  <div class="p-3 space-y-2 max-h-72 overflow-y-auto">
+                    ${
+                      submitted.length === 0
+                        ? `<p class="text-xs text-slate-400 text-center py-4">None yet</p>`
+                        : submitted
+                            .map(
+                              ({ stu, sub, late }) => `
+                          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                            <div>
+                              <div class="font-bold text-xs text-slate-900">
+                                <span class="font-mono text-indigo-700">#${escapeHtml(stu.rollNo)}</span> ${escapeHtml(stu.name)}
+                              </div>
+                              <div class="text-[11px] text-slate-500">${escapeHtml(formatDateTimeDisplay(sub.submittedAt))}</div>
+                            </div>
+                            ${
+                              late
+                                ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-orange-100 text-orange-800 border border-orange-300">LATE</span>`
+                                : `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">ON TIME</span>`
+                            }
+                          </div>`
+                            )
+                            .join("")
+                    }
+                  </div>
+                </div>
+
+                <div class="border border-amber-200 rounded-xl overflow-hidden">
+                  <div class="bg-amber-50 px-3.5 py-2.5 border-b border-amber-200 font-extrabold text-xs uppercase text-amber-900">
+                    ⏳ Not Submitted (${notSubmitted.length})
+                  </div>
+                  <div class="p-3 space-y-2 max-h-72 overflow-y-auto">
+                    ${
+                      notSubmitted.length === 0
+                        ? `<p class="text-xs text-emerald-700 font-bold text-center py-4">Everyone has submitted!</p>`
+                        : notSubmitted
+                            .map(
+                              ({ stu, status }) => `
+                          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                            <div class="font-bold text-xs text-slate-800">
+                              <span class="font-mono text-amber-700">#${escapeHtml(stu.rollNo)}</span> ${escapeHtml(stu.name)}
+                            </div>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">
+                              ${status === "Absent" ? "ABSENT" : "PENDING"}
+                            </span>
+                          </div>`
+                            )
+                            .join("")
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 12. TEACHER WORKSPACE & MANAGEMENT CONSOLE (FIREBASE AUTH GUARDED)
+    // =========================================================================
+    function renderTeacherWorkspaceView() {
+      if (!currentTeacherUser) {
+        saveSession({ role: "guest" });
+        return renderLandingView();
+      }
+
+      const batchId = uiState.teacherBatchId || appData.batches[0]?.id;
+      const batch = appData.batches.find((b) => b.id === batchId) || appData.batches[0];
+      const students = batch ? getBatchStudents(batch.id) : [];
+      const practicals = batch ? getBatchPracticals(batch.id) : [];
+
+      return `
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+          ${
+            cloudEmptyOnServer
+              ? `
+            <div class="bg-indigo-950 text-white rounded-2xl p-4 sm:p-5 border border-indigo-700 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-sky-300">First-Time Cloud Setup</div>
+                <h2 class="text-base sm:text-lg font-extrabold mt-0.5">Your Firestore Database is Ready!</h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Push the sample Class 11 & Class 12 CBSE Physics dataset to your cloud database so students can log in right away.</p>
+              </div>
+              <button data-action="seed-cloud-data" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow shrink-0">
+                ☁ Seed Demo Data to Cloud
+              </button>
+            </div>`
+              : ""
+          }
+
+          <!-- Teacher Header & Batch Switcher Bar -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Teacher Administration Console</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
+                  ✓ ${escapeHtml(currentTeacherUser.email)}
+                </span>
+              </div>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Karan Gautam, PGT Physics</h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+                <span class="text-xs font-bold text-slate-500 pl-2">Batch:</span>
+                <select id="teacher-batch-select" class="bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-extrabold text-slate-900">
+                  ${appData.batches
+                    .map((b) => `<option value="${escapeHtml(b.id)}" ${batch?.id === b.id ? "selected" : ""}>${escapeHtml(b.name)}</option>`)
+                    .join("")}
+                </select>
+                <button data-action="create-batch-prompt" title="Add New Batch/Section" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+                  + Batch
+                </button>
+                ${
+                  appData.batches.length > 1 && batch
+                    ? `<button data-action="delete-current-batch" title="Delete Current Batch" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold">
+                        🗑
+                      </button>`
+                    : ""
+                }
+              </div>
+            </div>
+          </div>
+
+          <!-- Teacher Workspace Navigation Tabs -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+            ${[
+              { id: "submissions", label: "✓ Submission Log", count: null },
+              { id: "practicals", label: "🔬 Practicals & PDFs", count: practicals.length },
+              { id: "students", label: "🎓 Student Roster", count: students.length },
+              { id: "print", label: "🖨 Print Center", count: null }
+            ]
+              .map(
+                (t) => `
+              <button data-action="set-teacher-tab" data-tab="${t.id}"
+                class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 ${
+                  uiState.teacherTab === t.id
+                    ? "bg-indigo-600 text-white shadow"
+                    : "text-slate-600 hover:bg-slate-50"
+                }">
+                <span>${t.label}</span>
+                ${t.count !== null ? `<span class="px-1.5 py-0.5 rounded-full text-[11px] ${uiState.teacherTab === t.id ? "bg-white/20" : "bg-slate-200 text-slate-700"}">${t.count}</span>` : ""}
+              </button>`
+              )
+              .join("")}
+          </div>
+
+          ${
+            uiState.teacherTab === "submissions"
+              ? renderTeacherSubmissionsTab(batch, students, practicals)
+              : uiState.teacherTab === "practicals"
+              ? renderTeacherPracticalsTab(batch, practicals)
+              : uiState.teacherTab === "students"
+              ? renderTeacherStudentsTab(batch, students)
+              : renderTeacherPrintTab(batch)
+          }
+        </main>
+
+        ${renderEditSubmissionModal()}
+        ${renderPracticalFormModal()}
+        ${renderStudentModal()}
+      `;
+    }
+
+    function renderTeacherSubmissionsTab(batch, students, practicals) {
+      if (!batch || practicals.length === 0) {
+        return `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500">
+          Add at least one Practical or Investigatory Project in the <strong>Practicals & PDFs</strong> tab to begin logging submissions.
+        </div>`;
+      }
+
+      const activePrac = practicals.find((p) => p.id === uiState.teacherSelectedPracticalId) || practicals[0];
+      const selectedBulk = uiState.bulkSelectedStudentIds || [];
+
+      return `
+        <div class="space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <label class="text-xs font-extrabold uppercase text-slate-500">Select Practical:</label>
+              <select id="teacher-sub-prac-select" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 max-w-xs sm:max-w-lg">
+                ${practicals
+                  .map(
+                    (p) =>
+                      `<option value="${escapeHtml(p.id)}" ${activePrac.id === p.id ? "selected" : ""}>${escapeHtml(p.title)} (Max: ${p.maxMarks})</option>`
+                  )
+                  .join("")}
+              </select>
+              <span class="text-xs text-slate-500">Cutoff: <strong>${escapeHtml(formatDeadlineDisplay(activePrac))}</strong></span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button data-action="bulk-select-all-pending" data-prac-id="${escapeHtml(activePrac.id)}"
+                class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+                Select All Pending
+              </button>
+              ${
+                selectedBulk.length > 0
+                  ? `<button data-action="bulk-mark-completed" data-prac-id="${escapeHtml(activePrac.id)}"
+                      class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow">
+                      ✓ Mark ${selectedBulk.length} Selected Completed Now
+                    </button>`
+                  : ""
+              }
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase text-slate-600">
+                    <th class="p-3.5 w-10 text-center">Bulk</th>
+                    <th class="p-3.5 w-20">Roll No</th>
+                    <th class="p-3.5">Student Name</th>
+                    <th class="p-3.5">Status & Late Tag</th>
+                    <th class="p-3.5">Submitted Timestamp</th>
+                    <th class="p-3.5 w-24">Marks</th>
+                    <th class="p-3.5">Private Remarks</th>
+                    <th class="p-3.5 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-sm">
+                  ${students
+                    .map((stu) => {
+                      const sub = appData.submissions[getSubKey(activePrac.id, stu.id)];
+                      const completed = sub && sub.status === "Completed";
+                      const late = isSubmissionLate(activePrac, sub);
+                      const checked = selectedBulk.includes(stu.id);
+
+                      return `
+                        <tr class="hover:bg-slate-50/80 transition">
+                          <td class="p-3.5 text-center">
+                            <input type="checkbox" data-action="toggle-bulk-student" data-stu-id="${escapeHtml(stu.id)}" ${checked ? "checked" : ""}
+                              class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                          </td>
+                          <td class="p-3.5 font-mono font-bold text-slate-900 tabular-nums">${escapeHtml(stu.rollNo)}</td>
+                          <td class="p-3.5 font-bold text-slate-900">${escapeHtml(stu.name)}</td>
+                          <td class="p-3.5">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                              ${
+                                completed
+                                  ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">COMPLETED</span>`
+                                  : `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${
+                                      sub?.status === "Absent"
+                                        ? "bg-rose-100 text-rose-800"
+                                        : "bg-amber-100 text-amber-800"
+                                    }">${sub?.status === "Absent" ? "ABSENT" : "NOT COMPLETED"}</span>`
+                              }
+                              ${
+                                late
+                                  ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-orange-100 text-orange-800 border border-orange-300">LATE SUBMISSION</span>`
+                                  : ""
+                              }
+                            </div>
+                          </td>
+                          <td class="p-3.5 text-xs text-slate-600 font-mono">
+                            ${completed ? escapeHtml(formatDateTimeDisplay(sub.submittedAt)) : "—"}
+                          </td>
+                          <td class="p-3.5 font-mono font-bold text-indigo-700 tabular-nums">
+                            ${typeof sub?.marks === "number" ? `${sub.marks}/${activePrac.maxMarks}` : "—"}
+                          </td>
+                          <td class="p-3.5 text-xs text-slate-600 max-w-xs truncate">
+                            ${escapeHtml(sub?.remarks || "—")}
+                          </td>
+                          <td class="p-3.5 text-right">
+                            <button data-action="open-edit-sub" data-prac-id="${escapeHtml(activePrac.id)}" data-stu-id="${escapeHtml(stu.id)}"
+                              class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs">
+                              Log / Grade
+                            </button>
+                          </td>
+                        </tr>`;
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEditSubmissionModal() {
+      if (!uiState.editSubmissionTarget) return "";
+      const { practicalId, studentId } = uiState.editSubmissionTarget;
+      const prac = appData.practicals.find((p) => p.id === practicalId);
+      const stu = appData.students.find((s) => s.id === studentId);
+      if (!prac || !stu) return "";
+
+      const existing = appData.submissions[getSubKey(practicalId, studentId)] || {
+        status: "Completed",
+        submittedAt: new Date().toISOString().slice(0, 16),
+        marks: prac.maxMarks,
+        remarks: ""
+      };
+      const defaultDateTime = existing.submittedAt || new Date().toISOString().slice(0, 16);
+
+      return `
+        <div class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-indigo-300 font-bold">Roll #${escapeHtml(stu.rollNo)} • ${escapeHtml(stu.name)}</div>
+                <h3 class="font-extrabold text-base truncate max-w-sm">${escapeHtml(prac.title)}</h3>
+              </div>
+              <button data-action="close-edit-sub" class="text-slate-400 hover:text-white p-1.5">✕</button>
+            </div>
+
+            <form id="edit-submission-form" class="p-5 space-y-4">
+              <input type="hidden" name="practicalId" value="${escapeHtml(prac.id)}" />
+              <input type="hidden" name="studentId" value="${escapeHtml(stu.id)}" />
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Submission Status</label>
+                  <select name="status" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
+                    <option value="Completed" ${existing.status === "Completed" ? "selected" : ""}>Completed</option>
+                    <option value="Not Completed" ${existing.status === "Not Completed" ? "selected" : ""}>Not Completed</option>
+                    <option value="Absent" ${existing.status === "Absent" ? "selected" : ""}>Absent</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Marks (Max ${prac.maxMarks})</label>
+                  <input type="number" step="0.5" min="0" max="${prac.maxMarks}" name="marks"
+                    value="${typeof existing.marks === "number" ? existing.marks : ""}" placeholder="e.g. ${prac.maxMarks}"
+                    class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-bold" />
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-xs font-bold text-slate-700 uppercase">Exact Submission Date & Time</label>
+                  <span class="text-[11px] text-slate-500">Cutoff: ${escapeHtml(formatDeadlineDisplay(prac))}</span>
+                </div>
+                <input type="datetime-local" name="submittedAt" value="${escapeHtml(defaultDateTime)}"
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono" />
+                <p class="text-[11px] text-orange-700 mt-1">
+                  * Automatically tagged <strong>LATE SUBMISSION</strong> if timestamp is past cutoff deadline.
+                </p>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Private Teacher Remarks (Visible ONLY to Student)</label>
+                <textarea name="remarks" rows="3" placeholder="Write constructive feedback on graph accuracy, viva, or observations..."
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm">${escapeHtml(existing.remarks || "")}</textarea>
+              </div>
+
+              <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                <button type="button" data-action="close-edit-sub" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold">Cancel</button>
+                <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow">
+                  Save & Sync
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTeacherPracticalsTab(batch, practicals) {
+      if (!batch) return "";
+      return `
+        <div class="space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-extrabold text-base text-slate-900">Syllabus, Deadlines & Lab Manual PDFs</h2>
+              <p class="text-xs text-slate-500">Toggle "Live" to publish experiments with countdowns to students' Live Practicals tab.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="cbse-preset-select" class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-slate-800">
+                <option value="">⚡ Quick-Add CBSE Physics Preset...</option>
+                ${CBSE_PRESETS.map(
+                  (preset, i) => `<option value="${i}">[${preset.classLevel}] ${escapeHtml(preset.title)}</option>`
+                ).join("")}
+              </select>
+
+              <button data-action="open-add-practical" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow">
+                + Add Practical / Project
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${
+              practicals.length === 0
+                ? `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500">No practicals added for this batch yet.</div>`
+                : practicals
+                    .map(
+                      (p, idx) => `
+                  <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-1.5 flex-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">#${idx + 1}</span>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${escapeHtml(p.type)}</span>
+                        <span class="text-xs font-mono font-bold text-slate-500">Max Marks: ${p.maxMarks}</span>
+                        ${
+                          p.pdfUrl
+                            ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+                                📄 ${escapeHtml(p.pdfLabel || "PDF Attached")}
+                              </span>`
+                            : `<span class="text-xs text-slate-400">No PDF</span>`
+                        }
+                      </div>
+
+                      <h3 class="font-extrabold text-base text-slate-900">${escapeHtml(p.title)}</h3>
+                      <p class="text-xs text-slate-600">${escapeHtml(p.description || "")}</p>
+                      <div class="text-xs text-slate-500">
+                        Fixed Cutoff: <strong class="text-slate-800">${escapeHtml(formatDeadlineDisplay(p))}</strong>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100">
+                      <button data-action="toggle-practical-live" data-id="${escapeHtml(p.id)}"
+                        class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
+                          p.isLive
+                            ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                            : "bg-slate-100 text-slate-600 border-slate-300"
+                        }">
+                        ${p.isLive ? "🟢 Live / Active" : "⚪ Inactive"}
+                      </button>
+
+                      <button data-action="move-practical" data-id="${escapeHtml(p.id)}" data-dir="-1" ${idx === 0 ? "disabled" : ""}
+                        class="p-2 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30 text-xs font-bold" title="Move Up">↑</button>
+                      <button data-action="move-practical" data-id="${escapeHtml(p.id)}" data-dir="1" ${idx === practicals.length - 1 ? "disabled" : ""}
+                        class="p-2 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30 text-xs font-bold" title="Move Down">↓</button>
+
+                      <button data-action="open-edit-practical" data-id="${escapeHtml(p.id)}"
+                        class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">
+                        Edit / PDF
+                      </button>
+                      <button data-action="delete-practical" data-id="${escapeHtml(p.id)}"
+                        class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">
+                        Delete
+                      </button>
+                    </div>
+                  </div>`
+                    )
+                    .join("")
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPracticalFormModal() {
+      if (!uiState.practicalModal) return "";
+      const { mode, item } = uiState.practicalModal;
+      const isEdit = mode === "edit";
+
+      return `
+        <div class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+              <h3 class="font-extrabold text-base">${isEdit ? "Edit Practical / Project & PDF" : "Add Practical / Project"}</h3>
+              <button data-action="close-practical-modal" class="text-slate-400 hover:text-white p-1.5">✕</button>
+            </div>
+
+            <form id="practical-form" class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+              <input type="hidden" name="mode" value="${escapeHtml(mode)}" />
+              <input type="hidden" name="id" value="${escapeHtml(item.id || "")}" />
+
+              <div class="grid sm:grid-cols-3 gap-3">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Category Type</label>
+                  <select name="type" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
+                    <option value="Practical" ${item.type === "Practical" ? "selected" : ""}>Physics Practical</option>
+                    <option value="Investigatory Project" ${item.type === "Investigatory Project" ? "selected" : ""}>Investigatory Project</option>
+                    <option value="Assignment" ${item.type === "Assignment" ? "selected" : ""}>Lab Assignment / Viva</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Max Marks</label>
+                  <input type="number" name="maxMarks" min="1" max="100" value="${escapeHtml(item.maxMarks || 10)}" required
+                    class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-bold" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Experiment / Project Title</label>
+                <input type="text" name="title" value="${escapeHtml(item.title || "")}" placeholder="e.g. Exp 1: Ohm's Law — Resistivity of Wire" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Instructions / Aim Summary</label>
+                <textarea name="description" rows="2" placeholder="Brief apparatus, graph instructions, or project guidelines..."
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">${escapeHtml(item.description || "")}</textarea>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Fixed Due Date</label>
+                  <input type="date" name="dueDate" value="${escapeHtml(item.dueDate || getRelativeDateStr(5))}" required
+                    class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Cutoff Time</label>
+                  <input type="time" name="cutoffTime" value="${escapeHtml(item.cutoffTime || "16:00")}" required
+                    class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono" />
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold uppercase text-slate-800">📄 Downloadable Lab Manual / Worksheet PDF</span>
+                  ${
+                    item.pdfUrl
+                      ? `<button type="button" data-action="remove-modal-pdf" class="text-xs font-bold text-rose-600 hover:underline">Remove PDF</button>`
+                      : ""
+                  }
+                </div>
+
+                <input type="hidden" id="modal-pdf-data-url" name="pdfUrl" value="${escapeHtml(item.pdfUrl || "")}" />
+
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Paste Google Drive PDF Link or Direct URL (Recommended)</label>
+                  <input type="text" id="modal-pdf-link-input" placeholder="https://drive.google.com/file/d/..."
+                    value="${item.pdfUrl && !item.pdfUrl.startsWith("data:") ? escapeHtml(item.pdfUrl) : ""}"
+                    class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono" />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Or Select PDF File (&lt;600 KB embedded cloud sync)</label>
+                  <input type="file" id="modal-pdf-file-input" accept="application/pdf"
+                    class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700" />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Custom PDF Button Label</label>
+                  <input type="text" id="modal-pdf-label-input" name="pdfLabel" value="${escapeHtml(item.pdfLabel || "")}"
+                    placeholder="e.g. CBSE_Ohms_Law_Manual.pdf"
+                    class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs" />
+                </div>
+              </div>
+
+              <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                <input type="checkbox" name="isLive" ${item.isLive ? "checked" : ""} class="w-4 h-4 rounded text-indigo-600" />
+                <span class="text-sm font-bold text-slate-800">Publish immediately to Students' "Live Practicals" tab</span>
+              </label>
+
+              <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                <button type="button" data-action="close-practical-modal" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold">Cancel</button>
+                <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow">
+                  Save & Sync
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTeacherStudentsTab(batch, students) {
+      if (!batch) return "";
+      return `
+        <div class="space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-extrabold text-base text-slate-900">Student Roster & Individual Login Credentials</h2>
+              <p class="text-xs text-slate-500">Add, bulk paste, transfer between batches, or reset personal passwords.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button data-action="open-student-modal" data-mode="add" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+                + Add Student
+              </button>
+              <button data-action="open-student-modal" data-mode="bulk" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+                📋 Bulk Paste Roster
+              </button>
+              <button data-action="open-student-modal" data-mode="slips" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                🔑 Password Slip Sheet
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase text-slate-600">
+                    <th class="p-3.5 w-24">Roll No</th>
+                    <th class="p-3.5">Student Name</th>
+                    <th class="p-3.5">Personal Password</th>
+                    <th class="p-3.5 text-right">Manage Student</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-sm">
+                  ${
+                    students.length === 0
+                      ? `<tr><td colspan="4" class="p-8 text-center text-slate-500">No students in this batch yet.</td></tr>`
+                      : students
+                          .map(
+                            (s) => `
+                        <tr class="hover:bg-slate-50/80">
+                          <td class="p-3.5 font-mono font-extrabold text-slate-900 tabular-nums">${escapeHtml(s.rollNo)}</td>
+                          <td class="p-3.5 font-bold text-slate-900">${escapeHtml(s.name)}</td>
+                          <td class="p-3.5 font-mono text-xs">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 font-bold text-slate-800">${escapeHtml(s.password)}</span>
+                            <button data-action="reset-student-pass" data-id="${escapeHtml(s.id)}" class="ml-2 text-indigo-600 hover:underline font-sans font-bold text-xs">
+                              Reset
+                            </button>
+                          </td>
+                          <td class="p-3.5 text-right space-x-1.5">
+                            ${
+                              appData.batches.length > 1
+                                ? `<button data-action="open-transfer-student" data-id="${escapeHtml(s.id)}"
+                                    class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold">
+                                    Transfer
+                                  </button>`
+                                : ""
+                            }
+                            <button data-action="delete-student" data-id="${escapeHtml(s.id)}"
+                              class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">
+                              Remove
+                            </button>
+                          </td>
+                        </tr>`
+                          )
+                          .join("")
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStudentModal() {
+      if (!uiState.studentModal) return "";
+      const { mode, student } = uiState.studentModal;
+      const currentBatchId = uiState.teacherBatchId;
+
+      if (mode === "add") {
+        return `
+          <div class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+              <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+                <h3 class="font-extrabold text-base">Add Student to Batch</h3>
+                <button data-action="close-student-modal" class="text-slate-400 hover:text-white">✕</button>
+              </div>
+              <form id="add-single-student-form" class="p-5 space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Roll Number (Unique in Batch)</label>
+                  <input type="text" name="rollNo" placeholder="e.g. 104" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Full Student Name</label>
+                  <input type="text" name="name" placeholder="e.g. Meera Krishnan" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Personal Login Password</label>
+                  <input type="text" name="password" placeholder="e.g. phy104" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono" />
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                  <button type="button" data-action="close-student-modal" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold">Cancel</button>
+                  <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">Add Student</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      if (mode === "bulk") {
+        return `
+          <div class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+              <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+                <h3 class="font-extrabold text-base">Bulk Paste Student Roster</h3>
+                <button data-action="close-student-modal" class="text-slate-400 hover:text-white">✕</button>
+              </div>
+              <form id="bulk-paste-students-form" class="p-5 space-y-4">
+                <p class="text-xs text-slate-600">
+                  Paste one student per line formatted as: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold">Roll No, Full Name, Password</code>
+                </p>
+                <textarea name="bulkLines" rows="7" required placeholder="104, Meera Krishnan, phy104&#10;105, Siddharth Rao, phy105&#10;106, Kavya Menon, phy106"
+                  class="w-full p-3 rounded-xl border border-slate-300 font-mono text-xs"></textarea>
+                <div class="flex justify-end gap-2">
+                  <button type="button" data-action="close-student-modal" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold">Cancel</button>
+                  <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">Import Roster</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      if (mode === "transfer" && student) {
+        const otherBatches = appData.batches.filter((b) => b.id !== student.batchId);
+        return `
+          <div class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+              <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+                <h3 class="font-extrabold text-base">Transfer Student Across Batch</h3>
+                <button data-action="close-student-modal" class="text-slate-400 hover:text-white">✕</button>
+              </div>
+              <form id="transfer-student-form" class="p-5 space-y-4">
+                <input type="hidden" name="studentId" value="${escapeHtml(student.id)}" />
+                <p class="text-sm text-slate-700">
+                  Transferring <strong>${escapeHtml(student.name)} (Roll #${escapeHtml(student.rollNo)})</strong> along with existing submission records:
+                </p>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Destination Batch / Section</label>
+                  <select name="targetBatchId" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
+                    ${otherBatches.map((b) => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.name)}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="flex justify-end gap-2">
+                  <button type="button" data-action="close-student-modal" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold">Cancel</button>
+                  <button type="submit" class="px-5 py-2 rounded-xl bg-amber-600 text-white text-sm font-bold">Confirm Transfer</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      if (mode === "slips") {
+        const batch = appData.batches.find((b) => b.id === currentBatchId);
+        const students = getBatchStudents(currentBatchId);
+        const plainSlipText = students
+          .map((s) => `${batch?.name || ""} | Roll: ${s.rollNo} | Name: ${s.name} | Password: ${s.password}`)
+          .join("\n");
+
+        return `
+          <div class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+            <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+              <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+                <div>
+                  <h3 class="font-extrabold text-base">🔑 Roll Number & Password Slip Sheet</h3>
+                  <p class="text-xs text-slate-400">${escapeHtml(batch?.name || "")} • Karan Gautam, PGT Physics</p>
+                </div>
+                <button data-action="close-student-modal" class="text-slate-400 hover:text-white">✕</button>
+              </div>
+              <div class="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
+                <div class="grid sm:grid-cols-2 gap-2.5">
+                  ${students
+                    .map(
+                      (s) => `
+                    <div class="p-3 rounded-xl border border-dashed border-slate-400 bg-slate-50 text-xs">
+                      <div class="font-extrabold text-slate-900">My Practical Pal — ${escapeHtml(batch?.name || "")}</div>
+                      <div class="text-slate-700 mt-0.5">Student: <strong>${escapeHtml(s.name)}</strong></div>
+                      <div class="font-mono mt-1 text-indigo-800 font-bold">Roll ID: ${escapeHtml(s.rollNo)} | Pass: ${escapeHtml(s.password)}</div>
+                    </div>`
+                    )
+                    .join("")}
+                </div>
+
+                <div class="flex flex-wrap justify-end gap-2 pt-3 border-t border-slate-100">
+                  <button data-action="copy-slips-text" data-text="${escapeHtml(plainSlipText)}" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+                    📋 Copy All Credentials
+                  </button>
+                  <button data-action="print-slips" data-batch-id="${escapeHtml(currentBatchId)}" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                    🖨 Print Cut-Out Slips
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return "";
+    }
+
+    function renderTeacherPrintTab(batch) {
+      if (!batch) return "";
+      return `
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl font-bold mb-3">📑</div>
+              <h3 class="font-extrabold text-lg text-slate-900">Full Submission Register</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                Landscape-formatted official register showing Roll No., Student Name, all Practicals/Projects, Marks, Total Score, and Signature column headed by <strong>Karan Gautam, PGT Physics</strong>.
+              </p>
+            </div>
+            <button data-action="print-register" data-batch-id="${escapeHtml(batch.id)}"
+              class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow">
+              🖨 Print Full Register (Landscape)
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl font-bold mb-3">📌</div>
+              <h3 class="font-extrabold text-lg text-slate-900">Pending / Defaulter List</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                Clean notice-board printout listing only students with <strong>Not Completed</strong> or <strong>Absent</strong> practicals along with their missing items and cutoff dates.
+              </p>
+            </div>
+            <button data-action="print-defaulters" data-batch-id="${escapeHtml(batch.id)}"
+              class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow">
+              🖨 Print Defaulter Notice
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl font-bold mb-3">🔑</div>
+              <h3 class="font-extrabold text-lg text-slate-900">Student Password Slips</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                Cut-out individual login slips containing Batch, Roll Number ID, and Personal Password for distribution in the Physics lab.
+              </p>
+            </div>
+            <button data-action="print-slips" data-batch-id="${escapeHtml(batch.id)}"
+              class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow">
+              🖨 Print Credential Slips
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 13. MAIN RENDER CONTROLLER & EVENT DELEGATION
+    // =========================================================================
+    function render() {
+      const root = document.getElementById("app-root");
+      if (!root) return;
+
+      let mainContent = "";
+      if (session.role === "student") {
+        mainContent = renderStudentDashboardView();
+      } else if (session.role === "teacher") {
+        mainContent = renderTeacherWorkspaceView();
+      } else if (session.role === "board") {
+        mainContent = renderClassroomBoardView();
+      } else {
+        mainContent = renderLandingView();
+      }
+
+      root.innerHTML = `
+        ${renderTopHeader()}
+        ${mainContent}
+        <footer class="no-print bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500 mt-auto">
+          <strong>My Practical Pal</strong> • CBSE Physics Lab Portal by <strong>Karan Gautam, PGT Physics</strong>
+        </footer>
+        ${renderConfirmDialog()}
+      `;
+
+      attachFormListeners();
+    }
+
+    function attachFormListeners() {
+      // Student Login Form
+      const stuLoginForm = document.getElementById("student-login-form");
+      if (stuLoginForm) {
+        stuLoginForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const batchId = document.getElementById("stu-login-batch").value;
+          const roll = document.getElementById("stu-login-roll").value.trim();
+          const pass = document.getElementById("stu-login-pass").value.trim();
+
+          const matched = appData.students.find(
+            (s) => s.batchId === batchId && String(s.rollNo).toLowerCase() === roll.toLowerCase() && s.password === pass
+          );
+          if (!matched) {
+            showToast("Invalid Roll Number or Password for selected batch.", "error");
+            return;
+          }
+          saveSession({ role: "student", studentId: matched.id, batchId: matched.batchId });
+          showToast(`Welcome back, ${matched.name}!`, "success");
+          render();
+        });
+      }
+
+      // Teacher Firebase Auth Login Form
+      const teacherLoginForm = document.getElementById("teacher-login-form");
+      if (teacherLoginForm) {
+        teacherLoginForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const email = document.getElementById("teacher-login-email").value.trim();
+          const pass = document.getElementById("teacher-login-pass").value;
+
+          uiState.teacherLoginEmail = email;
+          uiState.isLoggingInTeacher = true;
+          render();
+
+          try {
+            const cred = await signInWithEmailAndPassword(auth, email, pass);
+            currentTeacherUser = cred.user;
+            uiState.isLoggingInTeacher = false;
+            uiState.teacherLoginPass = "";
+            saveSession({ role: "teacher" });
+            showToast(`Verified as ${cred.user.email} — Welcome, Karan Gautam!`, "success");
+            render();
+          } catch (err) {
+            uiState.isLoggingInTeacher = false;
+            render();
+            showToast("Firebase Teacher Login failed: " + (err.message || "Invalid credentials"), "error");
+          }
+        });
+      }
+
+      // Classroom Board Selectors
+      const boardBatchSel = document.getElementById("board-batch-select");
+      if (boardBatchSel) {
+        boardBatchSel.addEventListener("change", (e) => {
+          uiState.boardBatchId = e.target.value;
+          uiState.boardPracticalId = null;
+          render();
+        });
+      }
+      const boardPracSel = document.getElementById("board-prac-select");
+      if (boardPracSel) {
+        boardPracSel.addEventListener("change", (e) => {
+          uiState.boardPracticalId = e.target.value;
+          render();
+        });
+      }
+
+      // Teacher Batch & Practical Selectors
+      const teacherBatchSel = document.getElementById("teacher-batch-select");
+      if (teacherBatchSel) {
+        teacherBatchSel.addEventListener("change", (e) => {
+          uiState.teacherBatchId = e.target.value;
+          uiState.teacherSelectedPracticalId = null;
+          uiState.bulkSelectedStudentIds = [];
+          render();
+        });
+      }
+      const teacherSubPracSel = document.getElementById("teacher-sub-prac-select");
+      if (teacherSubPracSel) {
+        teacherSubPracSel.addEventListener("change", (e) => {
+          uiState.teacherSelectedPracticalId = e.target.value;
+          uiState.bulkSelectedStudentIds = [];
+          render();
+        });
+      }
+
+      // CBSE Preset Quick-Add Dropdown
+      const presetSel = document.getElementById("cbse-preset-select");
+      if (presetSel) {
+        presetSel.addEventListener("change", (e) => {
+          const idx = e.target.value;
+          if (idx === "") return;
+          const preset = CBSE_PRESETS[Number(idx)];
+          if (!preset) return;
+          const samplePdf = generateSamplePhysicsPDFDataUrl(preset.title, preset.aim, preset.apparatus);
+          commitCloudChange((data) => {
+            const batchPracs = data.practicals.filter((p) => p.batchId === uiState.teacherBatchId);
+            data.practicals.push({
+              id: "prac-" + Date.now(),
+              batchId: uiState.teacherBatchId,
+              order: batchPracs.length + 1,
+              type: preset.type,
+              title: preset.title,
+              description: preset.aim,
+              dueDate: getRelativeDateStr(7),
+              cutoffTime: "16:00",
+              maxMarks: preset.maxMarks,
+              isLive: true,
+              pdfUrl: samplePdf,
+              pdfLabel: preset.title.replace(/[^a-zA-Z0-9]/g, "_").slice(0, 28) + ".pdf"
+            });
+          }, `Added CBSE Preset: ${preset.title}`);
+        });
+      }
+
+      // Edit Submission Form
+      const editSubForm = document.getElementById("edit-submission-form");
+      if (editSubForm) {
+        editSubForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fd = new FormData(editSubForm);
+          const practicalId = fd.get("practicalId");
+          const studentId = fd.get("studentId");
+          const status = fd.get("status");
+          const submittedAt = fd.get("submittedAt");
+          const rawMarks = fd.get("marks");
+          const remarks = fd.get("remarks").trim();
+          const marks = rawMarks !== "" && rawMarks !== null ? Number(rawMarks) : null;
+
+          commitCloudChange((data) => {
+            data.submissions[getSubKey(practicalId, studentId)] = {
+              status,
+              submittedAt: status === "Completed" ? submittedAt : "",
+              marks,
+              remarks
+            };
+          }, "Submission & evaluation saved");
+          uiState.editSubmissionTarget = null;
+          render();
+        });
+      }
+
+      // PDF File Input in Practical Modal
+      const pdfFileInput = document.getElementById("modal-pdf-file-input");
+      if (pdfFileInput) {
+        pdfFileInput.addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const labelInput = document.getElementById("modal-pdf-label-input");
+          const hiddenUrlInput = document.getElementById("modal-pdf-data-url");
+          const linkInput = document.getElementById("modal-pdf-link-input");
+
+          if (labelInput && !labelInput.value) labelInput.value = file.name;
+
+          if (file.size <= 600 * 1024) {
+            const reader = new FileReader();
+            reader.onload = () => {
+              if (hiddenUrlInput) hiddenUrlInput.value = reader.result;
+              if (linkInput) linkInput.value = "";
+              showToast(`Attached ${file.name} (${Math.round(file.size / 1024)} KB)`, "success");
+            };
+            reader.readAsDataURL(file);
+            return;
+          }
+
+          if (storage) {
+            try {
+              showToast("Uploading PDF to Firebase Storage...", "info");
+              const sRef = storageRef(storage, `practical_pdfs/${Date.now()}_${file.name}`);
+              await uploadBytes(sRef, file);
+              const downloadUrl = await getDownloadURL(sRef);
+              if (hiddenUrlInput) hiddenUrlInput.value = downloadUrl;
+              if (linkInput) linkInput.value = downloadUrl;
+              showToast("PDF uploaded to Firebase Storage!", "success");
+            } catch (_) {
+              showToast("File is over 600 KB and Storage bucket is not active. Upload PDF to Google Drive and paste its share link above!", "error");
+            }
+          } else {
+            showToast("File is over 600 KB. Upload PDF to Google Drive and paste its share link above!", "error");
+          }
+        });
+      }
+
+      // Practical Add/Edit Form
+      const pracForm = document.getElementById("practical-form");
+      if (pracForm) {
+        pracForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fd = new FormData(pracForm);
+          const mode = fd.get("mode");
+          const id = fd.get("id");
+          const linkVal = document.getElementById("modal-pdf-link-input")?.value.trim();
+          const hiddenVal = document.getElementById("modal-pdf-data-url")?.value.trim();
+          const finalPdfUrl = linkVal || hiddenVal || "";
+          const pdfLabel = fd.get("pdfLabel").trim() || (finalPdfUrl ? "Lab_Manual.pdf" : "");
+
+          const payload = {
+            type: fd.get("type"),
+            title: fd.get("title").trim(),
+            description: fd.get("description").trim(),
+            dueDate: fd.get("dueDate"),
+            cutoffTime: fd.get("cutoffTime"),
+            maxMarks: Number(fd.get("maxMarks")) || 10,
+            isLive: fd.get("isLive") === "on",
+            pdfUrl: finalPdfUrl,
+            pdfLabel
+          };
+
+          commitCloudChange((data) => {
+            if (mode === "edit" && id) {
+              const idx = data.practicals.findIndex((p) => p.id === id);
+              if (idx !== -1) data.practicals[idx] = { ...data.practicals[idx], ...payload };
+            } else {
+              const batchPracs = data.practicals.filter((p) => p.batchId === uiState.teacherBatchId);
+              data.practicals.push({
+                id: "prac-" + Date.now(),
+                batchId: uiState.teacherBatchId,
+                order: batchPracs.length + 1,
+                ...payload
+              });
+            }
+          }, mode === "edit" ? "Practical updated" : "Practical added");
+
+          uiState.practicalModal = null;
+          render();
+        });
+      }
+
+      // Add Single Student Form
+      const addStuForm = document.getElementById("add-single-student-form");
+      if (addStuForm) {
+        addStuForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fd = new FormData(addStuForm);
+          const rollNo = fd.get("rollNo").trim();
+          const name = fd.get("name").trim();
+          const password = fd.get("password").trim();
+          const batchId = uiState.teacherBatchId;
+
+          const dup = appData.students.some(
+            (s) => s.batchId === batchId && String(s.rollNo).toLowerCase() === rollNo.toLowerCase()
+          );
+          if (dup) {
+            showToast(`Roll Number ${rollNo} already exists in this batch!`, "error");
+            return;
+          }
+
+          commitCloudChange((data) => {
+            data.students.push({
+              id: "stu-" + Date.now(),
+              batchId,
+              rollNo,
+              name,
+              password
+            });
+          }, `Added ${name} (Roll #${rollNo})`);
+          uiState.studentModal = null;
+          render();
+        });
+      }
+
+      // Bulk Paste Roster Form
+      const bulkStuForm = document.getElementById("bulk-paste-students-form");
+      if (bulkStuForm) {
+        bulkStuForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const lines = new FormData(bulkStuForm).get("bulkLines").split(/\r?\n/);
+          const batchId = uiState.teacherBatchId;
+          let addedCount = 0;
+
+          commitCloudChange((data) => {
+            lines.forEach((line, i) => {
+              const parts = line.split(",").map((p) => p.trim());
+              if (parts.length >= 2 && parts[0] && parts[1]) {
+                const rollNo = parts[0];
+                const name = parts[1];
+                const password = parts[2] || `phy${rollNo}`;
+                const exists = data.students.some(
+                  (s) => s.batchId === batchId && String(s.rollNo).toLowerCase() === rollNo.toLowerCase()
+                );
+                if (!exists) {
+                  data.students.push({
+                    id: `stu-${Date.now()}-${i}`,
+                    batchId,
+                    rollNo,
+                    name,
+                    password
+                  });
+                  addedCount++;
+                }
+              }
+            });
+          }, `Imported ${addedCount} new students`);
+          uiState.studentModal = null;
+          render();
+        });
+      }
+
+      // Transfer Student Form
+      const transferForm = document.getElementById("transfer-student-form");
+      if (transferForm) {
+        transferForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fd = new FormData(transferForm);
+          const studentId = fd.get("studentId");
+          const targetBatchId = fd.get("targetBatchId");
+
+          commitCloudChange((data) => {
+            const stu = data.students.find((s) => s.id === studentId);
+            if (stu) stu.batchId = targetBatchId;
+          }, "Student transferred to target batch");
+          uiState.studentModal = null;
+          render();
+        });
+      }
+    }
+
+    // Global Click Delegation
+    document.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const action = btn.getAttribute("data-action");
+
+      switch (action) {
+        case "go-home":
+          if (currentTeacherUser) {
+            saveSession({ role: "teacher" });
+          } else {
+            saveSession({ role: "guest" });
+          }
+          render();
+          break;
+
+        case "logout":
+          if (currentTeacherUser) {
+            await signOut(auth).catch(() => {});
+          }
+          saveSession({ role: "guest" });
+          showToast("Signed out safely.", "info");
+          render();
+          break;
+
+        case "install-pwa":
+          if (uiState.deferredInstallPrompt) {
+            uiState.deferredInstallPrompt.prompt();
+            uiState.deferredInstallPrompt = null;
+            render();
+          }
+          break;
+
+        case "fill-demo-student":
+          uiState.studentLoginBatchId = appData.batches[0]?.id || "batch-12a";
+          uiState.studentLoginRoll = "101";
+          uiState.studentLoginPass = "phy101";
+          render();
+          break;
+
+        case "open-classroom-board":
+          saveSession({ role: "board" });
+          render();
+          break;
+
+        case "toggle-fullscreen":
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.().catch(() => {});
+          } else {
+            document.exitFullscreen?.().catch(() => {});
+          }
+          break;
+
+        case "set-student-tab":
+          uiState.studentTab = btn.getAttribute("data-tab");
+          render();
+          break;
+
+        case "toggle-notif-drawer":
+          uiState.showNotificationsDrawer = !uiState.showNotificationsDrawer;
+          render();
+          break;
+
+        case "download-pdf":
+          triggerPdfDownload(btn.getAttribute("data-id"));
+          break;
+
+        case "inspect-practical":
+          uiState.inspectPracticalId = btn.getAttribute("data-id");
+          render();
+          break;
+
+        case "close-inspect-practical":
+          uiState.inspectPracticalId = null;
+          render();
+          break;
+
+        case "seed-cloud-data": {
+          const fresh = createDefaultDemoData();
+          commitCloudChange((data) => {
+            Object.assign(data, fresh);
+          }, "Demo data pushed to Firebase Cloud");
+          break;
+        }
+
+        case "set-teacher-tab":
+          uiState.teacherTab = btn.getAttribute("data-tab");
+          render();
+          break;
+
+        case "create-batch-prompt": {
+          const newName = `Class ${11 + (appData.batches.length % 2)} - Sec ${String.fromCharCode(65 + appData.batches.length)}`;
+          commitCloudChange((data) => {
+            const newId = "batch-" + Date.now();
+            data.batches.push({ id: newId, name: newName, academicYear: "2026-27" });
+            uiState.teacherBatchId = newId;
+          }, `Created batch "${newName}"`);
+          break;
+        }
+
+        case "delete-current-batch": {
+          const targetId = uiState.teacherBatchId;
+          const b = appData.batches.find((x) => x.id === targetId);
+          if (!b) return;
+          uiState.confirmDialog = {
+            title: `Delete Batch "${b.name}"?`,
+            message: "This will permanently remove this batch, its students, and its practical records.",
+            onConfirm: () => {
+              commitCloudChange((data) => {
+                data.batches = data.batches.filter((x) => x.id !== targetId);
+                data.students = data.students.filter((s) => s.batchId !== targetId);
+                data.practicals = data.practicals.filter((p) => p.batchId !== targetId);
+                uiState.teacherBatchId = data.batches[0]?.id || "";
+              }, `Deleted batch ${b.name}`);
+            }
+          };
+          render();
+          break;
+        }
+
+        case "cancel-confirm":
+          uiState.confirmDialog = null;
+          render();
+          break;
+
+        case "accept-confirm":
+          if (uiState.confirmDialog?.onConfirm) uiState.confirmDialog.onConfirm();
+          uiState.confirmDialog = null;
+          render();
+          break;
+
+        case "toggle-bulk-student": {
+          const stuId = btn.getAttribute("data-stu-id");
+          const set = new Set(uiState.bulkSelectedStudentIds || []);
+          if (set.has(stuId)) set.delete(stuId);
+          else set.add(stuId);
+          uiState.bulkSelectedStudentIds = Array.from(set);
+          render();
+          break;
+        }
+
+        case "bulk-select-all-pending": {
+          const pracId = btn.getAttribute("data-prac-id");
+          const students = getBatchStudents(uiState.teacherBatchId);
+          uiState.bulkSelectedStudentIds = students
+            .filter((s) => appData.submissions[getSubKey(pracId, s.id)]?.status !== "Completed")
+            .map((s) => s.id);
+          render();
+          break;
+        }
+
+        case "bulk-mark-completed": {
+          const pracId = btn.getAttribute("data-prac-id");
+          const prac = appData.practicals.find((p) => p.id === pracId);
+          const selectedIds = uiState.bulkSelectedStudentIds || [];
+          const nowIso = new Date().toISOString().slice(0, 16);
+
+          commitCloudChange((data) => {
+            selectedIds.forEach((stuId) => {
+              const key = getSubKey(pracId, stuId);
+              const prev = data.submissions[key] || {};
+              data.submissions[key] = {
+                status: "Completed",
+                submittedAt: nowIso,
+                marks: typeof prev.marks === "number" ? prev.marks : prac?.maxMarks || 10,
+                remarks: prev.remarks || ""
+              };
+            });
+          }, `Marked ${selectedIds.length} students Completed`);
+          uiState.bulkSelectedStudentIds = [];
+          render();
+          break;
+        }
+
+        case "open-edit-sub":
+          uiState.editSubmissionTarget = {
+            practicalId: btn.getAttribute("data-prac-id"),
+            studentId: btn.getAttribute("data-stu-id")
+          };
+          render();
+          break;
+
+        case "close-edit-sub":
+          uiState.editSubmissionTarget = null;
+          render();
+          break;
+
+        case "open-add-practical":
+          uiState.practicalModal = {
+            mode: "add",
+            item: {
+              type: "Practical",
+              maxMarks: 10,
+              dueDate: getRelativeDateStr(5),
+              cutoffTime: "16:00",
+              isLive: true
+            }
+          };
+          render();
+          break;
+
+        case "open-edit-practical": {
+          const id = btn.getAttribute("data-id");
+          const item = appData.practicals.find((p) => p.id === id);
+          if (item) {
+            uiState.practicalModal = { mode: "edit", item: { ...item } };
+            render();
+          }
+          break;
+        }
+
+        case "close-practical-modal":
+          uiState.practicalModal = null;
+          render();
+          break;
+
+        case "remove-modal-pdf":
+          if (uiState.practicalModal?.item) {
+            uiState.practicalModal.item.pdfUrl = "";
+            uiState.practicalModal.item.pdfLabel = "";
+            render();
+          }
+          break;
+
+        case "toggle-practical-live": {
+          const id = btn.getAttribute("data-id");
+          commitCloudChange((data) => {
+            const p = data.practicals.find((x) => x.id === id);
+            if (p) p.isLive = !p.isLive;
+          }, "Live status toggled");
+          break;
+        }
+
+        case "move-practical": {
+          const id = btn.getAttribute("data-id");
+          const dir = Number(btn.getAttribute("data-dir"));
+          const list = getBatchPracticals(uiState.teacherBatchId);
+          const idx = list.findIndex((p) => p.id === id);
+          if (idx !== -1 && idx + dir >= 0 && idx + dir < list.length) {
+            commitCloudChange((data) => {
+              const a = data.practicals.find((p) => p.id === list[idx].id);
+              const b = data.practicals.find((p) => p.id === list[idx + dir].id);
+              if (a && b) {
+                const tmp = a.order;
+                a.order = b.order;
+                b.order = tmp;
+              }
+            });
+          }
+          break;
+        }
+
+        case "delete-practical": {
+          const id = btn.getAttribute("data-id");
+          const p = appData.practicals.find((x) => x.id === id);
+          uiState.confirmDialog = {
+            title: "Delete Practical / Project?",
+            message: `Remove "${p?.title}" and its associated submission logs?`,
+            onConfirm: () => {
+              commitCloudChange((data) => {
+                data.practicals = data.practicals.filter((x) => x.id !== id);
+              }, "Practical deleted");
+            }
+          };
+          render();
+          break;
+        }
+
+        case "open-student-modal":
+          uiState.studentModal = { mode: btn.getAttribute("data-mode") };
+          render();
+          break;
+
+        case "open-transfer-student": {
+          const stu = appData.students.find((s) => s.id === btn.getAttribute("data-id"));
+          if (stu) {
+            uiState.studentModal = { mode: "transfer", student: stu };
+            render();
+          }
+          break;
+        }
+
+        case "close-student-modal":
+          uiState.studentModal = null;
+          render();
+          break;
+
+        case "reset-student-pass": {
+          const stuId = btn.getAttribute("data-id");
+          const newPass = "phy" + Math.floor(100 + Math.random() * 900);
+          commitCloudChange((data) => {
+            const s = data.students.find((x) => x.id === stuId);
+            if (s) s.password = newPass;
+          }, `Password reset to "${newPass}"`);
+          break;
+        }
+
+        case "delete-student": {
+          const stuId = btn.getAttribute("data-id");
+          const stu = appData.students.find((s) => s.id === stuId);
+          uiState.confirmDialog = {
+            title: `Remove ${stu?.name}?`,
+            message: `Remove Roll #${stu?.rollNo} (${stu?.name}) from this batch?`,
+            onConfirm: () => {
+              commitCloudChange((data) => {
+                data.students = data.students.filter((s) => s.id !== stuId);
+              }, "Student removed");
+            }
+          };
+          render();
+          break;
+        }
+
+        case "copy-slips-text":
+          copyTextToClipboard(btn.getAttribute("data-text"), "All student credentials copied!");
+          break;
+
+        case "print-register":
+          printSubmissionRegister(btn.getAttribute("data-batch-id"));
+          break;
+
+        case "print-defaulters":
+          printDefaulterList(btn.getAttribute("data-batch-id"));
+          break;
+
+        case "print-slips":
+          printPasswordSlips(btn.getAttribute("data-batch-id"));
+          break;
+      }
+    });
+
+    window.addEventListener("load", () => render());
+    render();
+  </script>
+</body>
+</html>
