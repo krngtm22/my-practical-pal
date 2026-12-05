@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>My Practical Pal — Karan Gautam, PGT Physics</title>
-  <meta name="description" content="My Practical Pal — CBSE Physics Lab Submission, Practical Syllabus & Live Classroom Tracker by Karan Gautam, PGT Physics." />
+  <meta name="description" content="My Practical Pal — CBSE Physics Lab Submission, Practical Syllabus, Notes & Live Classroom Tracker by Karan Gautam, PGT Physics." />
   <meta name="theme-color" content="#0f172a" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -171,7 +171,7 @@
     })();
 
     // =========================================================================
-    // 3. SAMPLE LAB MANUAL PDF & MULTI-PAGE A4 STATUS REPORT PDF GENERATOR
+    // 3. SAMPLE LAB MANUAL / NOTES PDF & MULTI-PAGE A4 STATUS REPORT PDF GENERATOR
     // =========================================================================
     function pdfEscape(str) {
       return String(str || "")
@@ -246,6 +246,23 @@
         { x: 48, y: 580, size: 9.5, bold: false, text: "- Record least count and zero error clearly before taking readings." },
         { x: 48, y: 562, size: 9.5, bold: false, text: "- Plot neat pencil graphs on standard millimeter graph paper." },
         { x: 48, y: 544, size: 9.5, bold: false, text: "- Submit completed practical file before the fixed cutoff timestamp." }
+      ];
+      return buildMultiPageA4PdfDataUrl([items]);
+    }
+
+    function generateSampleChapterNotesPDFDataUrl(className, chapterTitle, summaryText) {
+      const items = [
+        { x: 40, y: 790, size: 13, bold: true, text: "MY PRACTICAL PAL - CBSE PHYSICS CHAPTER STUDY NOTES" },
+        { x: 40, y: 772, size: 10, bold: false, text: `Prepared by: Karan Gautam, PGT Physics   |   Class: ${className}` },
+        { x: 40, y: 754, size: 9, bold: false, text: "--------------------------------------------------------------------------------------------" },
+        { x: 40, y: 734, size: 11.5, bold: true, text: ("CHAPTER: " + chapterTitle).slice(0, 82) },
+        { x: 40, y: 716, size: 9, bold: false, text: "--------------------------------------------------------------------------------------------" },
+        { x: 40, y: 690, size: 10, bold: true, text: "KEY CONCEPTS & REVISION SUMMARY:" },
+        { x: 48, y: 672, size: 9.5, bold: false, text: String(summaryText || "Comprehensive NCERT derivations, formulas, and board exam questions.").slice(0, 88) },
+        { x: 40, y: 642, size: 10, bold: true, text: "EXAM PREPARATION CHECKLIST:" },
+        { x: 48, y: 624, size: 9.5, bold: false, text: "1. Practice all NCERT derivations with labeled ray/circuit diagrams." },
+        { x: 48, y: 606, size: 9.5, bold: false, text: "2. Memorize SI units, dimensional formulas, and standard constants." },
+        { x: 48, y: 588, size: 9.5, bold: false, text: "3. Solve NCERT back exercises and previous year CBSE numericals." }
       ];
       return buildMultiPageA4PdfDataUrl([items]);
     }
@@ -606,7 +623,49 @@
             marks: null,
             remarks: "Complete your graph sheet and submit during tomorrow's remedial lab slot."
           }
-        }
+        },
+        notesClasses: [
+          { id: "nclass-12", name: "Class 12 Physics" },
+          { id: "nclass-11", name: "Class 11 Physics" }
+        ],
+        notesChapters: [
+          {
+            id: "note-12-1",
+            classId: "nclass-12",
+            chapterName: "Chapter 1: Electric Charges and Fields",
+            description: "Complete NCERT derivations, Coulomb's Law, Electric Dipole, and Gauss's Law applications.",
+            pdfUrl: generateSampleChapterNotesPDFDataUrl(
+              "Class 12 Physics",
+              "Chapter 1: Electric Charges and Fields",
+              "Coulomb's law, electric field lines, dipole torque, and Gauss's theorem derivations."
+            ),
+            pdfLabel: "Class12_Ch1_Electrostatics_Notes.pdf"
+          },
+          {
+            id: "note-12-3",
+            classId: "nclass-12",
+            chapterName: "Chapter 3: Current Electricity",
+            description: "Drift velocity, Ohm's law microscopic form, Kirchhoff's rules, and Wheatstone bridge notes.",
+            pdfUrl: generateSampleChapterNotesPDFDataUrl(
+              "Class 12 Physics",
+              "Chapter 3: Current Electricity",
+              "Drift speed relation I = neAvd, internal resistance of cell, and Wheatstone bridge."
+            ),
+            pdfLabel: "Class12_Ch3_Current_Electricity_Notes.pdf"
+          },
+          {
+            id: "note-11-2",
+            classId: "nclass-11",
+            chapterName: "Chapter 2: Units and Measurements",
+            description: "Dimensional analysis, significant figures, and error propagation formulas.",
+            pdfUrl: generateSampleChapterNotesPDFDataUrl(
+              "Class 11 Physics",
+              "Chapter 2: Units and Measurements",
+              "Dimensional homogeneity checks, SI base units, and vernier/screw gauge least count."
+            ),
+            pdfLabel: "Class11_Ch2_Units_Measurements_Notes.pdf"
+          }
+        ]
       };
     }
 
@@ -617,10 +676,10 @@
     const SESSION_KEY = "my_practical_pal_session_v2";
     const STATE_DOC_REF = doc(db, "my_practical_pal", "global_state");
 
-    let appData = loadCachedData();
+    let appData = ensureNotesArrays(loadCachedData());
     let cloudEmptyOnServer = false;
     let currentTeacherUser = null;
-    let session = loadSession(); // { role: 'guest' | 'student' | 'teacher' | 'board', studentId?, batchId? }
+    let session = loadSession(); // { role: 'guest' | 'student' | 'teacher' | 'board' | 'notes', studentId?, batchId? }
 
     let syncState = {
       status: "connecting",
@@ -637,18 +696,24 @@
       teacherLoginPass: "",
       isLoggingInTeacher: false,
 
+      // Public Home Notes Browser state
+      homeNotesClassId: appData.notesClasses[0]?.id || "",
+
       // Student states
       studentTab: "live", // 'live' | 'all'
       showStudentPasswordModal: false,
       inspectPracticalId: null,
 
-      // Teacher 2-Section Console states
-      teacherSection: "practicals", // 'practicals' | 'batches'
+      // Teacher 3-Section Console states ('practicals' | 'batches' | 'notes')
+      teacherSection: "practicals",
       teacherBatchId: appData.batches[0]?.id || "batch-12a",
+      teacherNotesClassId: appData.notesClasses[0]?.id || "",
       activePracticalId: null,
       practicalModal: null,
       studentModal: null,
       batchModal: null,
+      noteClassModal: null,
+      noteChapterModal: null,
       confirmDialog: null,
 
       // Classroom Board states
@@ -663,13 +728,27 @@
       render();
     });
 
+    function ensureNotesArrays(data) {
+      if (!data) data = createDefaultDemoData();
+      if (!Array.isArray(data.notesClasses)) {
+        data.notesClasses = [
+          { id: "nclass-12", name: "Class 12 Physics" },
+          { id: "nclass-11", name: "Class 11 Physics" }
+        ];
+      }
+      if (!Array.isArray(data.notesChapters)) {
+        data.notesChapters = [];
+      }
+      return data;
+    }
+
     function loadCachedData() {
       try {
         const raw = localStorage.getItem(LOCAL_CACHE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.batches) && Array.isArray(parsed.students)) {
-            return parsed;
+            return ensureNotesArrays(parsed);
           }
         }
       } catch (_) {}
@@ -710,6 +789,8 @@
       if (uiState.practicalModal) { uiState.practicalModal = null; render(); return; }
       if (uiState.studentModal) { uiState.studentModal = null; render(); return; }
       if (uiState.batchModal) { uiState.batchModal = null; render(); return; }
+      if (uiState.noteClassModal) { uiState.noteClassModal = null; render(); return; }
+      if (uiState.noteChapterModal) { uiState.noteChapterModal = null; render(); return; }
       if (uiState.showStudentPasswordModal) { uiState.showStudentPasswordModal = false; render(); return; }
       if (uiState.inspectPracticalId) { uiState.inspectPracticalId = null; render(); return; }
 
@@ -720,14 +801,14 @@
         return;
       }
 
-      // 3. Teacher Section 2 (Batches & Students) -> Back to Section 1 (Practicals & Experiments)
-      if (session.role === "teacher" && uiState.teacherSection === "batches") {
+      // 3. Teacher Section 2 or 3 -> Back to Section 1 (Practicals & Experiments)
+      if (session.role === "teacher" && uiState.teacherSection !== "practicals") {
         uiState.teacherSection = "practicals";
         render();
         return;
       }
 
-      // 4. Teacher Root / Student Dashboard / Classroom Board -> Back to Home Portal
+      // 4. Teacher Root / Student Dashboard / Classroom Board / Notes Portal -> Back to Home Portal
       if (session.role !== "guest") {
         saveSession({ role: "guest" });
         render();
@@ -740,6 +821,8 @@
         uiState.practicalModal ||
         uiState.studentModal ||
         uiState.batchModal ||
+        uiState.noteClassModal ||
+        uiState.noteChapterModal ||
         uiState.showStudentPasswordModal ||
         uiState.inspectPracticalId ||
         uiState.activePracticalId ||
@@ -774,7 +857,7 @@
           cloudEmptyOnServer = false;
           const remote = snapshot.data();
           if (remote && Array.isArray(remote.batches)) {
-            appData = remote;
+            appData = ensureNotesArrays(remote);
             saveCachedData(appData);
             if (!appData.batches.some((b) => b.id === uiState.teacherBatchId)) {
               uiState.teacherBatchId = appData.batches[0]?.id || "";
@@ -785,6 +868,12 @@
             }
             if (!appData.batches.some((b) => b.id === uiState.boardBatchId)) {
               uiState.boardBatchId = appData.batches[0]?.id || "";
+            }
+            if (!appData.notesClasses.some((c) => c.id === uiState.homeNotesClassId)) {
+              uiState.homeNotesClassId = appData.notesClasses[0]?.id || "";
+            }
+            if (!appData.notesClasses.some((c) => c.id === uiState.teacherNotesClassId)) {
+              uiState.teacherNotesClassId = appData.notesClasses[0]?.id || "";
             }
           }
         } else {
@@ -810,7 +899,7 @@
         return;
       }
 
-      const nextData = JSON.parse(JSON.stringify(appData));
+      const nextData = ensureNotesArrays(JSON.parse(JSON.stringify(appData)));
       mutatorFn(nextData);
       nextData.updatedAt = new Date().toISOString();
       nextData.updatedBy = currentTeacherUser.email;
@@ -833,7 +922,7 @@
 
     // Student Self-Service Password Update Dispatcher
     async function commitStudentPasswordChange(studentId, newPassword) {
-      const nextData = JSON.parse(JSON.stringify(appData));
+      const nextData = ensureNotesArrays(JSON.parse(JSON.stringify(appData)));
       const target = nextData.students.find((s) => s.id === studentId);
       if (!target) {
         showToast("Student record not found.", "error");
@@ -946,6 +1035,10 @@
         .sort((a, b) => String(a.rollNo).localeCompare(String(b.rollNo), undefined, { numeric: true }));
     }
 
+    function getClassNotesChapters(classId) {
+      return (appData.notesChapters || []).filter((n) => n.classId === classId);
+    }
+
     function computeGlobalStats() {
       const totalStudents = appData.students.length;
       const livePracticals = appData.practicals.filter((p) => p.isLive).length;
@@ -998,7 +1091,7 @@
     }, 1000);
 
     // =========================================================================
-    // 6. TOASTS & PDF DOWNLOAD
+    // 6. TOASTS & PDF DOWNLOAD (PRACTICALS + CHAPTER NOTES)
     // =========================================================================
     function showToast(message, type = "info") {
       const container = document.getElementById("toast-container");
@@ -1022,28 +1115,44 @@
       }, 4200);
     }
 
-    function triggerPdfDownload(practicalId) {
-      const prac = appData.practicals.find((p) => p.id === practicalId);
-      if (!prac || !prac.pdfUrl) {
-        showToast("No PDF file attached to this practical yet.", "error");
+    function downloadPdfByUrl(url, label, fallbackName) {
+      if (!url) {
+        showToast("No PDF file attached yet.", "error");
         return;
       }
-      const url = prac.pdfUrl.trim();
-      const fileName =
-        (prac.pdfLabel || prac.title || "Physics_Lab_Manual").replace(/[^a-zA-Z0-9._-]/g, "_") +
-        (prac.pdfLabel?.toLowerCase().endsWith(".pdf") ? "" : ".pdf");
+      const cleanUrl = url.trim();
+      const baseName = (label || fallbackName || "Document").replace(/[^a-zA-Z0-9._-]/g, "_");
+      const fileName = baseName.toLowerCase().endsWith(".pdf") ? baseName : `${baseName}.pdf`;
 
-      if (url.startsWith("data:application/pdf")) {
+      if (cleanUrl.startsWith("data:application/pdf")) {
         const link = document.createElement("a");
-        link.href = url;
+        link.href = cleanUrl;
         link.download = fileName;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
         showToast(`Downloading ${fileName}...`, "success");
       } else {
-        window.open(url, "_blank", "noopener,noreferrer");
+        window.open(cleanUrl, "_blank", "noopener,noreferrer");
       }
+    }
+
+    function triggerPdfDownload(practicalId) {
+      const prac = appData.practicals.find((p) => p.id === practicalId);
+      if (!prac || !prac.pdfUrl) {
+        showToast("No PDF file attached to this practical yet.", "error");
+        return;
+      }
+      downloadPdfByUrl(prac.pdfUrl, prac.pdfLabel, prac.title || "Physics_Lab_Manual");
+    }
+
+    function triggerNotePdfDownload(noteId) {
+      const note = (appData.notesChapters || []).find((n) => n.id === noteId);
+      if (!note || !note.pdfUrl) {
+        showToast("No PDF notes attached to this chapter yet.", "error");
+        return;
+      }
+      downloadPdfByUrl(note.pdfUrl, note.pdfLabel, note.chapterName || "Chapter_Notes");
     }
 
     // =========================================================================
@@ -1151,7 +1260,7 @@
     }
 
     // =========================================================================
-    // 8. LANDING & LOGIN SCREEN (STUDENT LOGIN, TEACHER LOGIN, PUBLIC BOARD)
+    // 8. LANDING & LOGIN SCREEN (INCLUDES PUBLIC STUDY NOTES SECTION FOR STUDENTS)
     // =========================================================================
     function renderLandingView() {
       const stats = computeGlobalStats();
@@ -1162,13 +1271,17 @@
         )
         .join("");
 
+      const notesClasses = appData.notesClasses || [];
+      const activeNotesClass = notesClasses.find((c) => c.id === uiState.homeNotesClassId) || notesClasses[0];
+      const activeChapters = activeNotesClass ? getClassNotesChapters(activeNotesClass.id) : [];
+
       return `
         <main class="flex-1">
           <!-- Hero Welcome Banner -->
           <section class="hero-lab-bg text-white py-10 sm:py-14 px-4 sm:px-6 border-b border-slate-800">
             <div class="max-w-6xl mx-auto relative z-10">
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold mb-4">
-                <span>⚛ CBSE Senior Secondary Physics Laboratory Portal</span>
+                <span>⚛ CBSE Senior Secondary Physics Laboratory & Study Notes Portal</span>
               </div>
 
               <div class="grid lg:grid-cols-12 gap-8 items-center">
@@ -1177,7 +1290,7 @@
                     Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-300 to-emerald-400">My Practical Pal</span>
                   </h1>
                   <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                    "Precision in observation, clarity in analysis, and discipline in submission form the foundation of experimental Physics. Track your lab experiments, download experiment PDFs, and check your submission remarks."
+                    "Precision in observation, clarity in analysis, and discipline in submission form the foundation of experimental Physics. Track your lab experiments, download chapter notes & manuals, and check your submission remarks."
                   </p>
                   <div class="pt-1 flex items-center gap-3">
                     <div class="w-11 h-11 rounded-full bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center font-extrabold text-slate-950 text-base shadow-lg">
@@ -1210,8 +1323,8 @@
                         <div class="text-[11px] text-slate-400 font-medium mt-0.5">Active Exp.</div>
                       </div>
                       <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 text-center">
-                        <div class="text-2xl sm:text-3xl font-extrabold text-indigo-300 tabular-nums">${stats.totalStudents}</div>
-                        <div class="text-[11px] text-slate-400 font-medium mt-0.5">Students</div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-indigo-300 tabular-nums">${(appData.notesChapters || []).length}</div>
+                        <div class="text-[11px] text-slate-400 font-medium mt-0.5">Notes PDFs</div>
                       </div>
                     </div>
 
@@ -1230,8 +1343,88 @@
             </div>
           </section>
 
+          <!-- PUBLIC STUDY NOTES SECTION ON HOME PAGE (DIRECT STUDENT ACCESS) -->
+          <section id="home-notes-section" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-950 text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 text-[11px] font-extrabold uppercase tracking-wider mb-1.5">
+                    📚 Open Student Study Library
+                  </div>
+                  <h2 class="text-xl sm:text-2xl font-extrabold">Physics Chapter Notes & PDFs</h2>
+                  <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Select your Class below to view and download chapter-wise PDF notes uploaded by <strong>Karan Gautam, PGT Physics</strong>.</p>
+                </div>
+
+                ${
+                  notesClasses.length > 0
+                    ? `<div class="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-xl border border-slate-700">
+                        ${notesClasses
+                          .map(
+                            (cls) => `
+                          <button type="button" data-action="select-home-notes-class" data-id="${escapeHtml(cls.id)}"
+                            class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition ${
+                              activeNotesClass?.id === cls.id
+                                ? "bg-sky-500 text-slate-950 shadow"
+                                : "text-slate-300 hover:bg-slate-800"
+                            }">
+                            ${escapeHtml(cls.name)}
+                          </button>`
+                          )
+                          .join("")}
+                      </div>`
+                    : ""
+                }
+              </div>
+
+              <div class="p-5 sm:p-6">
+                ${
+                  notesClasses.length === 0
+                    ? `<div class="text-center py-8 text-slate-500 text-sm">No classes added to the Notes section yet.</div>`
+                    : activeChapters.length === 0
+                    ? `<div class="text-center py-8 text-slate-500 text-sm">
+                        No chapter notes uploaded for <strong>${escapeHtml(activeNotesClass.name)}</strong> yet. Check back soon!
+                      </div>`
+                    : `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${activeChapters
+                          .map(
+                            (note, i) => `
+                          <div class="rounded-2xl border border-slate-200 hover:border-indigo-300 bg-slate-50/70 hover:bg-white p-4 flex flex-col justify-between gap-4 transition shadow-2xs hover:shadow-md">
+                            <div class="space-y-2">
+                              <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[11px] font-extrabold">
+                                  ${escapeHtml(activeNotesClass.name)}
+                                </span>
+                                <span class="font-mono text-[11px] font-bold text-slate-400">#${i + 1}</span>
+                              </div>
+                              <h3 class="font-extrabold text-base text-slate-900 leading-snug">${escapeHtml(note.chapterName)}</h3>
+                              ${
+                                note.description
+                                  ? `<p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(note.description)}</p>`
+                                  : ""
+                              }
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                              ${
+                                note.pdfUrl
+                                  ? `<button type="button" data-action="download-note-pdf" data-id="${escapeHtml(note.id)}"
+                                      class="w-full py-2.5 px-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-xs transition flex items-center justify-center gap-1.5">
+                                      <span>📥 Download Notes PDF</span>
+                                    </button>`
+                                  : `<span class="text-xs text-slate-400 italic">PDF coming soon</span>`
+                              }
+                            </div>
+                          </div>`
+                          )
+                          .join("")}
+                      </div>`
+                }
+              </div>
+            </div>
+          </section>
+
           <!-- Entry Gateways -->
-          <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
             <div class="grid md:grid-cols-3 gap-6 items-stretch">
 
               <!-- Gateway 1: Student Login -->
@@ -1242,7 +1435,7 @@
                     <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Student Portal</span>
                   </div>
                   <h2 class="text-xl font-extrabold text-slate-900">Student Login</h2>
-                  <p class="text-sm text-slate-500 mt-1 mb-5">View your practicals, download lab manual PDFs, check status & teacher remarks, or change your password.</p>
+                  <p class="text-sm text-slate-500 mt-1 mb-5">View your practicals, download lab manual PDFs & class notes, check status & teacher remarks, or change your password.</p>
 
                   <form id="student-login-form" class="space-y-3.5">
                     <div>
@@ -1283,7 +1476,7 @@
                     <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Firebase Auth</span>
                   </div>
                   <h2 class="text-xl font-extrabold text-slate-900">Teacher Workspace</h2>
-                  <p class="text-sm text-slate-500 mt-1 mb-5">Admin console for <strong>Karan Gautam, PGT Physics</strong> to manage batches, students, practicals, deadlines & remarks.</p>
+                  <p class="text-sm text-slate-500 mt-1 mb-5">Admin console for <strong>Karan Gautam, PGT Physics</strong> to manage practicals, batches, students, chapter notes & A4 PDFs.</p>
 
                   <form id="teacher-login-form" class="space-y-3.5">
                     <div>
@@ -1348,7 +1541,10 @@
     }
 
     // =========================================================================
-    // 9. TEACHER WORKSPACE — TWO-SECTION CONSOLE + DEDICATED PRACTICAL PAGE
+    // 9. TEACHER WORKSPACE — THREE-SECTION CONSOLE:
+    //    1. PRACTICALS & EXPERIMENTS (+ DEDICATED PRACTICAL PAGE + A4 PDF)
+    //    2. BATCHES & STUDENTS
+    //    3. STUDY NOTES (CLASSES + CHAPTERS + PDFs)
     // =========================================================================
     function renderTeacherWorkspaceView() {
       if (!currentTeacherUser) {
@@ -1361,7 +1557,6 @@
       const students = batch ? getBatchStudents(batch.id) : [];
       const practicals = batch ? getBatchPracticals(batch.id) : [];
 
-      // Check if teacher clicked into a specific Practical Page
       const activePractical = uiState.activePracticalId
         ? practicals.find((p) => p.id === uiState.activePracticalId)
         : null;
@@ -1371,7 +1566,7 @@
           ${renderPageBackBar(
             activePractical
               ? "Back to All Practicals"
-              : uiState.teacherSection === "batches"
+              : uiState.teacherSection !== "practicals"
               ? "Back to Practicals & Experiments"
               : "Back to Home Portal",
             `Signed in: ${currentTeacherUser.email}`
@@ -1384,7 +1579,7 @@
               <div>
                 <div class="text-xs font-extrabold uppercase tracking-wider text-sky-300">First-Time Cloud Setup</div>
                 <h2 class="text-base sm:text-lg font-extrabold mt-0.5">Your Firestore Database is Ready!</h2>
-                <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Seed the sample Class 11 & Class 12 CBSE Physics dataset to your cloud database right away.</p>
+                <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Seed the sample Class 11 & Class 12 CBSE Physics dataset (including sample Chapter Notes) to your cloud database.</p>
               </div>
               <button data-action="seed-cloud-data" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow shrink-0">
                 ☁ Seed Demo Data to Cloud
@@ -1405,37 +1600,43 @@
               <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Karan Gautam, PGT Physics</h1>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-              <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 w-full sm:w-auto">
-                <span class="text-xs font-bold text-slate-500 pl-2">Active Batch:</span>
-                <select id="teacher-batch-select" class="bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-extrabold text-slate-900 min-w-0 flex-1 sm:flex-initial">
-                  ${appData.batches
-                    .map((b) => `<option value="${escapeHtml(b.id)}" ${batch?.id === b.id ? "selected" : ""}>${escapeHtml(b.name)}</option>`)
-                    .join("")}
-                </select>
-                ${
-                  batch
-                    ? `<button data-action="open-rename-batch" title="Rename Current Batch" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-bold">
-                        ✏ Rename
-                      </button>`
-                    : ""
-                }
-                <button data-action="open-create-batch" title="Create New Batch" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
-                  + Batch
-                </button>
-              </div>
-            </div>
+            ${
+              uiState.teacherSection !== "notes"
+                ? `<div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                    <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 w-full sm:w-auto">
+                      <span class="text-xs font-bold text-slate-500 pl-2">Active Batch:</span>
+                      <select id="teacher-batch-select" class="bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-extrabold text-slate-900 min-w-0 flex-1 sm:flex-initial">
+                        ${appData.batches
+                          .map((b) => `<option value="${escapeHtml(b.id)}" ${batch?.id === b.id ? "selected" : ""}>${escapeHtml(b.name)}</option>`)
+                          .join("")}
+                      </select>
+                      ${
+                        batch
+                          ? `<button data-action="open-rename-batch" title="Rename Current Batch" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-bold">
+                              ✏ Rename
+                            </button>`
+                          : ""
+                      }
+                      <button data-action="open-create-batch" title="Create New Batch" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+                        + Batch
+                      </button>
+                    </div>
+                  </div>`
+                : `<div class="text-xs font-bold px-3 py-2 rounded-xl bg-sky-50 text-sky-800 border border-sky-200">
+                    📚 Notes published here appear directly on the Home Page
+                  </div>`
+            }
           </div>
 
-          <!-- Two Main Sections Switcher -->
-          <div class="grid grid-cols-2 gap-2.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+          <!-- Three Main Sections Switcher -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
             <button data-action="set-teacher-section" data-section="practicals"
               class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 ${
                 uiState.teacherSection === "practicals"
                   ? "bg-indigo-600 text-white shadow"
                   : "text-slate-600 hover:bg-slate-50"
               }">
-              <span>🔬 1. Practicals & Experiments</span>
+              <span>🔬 1. Practicals</span>
               <span class="px-2 py-0.5 rounded-full text-[11px] ${uiState.teacherSection === "practicals" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"}">${practicals.length}</span>
             </button>
 
@@ -1448,6 +1649,16 @@
               <span>🎓 2. Batches & Students</span>
               <span class="px-2 py-0.5 rounded-full text-[11px] ${uiState.teacherSection === "batches" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"}">${students.length}</span>
             </button>
+
+            <button data-action="set-teacher-section" data-section="notes"
+              class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 ${
+                uiState.teacherSection === "notes"
+                  ? "bg-sky-600 text-white shadow"
+                  : "text-slate-600 hover:bg-slate-50"
+              }">
+              <span>📚 3. Study Notes</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] ${uiState.teacherSection === "notes" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"}">${(appData.notesChapters || []).length}</span>
+            </button>
           </div>
 
           ${
@@ -1455,18 +1666,22 @@
               ? activePractical
                 ? renderTeacherPracticalDetailPage(batch, activePractical, students)
                 : renderTeacherPracticalsListSection(batch, practicals, students)
-              : renderTeacherBatchesAndStudentsSection(batch, students)
+              : uiState.teacherSection === "batches"
+              ? renderTeacherBatchesAndStudentsSection(batch, students)
+              : renderTeacherNotesSection()
           }
         </main>
 
         ${renderPracticalFormModal()}
         ${renderStudentModal()}
         ${renderBatchModal()}
+        ${renderNoteClassModal()}
+        ${renderNoteChapterModal()}
       `;
     }
 
     // -------------------------------------------------------------------------
-    // SECTION 1A: LIST OF EXPERIMENTS / PRACTICALS (Click any card to open)
+    // SECTION 1A: LIST OF EXPERIMENTS / PRACTICALS
     // -------------------------------------------------------------------------
     function renderTeacherPracticalsListSection(batch, practicals, students) {
       if (!batch) return "";
@@ -1513,7 +1728,6 @@
                       return `
                         <div class="bg-white rounded-2xl border border-slate-200 hover:border-indigo-300 shadow-sm hover:shadow-md transition overflow-hidden">
                           <div class="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                            <!-- Clickable Area to Open Practical Detail Page -->
                             <div data-action="open-practical-page" data-id="${escapeHtml(p.id)}" class="space-y-1.5 flex-1 cursor-pointer group">
                               <div class="flex flex-wrap items-center gap-2">
                                 <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded bg-slate-100 text-slate-700">#${idx + 1}</span>
@@ -1540,7 +1754,6 @@
                               </div>
                             </div>
 
-                            <!-- Quick Action Buttons -->
                             <div class="flex flex-wrap items-center gap-2 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100 shrink-0">
                               <button data-action="open-practical-page" data-id="${escapeHtml(p.id)}"
                                 class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs">
@@ -1588,7 +1801,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // SECTION 1B: DEDICATED PRACTICAL PAGE (All Students + Status + Remarks + A4 PDF)
+    // SECTION 1B: DEDICATED PRACTICAL PAGE
     // -------------------------------------------------------------------------
     function renderTeacherPracticalDetailPage(batch, practical, students) {
       let completedCount = 0;
@@ -1599,7 +1812,6 @@
 
       return `
         <div class="space-y-5">
-          <!-- Back Navigation & Practical Header Card -->
           <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <button data-action="close-practical-page"
@@ -1658,7 +1870,6 @@
             </div>
           </div>
 
-          <!-- Student Roster & Per-Student Submission Status + Individual Remarks -->
           <div class="space-y-3">
             <div class="flex items-center justify-between px-1">
               <h3 class="font-extrabold text-base text-slate-900">All Students in ${escapeHtml(batch.name)} (${students.length})</h3>
@@ -1773,7 +1984,6 @@
       if (!batch) return "";
       return `
         <div class="space-y-4">
-          <!-- Batch Controls Card -->
           <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="font-extrabold text-base sm:text-lg text-slate-900">Batch & Student Roster — ${escapeHtml(batch.name)}</h2>
@@ -1797,7 +2007,6 @@
             </div>
           </div>
 
-          <!-- Student Actions Bar -->
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
             <div class="font-bold text-sm text-slate-800">
               Enrolled Students: <span class="font-mono text-indigo-600">${students.length}</span>
@@ -1812,7 +2021,6 @@
             </div>
           </div>
 
-          <!-- Student Roster Table -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
@@ -1870,8 +2078,134 @@
       `;
     }
 
+    // -------------------------------------------------------------------------
+    // SECTION 3: STUDY NOTES MANAGEMENT (CLASSES + CHAPTER NAMES + PDFs)
+    // -------------------------------------------------------------------------
+    function renderTeacherNotesSection() {
+      const classes = appData.notesClasses || [];
+      const activeClass = classes.find((c) => c.id === uiState.teacherNotesClassId) || classes[0];
+      const chapters = activeClass ? getClassNotesChapters(activeClass.id) : [];
+
+      return `
+        <div class="space-y-4">
+          <!-- Class Selector & Create/Rename Class Bar -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-extrabold text-base sm:text-lg text-slate-900">Study Notes Library (Visible on Home Page)</h2>
+              <p class="text-xs sm:text-sm text-slate-500">Add a Class (e.g., Class 11 Physics, Class 12 Physics) and upload chapter-wise PDF notes that students can access directly.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 w-full sm:w-auto">
+                <span class="text-xs font-bold text-slate-500 pl-2">Notes Class:</span>
+                <select id="teacher-notes-class-select" class="bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-extrabold text-slate-900 min-w-0 flex-1 sm:flex-initial">
+                  ${
+                    classes.length === 0
+                      ? `<option value="">No classes yet</option>`
+                      : classes
+                          .map((c) => `<option value="${escapeHtml(c.id)}" ${activeClass?.id === c.id ? "selected" : ""}>${escapeHtml(c.name)}</option>`)
+                          .join("")
+                  }
+                </select>
+                ${
+                  activeClass
+                    ? `<button data-action="open-rename-note-class" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-bold">
+                        ✏ Rename
+                      </button>`
+                    : ""
+                }
+                <button data-action="open-create-note-class" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">
+                  + Add Class
+                </button>
+                ${
+                  activeClass && classes.length > 1
+                    ? `<button data-action="delete-note-class" class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold" title="Delete Class">
+                        🗑
+                      </button>`
+                    : ""
+                }
+              </div>
+            </div>
+          </div>
+
+          ${
+            !activeClass
+              ? `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+                  <div class="text-3xl">📚</div>
+                  <div class="font-extrabold text-slate-800">Create Your First Notes Class</div>
+                  <p class="text-xs text-slate-500">Tap <strong>+ Add Class</strong> above to create a class section such as <em>Class 12 Physics</em>.</p>
+                </div>`
+              : `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-extrabold text-base text-slate-900">Chapters in ${escapeHtml(activeClass.name)} (${chapters.length})</h3>
+                <p class="text-xs text-slate-500">Students can download these chapter PDFs directly from the Home Page.</p>
+              </div>
+              <button data-action="open-add-note-chapter" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow">
+                + Add Chapter & Notes PDF
+              </button>
+            </div>
+
+            <div class="space-y-3">
+              ${
+                chapters.length === 0
+                  ? `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm">
+                      No chapters added under <strong>${escapeHtml(activeClass.name)}</strong> yet. Tap <strong>+ Add Chapter & Notes PDF</strong> above.
+                    </div>`
+                  : chapters
+                      .map(
+                        (note, idx) => `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                      <div class="space-y-1.5 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded bg-slate-100 text-slate-700">#${idx + 1}</span>
+                          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200">${escapeHtml(activeClass.name)}</span>
+                          ${
+                            note.pdfUrl
+                              ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+                                  📄 ${escapeHtml(note.pdfLabel || "Notes PDF")}
+                                </span>`
+                              : `<span class="text-xs text-slate-400">No PDF attached</span>`
+                          }
+                        </div>
+                        <h4 class="font-extrabold text-base sm:text-lg text-slate-900">${escapeHtml(note.chapterName)}</h4>
+                        ${
+                          note.description
+                            ? `<p class="text-xs text-slate-600">${escapeHtml(note.description)}</p>`
+                            : ""
+                        }
+                      </div>
+
+                      <div class="flex flex-wrap items-center gap-2 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100 shrink-0">
+                        ${
+                          note.pdfUrl
+                            ? `<button data-action="download-note-pdf" data-id="${escapeHtml(note.id)}"
+                                class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs">
+                                📥 Preview / Download PDF
+                              </button>`
+                            : ""
+                        }
+                        <button data-action="open-edit-note-chapter" data-id="${escapeHtml(note.id)}"
+                          class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+                          ✏ Edit / Replace PDF
+                        </button>
+                        <button data-action="delete-note-chapter" data-id="${escapeHtml(note.id)}"
+                          class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">
+                          🗑 Delete
+                        </button>
+                      </div>
+                    </div>`
+                      )
+                      .join("")
+              }
+            </div>`
+          }
+        </div>
+      `;
+    }
+
     // =========================================================================
-    // 10. MODALS FOR TEACHER CONSOLE (PRACTICALS, STUDENTS, BATCHES)
+    // 10. MODALS FOR TEACHER CONSOLE (PRACTICALS, STUDENTS, BATCHES, NOTES)
     // =========================================================================
     function renderPracticalFormModal() {
       if (!uiState.practicalModal) return "";
@@ -1973,6 +2307,112 @@
                 <button type="button" data-action="close-practical-modal" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold">Cancel</button>
                 <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow">
                   Save & Sync
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNoteClassModal() {
+      if (!uiState.noteClassModal) return "";
+      const { mode, cls } = uiState.noteClassModal;
+      const isEdit = mode === "edit";
+
+      return `
+        <div class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+              <h3 class="font-extrabold text-base">${isEdit ? "Rename Notes Class" : "Add Class to Notes Section"}</h3>
+              <button data-action="close-note-class-modal" class="text-slate-400 hover:text-white p-1">✕</button>
+            </div>
+            <form id="note-class-form" class="p-5 space-y-4">
+              <input type="hidden" name="mode" value="${escapeHtml(mode)}" />
+              <input type="hidden" name="classId" value="${escapeHtml(cls?.id || "")}" />
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Class Name</label>
+                <input type="text" name="name" value="${escapeHtml(cls?.name || "")}" placeholder="e.g. Class 12 Physics" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-sky-500" />
+              </div>
+              <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                <button type="button" data-action="close-note-class-modal" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold">Cancel</button>
+                <button type="submit" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow">
+                  ${isEdit ? "Save Class Name" : "Create Class"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNoteChapterModal() {
+      if (!uiState.noteChapterModal) return "";
+      const { mode, item } = uiState.noteChapterModal;
+      const isEdit = mode === "edit";
+
+      return `
+        <div class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+              <h3 class="font-extrabold text-base">${isEdit ? "Edit Chapter Notes & PDF" : "Add Chapter & Notes PDF"}</h3>
+              <button data-action="close-note-chapter-modal" class="text-slate-400 hover:text-white p-1.5">✕</button>
+            </div>
+
+            <form id="note-chapter-form" class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+              <input type="hidden" name="mode" value="${escapeHtml(mode)}" />
+              <input type="hidden" name="id" value="${escapeHtml(item.id || "")}" />
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Chapter Name</label>
+                <input type="text" name="chapterName" value="${escapeHtml(item.chapterName || "")}" placeholder="e.g. Chapter 4: Moving Charges and Magnetism" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Short Description / Topics Covered (Optional)</label>
+                <textarea name="description" rows="2" placeholder="e.g. Biot-Savart Law, Ampere's Circuital Law, Solenoid & Moving Coil Galvanometer notes..."
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">${escapeHtml(item.description || "")}</textarea>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold uppercase text-slate-800">📄 Chapter Notes PDF (Accessible to Students on Home Page)</span>
+                  ${
+                    item.pdfUrl
+                      ? `<button type="button" data-action="remove-note-modal-pdf" class="text-xs font-bold text-rose-600 hover:underline">Remove PDF</button>`
+                      : ""
+                  }
+                </div>
+
+                <input type="hidden" id="note-modal-pdf-data-url" name="pdfUrl" value="${escapeHtml(item.pdfUrl || "")}" />
+
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Upload Notes PDF File (&lt;600 KB direct cloud sync)</label>
+                  <input type="file" id="note-modal-pdf-file-input" accept="application/pdf"
+                    class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-600 file:text-white hover:file:bg-sky-700" />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Or Paste Google Drive PDF Share Link (Recommended for Large PDFs)</label>
+                  <input type="text" id="note-modal-pdf-link-input" placeholder="https://drive.google.com/file/d/..."
+                    value="${item.pdfUrl && !item.pdfUrl.startsWith("data:") ? escapeHtml(item.pdfUrl) : ""}"
+                    class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono" />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">PDF File Label</label>
+                  <input type="text" id="note-modal-pdf-label-input" name="pdfLabel" value="${escapeHtml(item.pdfLabel || "")}"
+                    placeholder="e.g. Ch4_Magnetism_Notes.pdf"
+                    class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs" />
+                </div>
+              </div>
+
+              <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                <button type="button" data-action="close-note-chapter-modal" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold">Cancel</button>
+                <button type="submit" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow">
+                  Save & Publish Notes
                 </button>
               </div>
             </form>
@@ -2167,7 +2607,6 @@
         <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
           ${renderPageBackBar("Back to Home Portal", batch?.name || "")}
 
-          <!-- Student Profile Header + Change Password Button -->
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-4">
               <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex flex-col items-center justify-center shadow">
@@ -2187,12 +2626,16 @@
               </div>
             </div>
 
-            <button data-action="open-student-change-pass" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs font-extrabold transition flex items-center gap-1.5">
-              <span>🔑 Change Password</span>
-            </button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button data-action="go-home" class="px-3.5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-xs font-extrabold transition">
+                📚 Study Notes
+              </button>
+              <button data-action="open-student-change-pass" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs font-extrabold transition flex items-center gap-1.5">
+                <span>🔑 Change Password</span>
+              </button>
+            </div>
           </div>
 
-          <!-- Filter Tabs -->
           <div class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-2 gap-1.5">
             <button data-action="set-student-tab" data-tab="live"
               class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 ${
@@ -2214,7 +2657,6 @@
             </button>
           </div>
 
-          <!-- Practicals List -->
           <div class="space-y-4">
             ${
               displayedList.length === 0
@@ -2521,7 +2963,7 @@
         ${renderTopHeader()}
         ${mainContent}
         <footer class="no-print bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500 mt-auto">
-          <strong>My Practical Pal</strong> • CBSE Physics Lab Portal by <strong>Karan Gautam, PGT Physics</strong>
+          <strong>My Practical Pal</strong> • CBSE Physics Lab & Notes Portal by <strong>Karan Gautam, PGT Physics</strong>
         </footer>
         ${renderConfirmDialog()}
       `;
@@ -2643,6 +3085,15 @@
         });
       }
 
+      // Teacher Notes Class Selector
+      const teacherNotesClassSel = document.getElementById("teacher-notes-class-select");
+      if (teacherNotesClassSel) {
+        teacherNotesClassSel.addEventListener("change", (e) => {
+          uiState.teacherNotesClassId = e.target.value;
+          render();
+        });
+      }
+
       // CBSE Preset Quick-Add Dropdown
       const presetSel = document.getElementById("cbse-preset-select");
       if (presetSel) {
@@ -2713,6 +3164,47 @@
         });
       }
 
+      // PDF File Input in Chapter Notes Modal
+      const notePdfFileInput = document.getElementById("note-modal-pdf-file-input");
+      if (notePdfFileInput) {
+        notePdfFileInput.addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const labelInput = document.getElementById("note-modal-pdf-label-input");
+          const hiddenUrlInput = document.getElementById("note-modal-pdf-data-url");
+          const linkInput = document.getElementById("note-modal-pdf-link-input");
+
+          if (labelInput && !labelInput.value) labelInput.value = file.name;
+
+          if (file.size <= 600 * 1024) {
+            const reader = new FileReader();
+            reader.onload = () => {
+              if (hiddenUrlInput) hiddenUrlInput.value = reader.result;
+              if (linkInput) linkInput.value = "";
+              showToast(`Attached ${file.name} (${Math.round(file.size / 1024)} KB)`, "success");
+            };
+            reader.readAsDataURL(file);
+            return;
+          }
+
+          if (storage) {
+            try {
+              showToast("Uploading Notes PDF to Firebase Storage...", "info");
+              const sRef = storageRef(storage, `notes_pdfs/${Date.now()}_${file.name}`);
+              await uploadBytes(sRef, file);
+              const downloadUrl = await getDownloadURL(sRef);
+              if (hiddenUrlInput) hiddenUrlInput.value = downloadUrl;
+              if (linkInput) linkInput.value = downloadUrl;
+              showToast("Notes PDF uploaded!", "success");
+            } catch (_) {
+              showToast("File is over 600 KB. Upload PDF to Google Drive and paste its share link below!", "error");
+            }
+          } else {
+            showToast("File is over 600 KB. Upload PDF to Google Drive and paste its share link below!", "error");
+          }
+        });
+      }
+
       // Practical Add/Edit Form
       const pracForm = document.getElementById("practical-form");
       if (pracForm) {
@@ -2754,6 +3246,73 @@
           }, mode === "edit" ? "Practical updated" : "Practical added");
 
           uiState.practicalModal = null;
+          render();
+        });
+      }
+
+      // Notes Class Create / Rename Form
+      const noteClassForm = document.getElementById("note-class-form");
+      if (noteClassForm) {
+        noteClassForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fd = new FormData(noteClassForm);
+          const mode = fd.get("mode");
+          const classId = fd.get("classId");
+          const name = fd.get("name").trim();
+          if (!name) return;
+
+          if (mode === "edit" && classId) {
+            commitCloudChange((data) => {
+              const target = data.notesClasses.find((c) => c.id === classId);
+              if (target) target.name = name;
+            }, `Renamed Notes class to "${name}"`);
+          } else {
+            commitCloudChange((data) => {
+              const newId = "nclass-" + Date.now();
+              data.notesClasses.push({ id: newId, name });
+              uiState.teacherNotesClassId = newId;
+              uiState.homeNotesClassId = newId;
+            }, `Added Notes class "${name}"`);
+          }
+          uiState.noteClassModal = null;
+          render();
+        });
+      }
+
+      // Chapter Notes Add / Edit Form
+      const noteChapterForm = document.getElementById("note-chapter-form");
+      if (noteChapterForm) {
+        noteChapterForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fd = new FormData(noteChapterForm);
+          const mode = fd.get("mode");
+          const id = fd.get("id");
+          const linkVal = document.getElementById("note-modal-pdf-link-input")?.value.trim();
+          const hiddenVal = document.getElementById("note-modal-pdf-data-url")?.value.trim();
+          const finalPdfUrl = linkVal || hiddenVal || "";
+          const pdfLabel = fd.get("pdfLabel").trim() || (finalPdfUrl ? "Chapter_Notes.pdf" : "");
+
+          const payload = {
+            chapterName: fd.get("chapterName").trim(),
+            description: fd.get("description").trim(),
+            pdfUrl: finalPdfUrl,
+            pdfLabel
+          };
+
+          commitCloudChange((data) => {
+            if (mode === "edit" && id) {
+              const idx = data.notesChapters.findIndex((n) => n.id === id);
+              if (idx !== -1) data.notesChapters[idx] = { ...data.notesChapters[idx], ...payload };
+            } else {
+              data.notesChapters.push({
+                id: "note-" + Date.now(),
+                classId: uiState.teacherNotesClassId,
+                ...payload
+              });
+            }
+          }, mode === "edit" ? "Chapter notes updated" : "Chapter notes published");
+
+          uiState.noteChapterModal = null;
           render();
         });
       }
@@ -2919,12 +3478,8 @@
           break;
 
         case "go-home":
-          if (currentTeacherUser) {
-            saveSession({ role: "teacher" });
-            uiState.activePracticalId = null;
-          } else {
-            saveSession({ role: "guest" });
-          }
+          saveSession({ role: "guest" });
+          uiState.activePracticalId = null;
           render();
           break;
 
@@ -2944,6 +3499,15 @@
             uiState.deferredInstallPrompt = null;
             render();
           }
+          break;
+
+        case "select-home-notes-class":
+          uiState.homeNotesClassId = btn.getAttribute("data-id");
+          render();
+          break;
+
+        case "download-note-pdf":
+          triggerNotePdfDownload(btn.getAttribute("data-id"));
           break;
 
         case "fill-demo-student":
@@ -3042,6 +3606,99 @@
           break;
         }
 
+        // Notes Class Actions
+        case "open-create-note-class":
+          pushViewHistory();
+          uiState.noteClassModal = { mode: "add", cls: { name: "" } };
+          render();
+          break;
+
+        case "open-rename-note-class": {
+          const cls = (appData.notesClasses || []).find((c) => c.id === uiState.teacherNotesClassId);
+          if (cls) {
+            pushViewHistory();
+            uiState.noteClassModal = { mode: "edit", cls: { ...cls } };
+            render();
+          }
+          break;
+        }
+
+        case "close-note-class-modal":
+          uiState.noteClassModal = null;
+          render();
+          break;
+
+        case "delete-note-class": {
+          const targetId = uiState.teacherNotesClassId;
+          const cls = (appData.notesClasses || []).find((c) => c.id === targetId);
+          if (!cls) return;
+          uiState.confirmDialog = {
+            title: `Delete "${cls.name}" from Notes?`,
+            message: "This will remove this class and all chapter PDFs inside it.",
+            onConfirm: () => {
+              commitCloudChange((data) => {
+                data.notesClasses = data.notesClasses.filter((c) => c.id !== targetId);
+                data.notesChapters = data.notesChapters.filter((n) => n.classId !== targetId);
+                uiState.teacherNotesClassId = data.notesClasses[0]?.id || "";
+                uiState.homeNotesClassId = data.notesClasses[0]?.id || "";
+              }, `Deleted ${cls.name}`);
+            }
+          };
+          render();
+          break;
+        }
+
+        // Chapter Notes Actions
+        case "open-add-note-chapter":
+          pushViewHistory();
+          uiState.noteChapterModal = {
+            mode: "add",
+            item: { chapterName: "", description: "", pdfUrl: "", pdfLabel: "" }
+          };
+          render();
+          break;
+
+        case "open-edit-note-chapter": {
+          const noteId = btn.getAttribute("data-id");
+          const item = (appData.notesChapters || []).find((n) => n.id === noteId);
+          if (item) {
+            pushViewHistory();
+            uiState.noteChapterModal = { mode: "edit", item: { ...item } };
+            render();
+          }
+          break;
+        }
+
+        case "close-note-chapter-modal":
+          uiState.noteChapterModal = null;
+          render();
+          break;
+
+        case "remove-note-modal-pdf":
+          if (uiState.noteChapterModal?.item) {
+            uiState.noteChapterModal.item.pdfUrl = "";
+            uiState.noteChapterModal.item.pdfLabel = "";
+            render();
+          }
+          break;
+
+        case "delete-note-chapter": {
+          const noteId = btn.getAttribute("data-id");
+          const note = (appData.notesChapters || []).find((n) => n.id === noteId);
+          uiState.confirmDialog = {
+            title: "Delete Chapter Notes?",
+            message: `Remove "${note?.chapterName}" and its PDF notes?`,
+            onConfirm: () => {
+              commitCloudChange((data) => {
+                data.notesChapters = data.notesChapters.filter((n) => n.id !== noteId);
+              }, "Chapter notes deleted");
+            }
+          };
+          render();
+          break;
+        }
+
+        // Batch Actions
         case "open-rename-batch": {
           const target = appData.batches.find((b) => b.id === uiState.teacherBatchId);
           if (target) {
