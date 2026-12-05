@@ -182,7 +182,6 @@
     }
 
     function buildMultiPageA4PdfDataUrl(pagesLines) {
-      // Standard A4 Portrait: 595 x 842 pt
       const numPages = pagesLines.length;
       const objects = [];
       const pageObjIds = [];
@@ -679,7 +678,7 @@
     let appData = ensureNotesArrays(loadCachedData());
     let cloudEmptyOnServer = false;
     let currentTeacherUser = null;
-    let session = loadSession(); // { role: 'guest' | 'student' | 'teacher' | 'board' | 'notes', studentId?, batchId? }
+    let session = loadSession(); // { role: 'guest' | 'student' | 'teacher' | 'board', studentId?, batchId? }
 
     let syncState = {
       status: "connecting",
@@ -784,7 +783,6 @@
     }
 
     function handleGoBack() {
-      // 1. Close any open modal first
       if (uiState.confirmDialog) { uiState.confirmDialog = null; render(); return; }
       if (uiState.practicalModal) { uiState.practicalModal = null; render(); return; }
       if (uiState.studentModal) { uiState.studentModal = null; render(); return; }
@@ -794,21 +792,18 @@
       if (uiState.showStudentPasswordModal) { uiState.showStudentPasswordModal = false; render(); return; }
       if (uiState.inspectPracticalId) { uiState.inspectPracticalId = null; render(); return; }
 
-      // 2. Teacher Dedicated Practical Page -> Back to Practicals & Experiments List
       if (session.role === "teacher" && uiState.activePracticalId) {
         uiState.activePracticalId = null;
         render();
         return;
       }
 
-      // 3. Teacher Section 2 or 3 -> Back to Section 1 (Practicals & Experiments)
       if (session.role === "teacher" && uiState.teacherSection !== "practicals") {
         uiState.teacherSection = "practicals";
         render();
         return;
       }
 
-      // 4. Teacher Root / Student Dashboard / Classroom Board / Notes Portal -> Back to Home Portal
       if (session.role !== "guest") {
         saveSession({ role: "guest" });
         render();
@@ -1260,7 +1255,12 @@
     }
 
     // =========================================================================
-    // 8. LANDING & LOGIN SCREEN (INCLUDES PUBLIC STUDY NOTES SECTION FOR STUDENTS)
+    // 8. LANDING & LOGIN SCREEN
+    //    ORDERED TOP-TO-BOTTOM:
+    //      1. LIVE CLASSROOM BOARD
+    //      2. STUDENT LOGIN
+    //      3. PHYSICS CHAPTER NOTES & PDFs
+    //      4. TEACHER LOGIN / WORKSPACE
     // =========================================================================
     function renderLandingView() {
       const stats = computeGlobalStats();
@@ -1278,18 +1278,18 @@
       return `
         <main class="flex-1">
           <!-- Hero Welcome Banner -->
-          <section class="hero-lab-bg text-white py-10 sm:py-14 px-4 sm:px-6 border-b border-slate-800">
-            <div class="max-w-6xl mx-auto relative z-10">
+          <section class="hero-lab-bg text-white py-9 sm:py-12 px-4 sm:px-6 border-b border-slate-800">
+            <div class="max-w-5xl mx-auto relative z-10">
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold mb-4">
                 <span>⚛ CBSE Senior Secondary Physics Laboratory & Study Notes Portal</span>
               </div>
 
-              <div class="grid lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-7 space-y-4">
+              <div class="grid lg:grid-cols-12 gap-7 items-center">
+                <div class="lg:col-span-7 space-y-3.5">
                   <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
                     Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-300 to-emerald-400">My Practical Pal</span>
                   </h1>
-                  <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                  <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
                     "Precision in observation, clarity in analysis, and discipline in submission form the foundation of experimental Physics. Track your lab experiments, download chapter notes & manuals, and check your submission remarks."
                   </p>
                   <div class="pt-1 flex items-center gap-3">
@@ -1343,9 +1343,82 @@
             </div>
           </section>
 
-          <!-- PUBLIC STUDY NOTES SECTION ON HOME PAGE (DIRECT STUDENT ACCESS) -->
-          <section id="home-notes-section" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10">
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <!-- ORDERED PORTAL STACK -->
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+
+            <!-- 1. LIVE CLASSROOM BOARD (TOP) -->
+            <section id="home-live-board-section" class="bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 text-white rounded-2xl border border-slate-800 shadow-lg p-6 sm:p-7">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2.5 max-w-2xl">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-lg font-bold">📺</span>
+                    <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">
+                      ● Live Public Board • No Password Needed
+                    </span>
+                  </div>
+                  <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Live Classroom Board</h2>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    Smartboard & quick-check roster showing real-time <strong>Submitted</strong> vs. <strong>Not Submitted</strong> student status for any batch. Marks & private remarks remain strictly hidden.
+                  </p>
+                </div>
+
+                <div class="shrink-0">
+                  <button data-action="open-classroom-board" class="w-full md:w-auto px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg transition">
+                    Launch Live Classroom Board →
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. STUDENT LOGIN (SECOND) -->
+            <section id="home-student-login-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-3">
+                  <span class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl font-bold">🎓</span>
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Student Portal</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Student Login</h2>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="text-slate-500">Demo: Roll <strong>101</strong> / <strong>phy101</strong></span>
+                  <button type="button" data-action="fill-demo-student" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-bold">
+                    Quick Fill
+                  </button>
+                </div>
+              </div>
+
+              <p class="text-sm text-slate-500 mb-5">
+                Log in with your Class, Roll Number, and Personal Password to view your practical submission status, download lab manuals, read private teacher remarks, or update your password.
+              </p>
+
+              <form id="student-login-form" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-end">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Select Class / Batch</label>
+                  <select id="stu-login-batch" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-indigo-500">
+                    ${batchOptions}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Roll Number (Login ID)</label>
+                  <input id="stu-login-roll" type="text" value="${escapeHtml(uiState.studentLoginRoll)}" placeholder="e.g. 101" required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Personal Password</label>
+                  <input id="stu-login-pass" type="password" value="${escapeHtml(uiState.studentLoginPass)}" placeholder="Enter password" required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+                    Enter Student Dashboard →
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <!-- 3. STUDY NOTES SECTION (THIRD) -->
+            <section id="home-notes-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
               <div class="bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-950 text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 text-[11px] font-extrabold uppercase tracking-wider mb-1.5">
@@ -1420,122 +1493,48 @@
                       </div>`
                 }
               </div>
-            </div>
-          </section>
+            </section>
 
-          <!-- Entry Gateways -->
-          <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-            <div class="grid md:grid-cols-3 gap-6 items-stretch">
-
-              <!-- Gateway 1: Student Login -->
-              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition p-6 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-4">
-                    <span class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl font-bold">🎓</span>
-                    <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Student Portal</span>
+            <!-- 4. TEACHER LOGIN / WORKSPACE (FOURTH) -->
+            <section id="home-teacher-login-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-3">
+                  <span class="w-11 h-11 rounded-xl bg-slate-900 text-sky-400 flex items-center justify-center text-xl font-bold">🔒</span>
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Firebase Auth Admin</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Teacher Login</h2>
                   </div>
-                  <h2 class="text-xl font-extrabold text-slate-900">Student Login</h2>
-                  <p class="text-sm text-slate-500 mt-1 mb-5">View your practicals, download lab manual PDFs & class notes, check status & teacher remarks, or change your password.</p>
-
-                  <form id="student-login-form" class="space-y-3.5">
-                    <div>
-                      <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Select Class / Batch</label>
-                      <select id="stu-login-batch" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-indigo-500">
-                        ${batchOptions}
-                      </select>
-                    </div>
-                    <div>
-                      <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Roll Number (Login ID)</label>
-                      <input id="stu-login-roll" type="text" value="${escapeHtml(uiState.studentLoginRoll)}" placeholder="e.g. 101" required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-indigo-500" />
-                    </div>
-                    <div>
-                      <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Personal Password</label>
-                      <input id="stu-login-pass" type="password" value="${escapeHtml(uiState.studentLoginPass)}" placeholder="Enter assigned password" required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-indigo-500" />
-                    </div>
-                    <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
-                      Enter Student Dashboard →
-                    </button>
-                  </form>
                 </div>
+                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+                  Karan Gautam, PGT Physics
+                </span>
+              </div>
 
-                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                  <span class="text-slate-500">Demo: Roll <strong>101</strong> / <strong>phy101</strong></span>
-                  <button type="button" data-action="fill-demo-student" class="text-indigo-600 hover:text-indigo-800 font-bold underline">
-                    Quick Fill Demo
+              <p class="text-sm text-slate-500 mb-5">
+                Authorized administration console to manage practicals, deadlines, lab manual PDFs, batches, student rosters, remarks, chapter notes, and A4 status reports.
+              </p>
+
+              <form id="teacher-login-form" class="grid sm:grid-cols-3 gap-3.5 items-end">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Authorized Teacher Email</label>
+                  <input id="teacher-login-email" type="email" value="${escapeHtml(uiState.teacherLoginEmail)}" placeholder="krngtm22@gmail.com" required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-slate-800" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Firebase Teacher Password</label>
+                  <input id="teacher-login-pass" type="password" value="${escapeHtml(uiState.teacherLoginPass)}" placeholder="Enter Firebase Auth password" required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-slate-800" />
+                </div>
+                <div>
+                  <button type="submit" ${uiState.isLoggingInTeacher ? "disabled" : ""}
+                    class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white font-bold text-sm shadow-sm transition">
+                    ${uiState.isLoggingInTeacher ? "Verifying with Firebase..." : "Unlock Teacher Console →"}
                   </button>
                 </div>
-              </div>
+              </form>
+            </section>
 
-              <!-- Gateway 2: Teacher Login -->
-              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition p-6 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-4">
-                    <span class="w-11 h-11 rounded-xl bg-slate-900 text-sky-400 flex items-center justify-center text-xl font-bold">🔒</span>
-                    <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Firebase Auth</span>
-                  </div>
-                  <h2 class="text-xl font-extrabold text-slate-900">Teacher Workspace</h2>
-                  <p class="text-sm text-slate-500 mt-1 mb-5">Admin console for <strong>Karan Gautam, PGT Physics</strong> to manage practicals, batches, students, chapter notes & A4 PDFs.</p>
-
-                  <form id="teacher-login-form" class="space-y-3.5">
-                    <div>
-                      <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Authorized Teacher Email</label>
-                      <input id="teacher-login-email" type="email" value="${escapeHtml(uiState.teacherLoginEmail)}" placeholder="krngtm22@gmail.com" required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-slate-800" />
-                    </div>
-                    <div>
-                      <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Firebase Teacher Password</label>
-                      <input id="teacher-login-pass" type="password" value="${escapeHtml(uiState.teacherLoginPass)}" placeholder="Enter Firebase Auth password" required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-slate-800" />
-                    </div>
-                    <button type="submit" ${uiState.isLoggingInTeacher ? "disabled" : ""}
-                      class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white font-bold text-sm shadow-sm transition">
-                      ${uiState.isLoggingInTeacher ? "Verifying with Firebase..." : "Unlock Teacher Console →"}
-                    </button>
-                  </form>
-                </div>
-
-                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
-                  Secured by Firebase Authentication & Firestore Security Rules.
-                </div>
-              </div>
-
-              <!-- Gateway 3: Live Classroom Board -->
-              <div class="bg-gradient-to-b from-slate-900 to-slate-950 text-white rounded-2xl border border-slate-800 shadow-md p-6 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-4">
-                    <span class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-xl font-bold">📺</span>
-                    <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">Public Board</span>
-                  </div>
-                  <h2 class="text-xl font-extrabold text-white">Live Classroom Board</h2>
-                  <p class="text-sm text-slate-300 mt-1 mb-5">
-                    Projector-friendly smartboard view displaying real-time <strong>Submitted</strong> vs. <strong>Not Submitted</strong> student rosters for any batch.
-                  </p>
-
-                  <ul class="space-y-2.5 text-xs text-slate-300 mb-6">
-                    <li class="flex items-center gap-2">
-                      <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">✓</span>
-                      <span>Zero login required for smartboard display</span>
-                    </li>
-                    <li class="flex items-center gap-2">
-                      <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">✓</span>
-                      <span>Strict privacy: marks & remarks hidden</span>
-                    </li>
-                    <li class="flex items-center gap-2">
-                      <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">✓</span>
-                      <span>Updates automatically in real time</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <button data-action="open-classroom-board" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg transition">
-                  Launch Live Classroom Board →
-                </button>
-              </div>
-
-            </div>
-          </section>
+          </div>
         </main>
       `;
     }
@@ -2088,7 +2087,6 @@
 
       return `
         <div class="space-y-4">
-          <!-- Class Selector & Create/Rename Class Bar -->
           <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="font-extrabold text-base sm:text-lg text-slate-900">Study Notes Library (Visible on Home Page)</h2>
