@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>My Practical Pal — Karan Gautam, PGT Physics</title>
-  <meta name="description" content="My Practical Pal — CBSE Physics Lab Submission, Practical Syllabus, Notes & Live Classroom Tracker by Karan Gautam, PGT Physics." />
+  <title>My Physics Pal — Karan Gautam, PGT Physics</title>
+  <meta name="description" content="My Physics Pal — CBSE Physics Classroom Portal, Study Notes, Live Notice Board & Practical Tracker by Karan Gautam, PGT Physics." />
   <meta name="theme-color" content="#0f172a" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="My Practical Pal" />
+  <meta name="apple-mobile-web-app-title" content="My Physics Pal" />
 
   <!-- PWA App Icon & Inline Web App Manifest -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%23312e81'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='40' fill='none' stroke='%2338bdf8' stroke-width='4' stroke-dasharray='12 6'/%3E%3Cellipse cx='64' cy='64' rx='44' ry='16' transform='rotate(30 64 64)' fill='none' stroke='%23818cf8' stroke-width='4'/%3E%3Cellipse cx='64' cy='64' rx='44' ry='16' transform='rotate(-30 64 64)' fill='none' stroke='%2334d399' stroke-width='4'/%3E%3Ccircle cx='64' cy='64' r='9' fill='%23f8fafc'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Cellipse cx='64' cy='64' rx='44' ry='16' transform='rotate(30 64 64)' fill='none' stroke='%23818cf8' stroke-width='5'/%3E%3Cellipse cx='64' cy='64' rx='44' ry='16' transform='rotate(-30 64 64)' fill='none' stroke='%2334d399' stroke-width='5'/%3E%3Ccircle cx='64' cy='64' r='10' fill='%23f8fafc'/%3E%3C/svg%3E" />
-  <link rel="manifest" id="pwa-manifest-link" href="data:application/manifest+json,%7B%22name%22%3A%22My%20Practical%20Pal%22%2C%22short_name%22%3A%22PracticalPal%22%2C%22description%22%3A%22CBSE%20Physics%20Lab%20%26%20Practical%20Submission%20Portal%20by%20Karan%20Gautam%2C%20PGT%20Physics%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22orientation%22%3A%22portrait-primary%22%7D" />
+  <link rel="manifest" id="pwa-manifest-link" href="data:application/manifest+json,%7B%22name%22%3A%22My%20Physics%20Pal%22%2C%22short_name%22%3A%22PhysicsPal%22%2C%22description%22%3A%22CBSE%20Physics%20Classroom%2C%20Notes%20%26%20Practical%20Portal%20by%20Karan%20Gautam%2C%20PGT%20Physics%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22orientation%22%3A%22portrait-primary%22%7D" />
 
   <!-- Fonts & Tailwind CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -134,9 +134,9 @@
       try {
         const iconSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%230f172a'/><ellipse cx='256' cy='256' rx='176' ry='64' transform='rotate(30 256 256)' fill='none' stroke='%23818cf8' stroke-width='18'/><ellipse cx='256' cy='256' rx='176' ry='64' transform='rotate(-30 256 256)' fill='none' stroke='%2334d399' stroke-width='18'/><circle cx='256' cy='256' r='36' fill='%23f8fafc'/></svg>`;
         const manifestObj = {
-          name: "My Practical Pal",
-          short_name: "PracticalPal",
-          description: "CBSE Physics Lab & Practical Submission Portal by Karan Gautam, PGT Physics",
+          name: "My Physics Pal",
+          short_name: "PhysicsPal",
+          description: "CBSE Physics Classroom, Study Notes & Practical Portal by Karan Gautam, PGT Physics",
           start_url: window.location.href,
           display: "standalone",
           background_color: "#0f172a",
@@ -232,7 +232,7 @@
 
     function generateSamplePhysicsPDFDataUrl(title, aim, apparatus) {
       const items = [
-        { x: 40, y: 790, size: 13, bold: true, text: "MY PRACTICAL PAL - CBSE PHYSICS LABORATORY MANUAL" },
+        { x: 40, y: 790, size: 13, bold: true, text: "MY PHYSICS PAL - CBSE PHYSICS LABORATORY MANUAL" },
         { x: 40, y: 772, size: 10, bold: false, text: "Mentor: Karan Gautam, PGT Physics" },
         { x: 40, y: 754, size: 9, bold: false, text: "--------------------------------------------------------------------------------------------" },
         { x: 40, y: 734, size: 11, bold: true, text: ("EXPERIMENT: " + title).slice(0, 82) },
@@ -251,7 +251,7 @@
 
     function generateSampleChapterNotesPDFDataUrl(className, chapterTitle, summaryText) {
       const items = [
-        { x: 40, y: 790, size: 13, bold: true, text: "MY PRACTICAL PAL - CBSE PHYSICS CHAPTER STUDY NOTES" },
+        { x: 40, y: 790, size: 13, bold: true, text: "MY PHYSICS PAL - CBSE PHYSICS CHAPTER STUDY NOTES" },
         { x: 40, y: 772, size: 10, bold: false, text: `Prepared by: Karan Gautam, PGT Physics   |   Class: ${className}` },
         { x: 40, y: 754, size: 9, bold: false, text: "--------------------------------------------------------------------------------------------" },
         { x: 40, y: 734, size: 11.5, bold: true, text: ("CHAPTER: " + chapterTitle).slice(0, 82) },
@@ -301,7 +301,7 @@
       let y = 795;
 
       const addHeader = (pageNum) => {
-        currentItems.push({ x: 34, y: 800, size: 12.5, bold: true, text: "MY PRACTICAL PAL - EXPERIMENT SUBMISSION STATUS REPORT (A4)" });
+        currentItems.push({ x: 34, y: 800, size: 12.5, bold: true, text: "MY PHYSICS PAL - EXPERIMENT SUBMISSION STATUS REPORT (A4)" });
         currentItems.push({ x: 34, y: 784, size: 9.5, bold: false, text: `Mentor: Karan Gautam, PGT Physics   |   Batch: ${batch?.name || ""}   |   Date: ${printedDate} (Page ${pageNum})` });
         currentItems.push({ x: 34, y: 766, size: 10.5, bold: true, text: `Experiment: ${prac.title}`.slice(0, 88) });
         currentItems.push({ x: 34, y: 751, size: 9, bold: false, text: `Deadline: ${formatDeadlineDisplay(prac)}   |   Total: ${students.length}  |  Completed: ${completedCnt} (Late: ${lateCnt})  |  Pending/Absent: ${pendingCnt}` });
@@ -402,7 +402,7 @@
         <div style="font-family:'Inter', Arial, sans-serif; color:#0f172a;">
           <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:12px;">
             <div>
-              <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569;">My Practical Pal — Official Experiment Submission Status (A4)</div>
+              <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569;">My Physics Pal — Official Experiment Submission Status (A4)</div>
               <h1 style="font-size:17px; font-weight:800; margin:3px 0 0 0;">${escapeHtml(prac.title)}</h1>
               <p style="font-size:12px; margin:4px 0 0 0; color:#334155;">
                 Batch / Class: <strong>${escapeHtml(batch?.name || "")}</strong> &nbsp;|&nbsp;
@@ -522,6 +522,11 @@
 
       return {
         updatedAt: new Date().toISOString(),
+        announcement: {
+          text: "Welcome to My Physics Pal! Check the Study Notes section for Chapter 1 & Chapter 3 PDFs, and submit Practical records before the cutoff.",
+          tone: "info", // 'info' | 'warning' | 'urgent'
+          updatedAt: new Date().toISOString()
+        },
         batches: [
           { id: "batch-12a", name: "Class 12 - Sec A", academicYear: "2026-27" },
           { id: "batch-11a", name: "Class 11 - Sec A", academicYear: "2026-27" }
@@ -675,10 +680,11 @@
     const SESSION_KEY = "my_practical_pal_session_v2";
     const STATE_DOC_REF = doc(db, "my_practical_pal", "global_state");
 
-    let appData = ensureNotesArrays(loadCachedData());
+    let appData = ensureAppStructure(loadCachedData());
     let cloudEmptyOnServer = false;
     let currentTeacherUser = null;
-    let session = loadSession(); // { role: 'guest' | 'student' | 'teacher' | 'board', studentId?, batchId? }
+    // roles: 'guest' (Home 4-tile launcher) | 'board' | 'student_login' | 'student' | 'notes' | 'teacher_login' | 'teacher'
+    let session = loadSession();
 
     let syncState = {
       status: "connecting",
@@ -695,8 +701,8 @@
       teacherLoginPass: "",
       isLoggingInTeacher: false,
 
-      // Public Home Notes Browser state
-      homeNotesClassId: appData.notesClasses[0]?.id || "",
+      // Dedicated Notes Page state
+      notesViewClassId: appData.notesClasses[0]?.id || "",
 
       // Student states
       studentTab: "live", // 'live' | 'all'
@@ -727,7 +733,7 @@
       render();
     });
 
-    function ensureNotesArrays(data) {
+    function ensureAppStructure(data) {
       if (!data) data = createDefaultDemoData();
       if (!Array.isArray(data.notesClasses)) {
         data.notesClasses = [
@@ -738,6 +744,9 @@
       if (!Array.isArray(data.notesChapters)) {
         data.notesChapters = [];
       }
+      if (!data.announcement || typeof data.announcement !== "object") {
+        data.announcement = { text: "", tone: "info", updatedAt: "" };
+      }
       return data;
     }
 
@@ -747,7 +756,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.batches) && Array.isArray(parsed.students)) {
-            return ensureNotesArrays(parsed);
+            return ensureAppStructure(parsed);
           }
         }
       } catch (_) {}
@@ -830,7 +839,7 @@
     // Monitor Firebase Auth State
     onAuthStateChanged(auth, (user) => {
       currentTeacherUser = user;
-      if (user && session.role !== "teacher") {
+      if (user && (session.role === "teacher" || session.role === "teacher_login")) {
         saveSession({ role: "teacher" });
       } else if (!user && session.role === "teacher") {
         saveSession({ role: "guest" });
@@ -852,7 +861,7 @@
           cloudEmptyOnServer = false;
           const remote = snapshot.data();
           if (remote && Array.isArray(remote.batches)) {
-            appData = ensureNotesArrays(remote);
+            appData = ensureAppStructure(remote);
             saveCachedData(appData);
             if (!appData.batches.some((b) => b.id === uiState.teacherBatchId)) {
               uiState.teacherBatchId = appData.batches[0]?.id || "";
@@ -864,8 +873,8 @@
             if (!appData.batches.some((b) => b.id === uiState.boardBatchId)) {
               uiState.boardBatchId = appData.batches[0]?.id || "";
             }
-            if (!appData.notesClasses.some((c) => c.id === uiState.homeNotesClassId)) {
-              uiState.homeNotesClassId = appData.notesClasses[0]?.id || "";
+            if (!appData.notesClasses.some((c) => c.id === uiState.notesViewClassId)) {
+              uiState.notesViewClassId = appData.notesClasses[0]?.id || "";
             }
             if (!appData.notesClasses.some((c) => c.id === uiState.teacherNotesClassId)) {
               uiState.teacherNotesClassId = appData.notesClasses[0]?.id || "";
@@ -894,7 +903,7 @@
         return;
       }
 
-      const nextData = ensureNotesArrays(JSON.parse(JSON.stringify(appData)));
+      const nextData = ensureAppStructure(JSON.parse(JSON.stringify(appData)));
       mutatorFn(nextData);
       nextData.updatedAt = new Date().toISOString();
       nextData.updatedBy = currentTeacherUser.email;
@@ -917,7 +926,7 @@
 
     // Student Self-Service Password Update Dispatcher
     async function commitStudentPasswordChange(studentId, newPassword) {
-      const nextData = ensureNotesArrays(JSON.parse(JSON.stringify(appData)));
+      const nextData = ensureAppStructure(JSON.parse(JSON.stringify(appData)));
       const target = nextData.students.find((s) => s.id === studentId);
       if (!target) {
         showToast("Student record not found.", "error");
@@ -1034,28 +1043,6 @@
       return (appData.notesChapters || []).filter((n) => n.classId === classId);
     }
 
-    function computeGlobalStats() {
-      const totalStudents = appData.students.length;
-      const livePracticals = appData.practicals.filter((p) => p.isLive).length;
-      let totalExpected = 0;
-      let totalCompleted = 0;
-
-      appData.batches.forEach((b) => {
-        const bStudents = getBatchStudents(b.id);
-        const bPracs = getBatchPracticals(b.id);
-        totalExpected += bStudents.length * bPracs.length;
-        bPracs.forEach((p) => {
-          bStudents.forEach((s) => {
-            const sub = appData.submissions[getSubKey(p.id, s.id)];
-            if (sub && sub.status === "Completed") totalCompleted++;
-          });
-        });
-      });
-
-      const completionRate = totalExpected > 0 ? Math.round((totalCompleted / totalExpected) * 100) : 0;
-      return { totalStudents, livePracticals, totalCompleted, totalExpected, completionRate };
-    }
-
     function escapeHtml(str) {
       if (str === null || str === undefined) return "";
       return String(str)
@@ -1158,17 +1145,19 @@
         syncState.status === "connected"
           ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Cloud Synced
+              Synced
             </span>`
           : syncState.status === "connecting"
           ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30">
               <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-              Syncing...
+              Syncing
             </span>`
           : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-200 border border-rose-400/30">
               <span class="w-2 h-2 rounded-full bg-rose-400"></span>
               Offline
             </span>`;
+
+      const isSignedInAccount = session.role === "student" || session.role === "teacher";
 
       return `
         <header class="no-print sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg">
@@ -1194,7 +1183,7 @@
                   </div>
                 </div>
                 <div>
-                  <div class="font-extrabold text-base sm:text-lg tracking-tight leading-tight">My Practical Pal</div>
+                  <div class="font-extrabold text-base sm:text-lg tracking-tight leading-tight">My Physics Pal</div>
                   <div class="text-[11px] text-slate-400 font-medium leading-tight">Karan Gautam, PGT Physics</div>
                 </div>
               </button>
@@ -1206,13 +1195,13 @@
               ${
                 uiState.deferredInstallPrompt
                   ? `<button data-action="install-pwa" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow transition">
-                      Install App
+                      Install
                     </button>`
                   : ""
               }
 
               ${
-                session.role !== "guest"
+                isSignedInAccount
                   ? `<button data-action="logout" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-200 text-xs font-semibold transition">
                       Sign Out
                     </button>`
@@ -1255,15 +1244,134 @@
     }
 
     // =========================================================================
-    // 8. LANDING & LOGIN SCREEN
-    //    ORDERED TOP-TO-BOTTOM:
-    //      1. LIVE CLASSROOM BOARD
-    //      2. STUDENT LOGIN
-    //      3. PHYSICS CHAPTER NOTES & PDFs
-    //      4. TEACHER LOGIN / WORKSPACE
+    // 8. CLUTTER-FREE 4-TILE GATEWAY HOME PAGE
+    //    1. Live Classroom Board
+    //    2. Student Login
+    //    3. Study Notes
+    //    4. Teacher Login
     // =========================================================================
     function renderLandingView() {
-      const stats = computeGlobalStats();
+      const hasNotice = Boolean(appData.announcement?.text?.trim());
+
+      return `
+        <main class="flex-1 flex flex-col">
+          <!-- Compact Classroom Welcome Banner -->
+          <section class="hero-lab-bg text-white py-8 sm:py-11 px-4 sm:px-6 border-b border-slate-800">
+            <div class="max-w-4xl mx-auto relative z-10 text-center space-y-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">
+                <span>⚛ CBSE Senior Secondary Physics Classroom Portal</span>
+              </div>
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-300 to-emerald-400">My Physics Pal</span>
+              </h1>
+              <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+                Live class announcements, chapter study notes, and Physics lab practical records — mentored by <strong class="text-white">Karan Gautam, PGT Physics</strong>.
+              </p>
+            </div>
+          </section>
+
+          <!-- Clutter-Free 4 Gateway Options -->
+          <section class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 my-auto">
+            <div class="grid sm:grid-cols-2 gap-4 sm:gap-5">
+
+              <!-- Option 1: Live Classroom Board -->
+              <button type="button" data-action="nav-to" data-target="board"
+                class="group text-left bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 text-white rounded-2xl border border-slate-800 hover:border-emerald-400/60 p-6 shadow-md hover:shadow-xl transition flex flex-col justify-between gap-5">
+                <div class="flex items-start justify-between gap-3">
+                  <span class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-2xl font-bold">
+                    📺
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300">
+                    ${hasNotice ? "● Notice + Live Status" : "● Live Board"}
+                  </span>
+                </div>
+                <div>
+                  <h2 class="text-xl font-extrabold text-white group-hover:text-emerald-300 transition flex items-center justify-between">
+                    <span>Live Classroom Board</span>
+                    <span class="group-hover:translate-x-1 transition-transform">→</span>
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-300 mt-1.5">
+                    View important class announcements and real-time Submitted vs. Pending lab practical status.
+                  </p>
+                </div>
+              </button>
+
+              <!-- Option 2: Student Login -->
+              <button type="button" data-action="nav-to" data-target="student_login"
+                class="group text-left bg-white rounded-2xl border border-slate-200 hover:border-indigo-400 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between gap-5">
+                <div class="flex items-start justify-between gap-3">
+                  <span class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center text-2xl font-bold">
+                    🎓
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-indigo-50 text-indigo-700">
+                    Student Portal
+                  </span>
+                </div>
+                <div>
+                  <h2 class="text-xl font-extrabold text-slate-900 group-hover:text-indigo-600 transition flex items-center justify-between">
+                    <span>Student Login</span>
+                    <span class="group-hover:translate-x-1 transition-transform">→</span>
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+                    Sign in with Roll Number & Password to check practical status, lab manuals & teacher remarks.
+                  </p>
+                </div>
+              </button>
+
+              <!-- Option 3: Study Notes -->
+              <button type="button" data-action="nav-to" data-target="notes"
+                class="group text-left bg-white rounded-2xl border border-slate-200 hover:border-sky-400 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between gap-5">
+                <div class="flex items-start justify-between gap-3">
+                  <span class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 border border-sky-100 flex items-center justify-center text-2xl font-bold">
+                    📚
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-sky-50 text-sky-700">
+                    ${(appData.notesChapters || []).length} Chapter PDFs
+                  </span>
+                </div>
+                <div>
+                  <h2 class="text-xl font-extrabold text-slate-900 group-hover:text-sky-600 transition flex items-center justify-between">
+                    <span>Study Notes</span>
+                    <span class="group-hover:translate-x-1 transition-transform">→</span>
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+                    Select Class 11 or Class 12 to view and download chapter-wise Physics PDF notes.
+                  </p>
+                </div>
+              </button>
+
+              <!-- Option 4: Teacher Login -->
+              <button type="button" data-action="nav-to" data-target="teacher_login"
+                class="group text-left bg-white rounded-2xl border border-slate-200 hover:border-slate-500 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between gap-5">
+                <div class="flex items-start justify-between gap-3">
+                  <span class="w-12 h-12 rounded-2xl bg-slate-900 text-sky-400 flex items-center justify-center text-2xl font-bold">
+                    🔒
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-slate-100 text-slate-700">
+                    Admin Console
+                  </span>
+                </div>
+                <div>
+                  <h2 class="text-xl font-extrabold text-slate-900 group-hover:text-slate-700 transition flex items-center justify-between">
+                    <span>Teacher Login</span>
+                    <span class="group-hover:translate-x-1 transition-transform">→</span>
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+                    Manage live notices, practicals, student rosters, remarks, study notes & A4 PDF reports.
+                  </p>
+                </div>
+              </button>
+
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    // =========================================================================
+    // 8B. DEDICATED STUDENT LOGIN SCREEN
+    // =========================================================================
+    function renderStudentLoginView() {
       const batchOptions = appData.batches
         .map(
           (b) =>
@@ -1271,290 +1379,201 @@
         )
         .join("");
 
-      const notesClasses = appData.notesClasses || [];
-      const activeNotesClass = notesClasses.find((c) => c.id === uiState.homeNotesClassId) || notesClasses[0];
-      const activeChapters = activeNotesClass ? getClassNotesChapters(activeNotesClass.id) : [];
-
       return `
-        <main class="flex-1">
-          <!-- Hero Welcome Banner -->
-          <section class="hero-lab-bg text-white py-9 sm:py-12 px-4 sm:px-6 border-b border-slate-800">
-            <div class="max-w-5xl mx-auto relative z-10">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold mb-4">
-                <span>⚛ CBSE Senior Secondary Physics Laboratory & Study Notes Portal</span>
-              </div>
+        <main class="flex-1 max-w-lg w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+          ${renderPageBackBar("Back to Home", "Student Portal")}
 
-              <div class="grid lg:grid-cols-12 gap-7 items-center">
-                <div class="lg:col-span-7 space-y-3.5">
-                  <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                    Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-300 to-emerald-400">My Practical Pal</span>
-                  </h1>
-                  <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-                    "Precision in observation, clarity in analysis, and discipline in submission form the foundation of experimental Physics. Track your lab experiments, download chapter notes & manuals, and check your submission remarks."
-                  </p>
-                  <div class="pt-1 flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center font-extrabold text-slate-950 text-base shadow-lg">
-                      KG
-                    </div>
-                    <div>
-                      <div class="font-bold text-white text-base">Karan Gautam</div>
-                      <div class="text-xs text-sky-300 font-semibold tracking-wide uppercase">PGT Physics • Lab Mentor & Coordinator</div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Live Synced Class Highlights -->
-                <div class="lg:col-span-5">
-                  <div class="bg-slate-900/80 backdrop-blur-md border border-slate-700/80 rounded-2xl p-5 shadow-2xl space-y-4">
-                    <div class="flex items-center justify-between">
-                      <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Live Synced Lab Overview</span>
-                      <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
-                        ● Firebase Cloud
-                      </span>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-3">
-                      <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 text-center">
-                        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 tabular-nums">${stats.completionRate}%</div>
-                        <div class="text-[11px] text-slate-400 font-medium mt-0.5">Completion</div>
-                      </div>
-                      <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 text-center">
-                        <div class="text-2xl sm:text-3xl font-extrabold text-sky-400 tabular-nums">${stats.livePracticals}</div>
-                        <div class="text-[11px] text-slate-400 font-medium mt-0.5">Active Exp.</div>
-                      </div>
-                      <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 text-center">
-                        <div class="text-2xl sm:text-3xl font-extrabold text-indigo-300 tabular-nums">${(appData.notesChapters || []).length}</div>
-                        <div class="text-[11px] text-slate-400 font-medium mt-0.5">Notes PDFs</div>
-                      </div>
-                    </div>
-
-                    <div>
-                      <div class="flex justify-between text-xs text-slate-400 mb-1">
-                        <span>Overall Submission Progress</span>
-                        <span class="font-mono text-slate-200">${stats.totalCompleted} / ${stats.totalExpected} Records</span>
-                      </div>
-                      <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 rounded-full transition-all duration-500" style="width:${stats.completionRate}%"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl font-bold">🎓</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Student Login</span>
             </div>
-          </section>
+            <h1 class="text-2xl font-extrabold text-slate-900">Sign In to Student Portal</h1>
+            <p class="text-sm text-slate-500 mt-1 mb-6">
+              Enter your Class, Roll Number, and Personal Password to view your practicals, lab manuals, and teacher remarks.
+            </p>
 
-          <!-- ORDERED PORTAL STACK -->
-          <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
-
-            <!-- 1. LIVE CLASSROOM BOARD (TOP) -->
-            <section id="home-live-board-section" class="bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 text-white rounded-2xl border border-slate-800 shadow-lg p-6 sm:p-7">
-              <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div class="space-y-2.5 max-w-2xl">
-                  <div class="flex items-center gap-2.5">
-                    <span class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-lg font-bold">📺</span>
-                    <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">
-                      ● Live Public Board • No Password Needed
-                    </span>
-                  </div>
-                  <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Live Classroom Board</h2>
-                  <p class="text-sm text-slate-300 leading-relaxed">
-                    Smartboard & quick-check roster showing real-time <strong>Submitted</strong> vs. <strong>Not Submitted</strong> student status for any batch. Marks & private remarks remain strictly hidden.
-                  </p>
-                </div>
-
-                <div class="shrink-0">
-                  <button data-action="open-classroom-board" class="w-full md:w-auto px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg transition">
-                    Launch Live Classroom Board →
-                  </button>
-                </div>
+            <form id="student-login-form" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Select Class / Batch</label>
+                <select id="stu-login-batch" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-indigo-500">
+                  ${batchOptions}
+                </select>
               </div>
-            </section>
-
-            <!-- 2. STUDENT LOGIN (SECOND) -->
-            <section id="home-student-login-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7">
-              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-                <div class="flex items-center gap-3">
-                  <span class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl font-bold">🎓</span>
-                  <div>
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Student Portal</span>
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Student Login</h2>
-                  </div>
-                </div>
-                <div class="flex items-center gap-2 text-xs">
-                  <span class="text-slate-500">Demo: Roll <strong>101</strong> / <strong>phy101</strong></span>
-                  <button type="button" data-action="fill-demo-student" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-bold">
-                    Quick Fill
-                  </button>
-                </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Roll Number (Login ID)</label>
+                <input id="stu-login-roll" type="text" value="${escapeHtml(uiState.studentLoginRoll)}" placeholder="e.g. 101" required
+                  class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-indigo-500" />
               </div>
-
-              <p class="text-sm text-slate-500 mb-5">
-                Log in with your Class, Roll Number, and Personal Password to view your practical submission status, download lab manuals, read private teacher remarks, or update your password.
-              </p>
-
-              <form id="student-login-form" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-end">
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Select Class / Batch</label>
-                  <select id="stu-login-batch" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-indigo-500">
-                    ${batchOptions}
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Roll Number (Login ID)</label>
-                  <input id="stu-login-roll" type="text" value="${escapeHtml(uiState.studentLoginRoll)}" placeholder="e.g. 101" required
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-indigo-500" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Personal Password</label>
-                  <input id="stu-login-pass" type="password" value="${escapeHtml(uiState.studentLoginPass)}" placeholder="Enter password" required
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-indigo-500" />
-                </div>
-                <div>
-                  <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
-                    Enter Student Dashboard →
-                  </button>
-                </div>
-              </form>
-            </section>
-
-            <!-- 3. STUDY NOTES SECTION (THIRD) -->
-            <section id="home-notes-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-              <div class="bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-950 text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 text-[11px] font-extrabold uppercase tracking-wider mb-1.5">
-                    📚 Open Student Study Library
-                  </div>
-                  <h2 class="text-xl sm:text-2xl font-extrabold">Physics Chapter Notes & PDFs</h2>
-                  <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Select your Class below to view and download chapter-wise PDF notes uploaded by <strong>Karan Gautam, PGT Physics</strong>.</p>
-                </div>
-
-                ${
-                  notesClasses.length > 0
-                    ? `<div class="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-xl border border-slate-700">
-                        ${notesClasses
-                          .map(
-                            (cls) => `
-                          <button type="button" data-action="select-home-notes-class" data-id="${escapeHtml(cls.id)}"
-                            class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition ${
-                              activeNotesClass?.id === cls.id
-                                ? "bg-sky-500 text-slate-950 shadow"
-                                : "text-slate-300 hover:bg-slate-800"
-                            }">
-                            ${escapeHtml(cls.name)}
-                          </button>`
-                          )
-                          .join("")}
-                      </div>`
-                    : ""
-                }
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Personal Password</label>
+                <input id="stu-login-pass" type="password" value="${escapeHtml(uiState.studentLoginPass)}" placeholder="Enter assigned password" required
+                  class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-indigo-500" />
               </div>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
+                Enter Student Dashboard →
+              </button>
+            </form>
 
-              <div class="p-5 sm:p-6">
-                ${
-                  notesClasses.length === 0
-                    ? `<div class="text-center py-8 text-slate-500 text-sm">No classes added to the Notes section yet.</div>`
-                    : activeChapters.length === 0
-                    ? `<div class="text-center py-8 text-slate-500 text-sm">
-                        No chapter notes uploaded for <strong>${escapeHtml(activeNotesClass.name)}</strong> yet. Check back soon!
-                      </div>`
-                    : `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        ${activeChapters
-                          .map(
-                            (note, i) => `
-                          <div class="rounded-2xl border border-slate-200 hover:border-indigo-300 bg-slate-50/70 hover:bg-white p-4 flex flex-col justify-between gap-4 transition shadow-2xs hover:shadow-md">
-                            <div class="space-y-2">
-                              <div class="flex items-center justify-between gap-2">
-                                <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[11px] font-extrabold">
-                                  ${escapeHtml(activeNotesClass.name)}
-                                </span>
-                                <span class="font-mono text-[11px] font-bold text-slate-400">#${i + 1}</span>
-                              </div>
-                              <h3 class="font-extrabold text-base text-slate-900 leading-snug">${escapeHtml(note.chapterName)}</h3>
-                              ${
-                                note.description
-                                  ? `<p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(note.description)}</p>`
-                                  : ""
-                              }
-                            </div>
-
-                            <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2">
-                              ${
-                                note.pdfUrl
-                                  ? `<button type="button" data-action="download-note-pdf" data-id="${escapeHtml(note.id)}"
-                                      class="w-full py-2.5 px-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-xs transition flex items-center justify-center gap-1.5">
-                                      <span>📥 Download Notes PDF</span>
-                                    </button>`
-                                  : `<span class="text-xs text-slate-400 italic">PDF coming soon</span>`
-                              }
-                            </div>
-                          </div>`
-                          )
-                          .join("")}
-                      </div>`
-                }
-              </div>
-            </section>
-
-            <!-- 4. TEACHER LOGIN / WORKSPACE (FOURTH) -->
-            <section id="home-teacher-login-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7">
-              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-                <div class="flex items-center gap-3">
-                  <span class="w-11 h-11 rounded-xl bg-slate-900 text-sky-400 flex items-center justify-center text-xl font-bold">🔒</span>
-                  <div>
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Firebase Auth Admin</span>
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Teacher Login</h2>
-                  </div>
-                </div>
-                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
-                  Karan Gautam, PGT Physics
-                </span>
-              </div>
-
-              <p class="text-sm text-slate-500 mb-5">
-                Authorized administration console to manage practicals, deadlines, lab manual PDFs, batches, student rosters, remarks, chapter notes, and A4 status reports.
-              </p>
-
-              <form id="teacher-login-form" class="grid sm:grid-cols-3 gap-3.5 items-end">
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Authorized Teacher Email</label>
-                  <input id="teacher-login-email" type="email" value="${escapeHtml(uiState.teacherLoginEmail)}" placeholder="krngtm22@gmail.com" required
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-slate-800" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Firebase Teacher Password</label>
-                  <input id="teacher-login-pass" type="password" value="${escapeHtml(uiState.teacherLoginPass)}" placeholder="Enter Firebase Auth password" required
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-slate-800" />
-                </div>
-                <div>
-                  <button type="submit" ${uiState.isLoggingInTeacher ? "disabled" : ""}
-                    class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white font-bold text-sm shadow-sm transition">
-                    ${uiState.isLoggingInTeacher ? "Verifying with Firebase..." : "Unlock Teacher Console →"}
-                  </button>
-                </div>
-              </form>
-            </section>
-
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span class="text-slate-500">Demo: Roll <strong>101</strong> / <strong>phy101</strong></span>
+              <button type="button" data-action="fill-demo-student" class="text-indigo-600 hover:text-indigo-800 font-bold underline">
+                Quick Fill Demo
+              </button>
+            </div>
           </div>
         </main>
       `;
     }
 
     // =========================================================================
-    // 9. TEACHER WORKSPACE — THREE-SECTION CONSOLE:
+    // 8C. DEDICATED STUDY NOTES PAGE (CLASS FILTER + CHAPTER PDF DOWNLOADS)
+    // =========================================================================
+    function renderPublicNotesView() {
+      const notesClasses = appData.notesClasses || [];
+      const activeNotesClass = notesClasses.find((c) => c.id === uiState.notesViewClassId) || notesClasses[0];
+      const activeChapters = activeNotesClass ? getClassNotesChapters(activeNotesClass.id) : [];
+
+      return `
+        <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+          ${renderPageBackBar("Back to Home", "Open Study Library")}
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-950 text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 text-[11px] font-extrabold uppercase tracking-wider mb-1.5">
+                  📚 Physics Study Notes
+                </div>
+                <h1 class="text-xl sm:text-2xl font-extrabold">Chapter Notes & PDF Downloads</h1>
+                <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Select your Class below to download chapter-wise notes prepared by <strong>Karan Gautam, PGT Physics</strong>.</p>
+              </div>
+
+              ${
+                notesClasses.length > 0
+                  ? `<div class="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-xl border border-slate-700">
+                      ${notesClasses
+                        .map(
+                          (cls) => `
+                        <button type="button" data-action="select-notes-view-class" data-id="${escapeHtml(cls.id)}"
+                          class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition ${
+                            activeNotesClass?.id === cls.id
+                              ? "bg-sky-500 text-slate-950 shadow"
+                              : "text-slate-300 hover:bg-slate-800"
+                          }">
+                          ${escapeHtml(cls.name)}
+                        </button>`
+                        )
+                        .join("")}
+                    </div>`
+                  : ""
+              }
+            </div>
+
+            <div class="p-5 sm:p-6">
+              ${
+                notesClasses.length === 0
+                  ? `<div class="text-center py-10 text-slate-500 text-sm">No classes added to Study Notes yet.</div>`
+                  : activeChapters.length === 0
+                  ? `<div class="text-center py-10 text-slate-500 text-sm">
+                      No chapter notes uploaded for <strong>${escapeHtml(activeNotesClass.name)}</strong> yet. Check back soon!
+                    </div>`
+                  : `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                      ${activeChapters
+                        .map(
+                          (note, i) => `
+                        <div class="rounded-2xl border border-slate-200 hover:border-indigo-300 bg-slate-50/70 hover:bg-white p-4 flex flex-col justify-between gap-4 transition shadow-2xs hover:shadow-md">
+                          <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                              <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[11px] font-extrabold">
+                                ${escapeHtml(activeNotesClass.name)}
+                              </span>
+                              <span class="font-mono text-[11px] font-bold text-slate-400">#${i + 1}</span>
+                            </div>
+                            <h3 class="font-extrabold text-base text-slate-900 leading-snug">${escapeHtml(note.chapterName)}</h3>
+                            ${
+                              note.description
+                                ? `<p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(note.description)}</p>`
+                                : ""
+                            }
+                          </div>
+
+                          <div class="pt-2 border-t border-slate-200/80">
+                            ${
+                              note.pdfUrl
+                                ? `<button type="button" data-action="download-note-pdf" data-id="${escapeHtml(note.id)}"
+                                    class="w-full py-2.5 px-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-xs transition flex items-center justify-center gap-1.5">
+                                    <span>📥 Download Notes PDF</span>
+                                  </button>`
+                                : `<span class="text-xs text-slate-400 italic">PDF coming soon</span>`
+                            }
+                          </div>
+                        </div>`
+                        )
+                        .join("")}
+                    </div>`
+              }
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    // =========================================================================
+    // 8D. DEDICATED TEACHER LOGIN SCREEN
+    // =========================================================================
+    function renderTeacherLoginView() {
+      return `
+        <main class="flex-1 max-w-lg w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+          ${renderPageBackBar("Back to Home", "Teacher Administration")}
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-slate-900 text-sky-400 flex items-center justify-center text-2xl font-bold">🔒</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Firebase Auth</span>
+            </div>
+            <h1 class="text-2xl font-extrabold text-slate-900">Teacher Console Login</h1>
+            <p class="text-sm text-slate-500 mt-1 mb-6">
+              Sign in as <strong>Karan Gautam, PGT Physics</strong> to publish live announcements, manage practicals, batches, student rosters, and study notes.
+            </p>
+
+            <form id="teacher-login-form" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Authorized Teacher Email</label>
+                <input id="teacher-login-email" type="email" value="${escapeHtml(uiState.teacherLoginEmail)}" placeholder="krngtm22@gmail.com" required
+                  class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-slate-800" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Firebase Teacher Password</label>
+                <input id="teacher-login-pass" type="password" value="${escapeHtml(uiState.teacherLoginPass)}" placeholder="Enter Firebase Auth password" required
+                  class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-slate-800" />
+              </div>
+              <button type="submit" ${uiState.isLoggingInTeacher ? "disabled" : ""}
+                class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white font-extrabold text-sm shadow transition">
+                ${uiState.isLoggingInTeacher ? "Verifying with Firebase..." : "Unlock Teacher Console →"}
+              </button>
+            </form>
+          </div>
+        </main>
+      `;
+    }
+
+    // =========================================================================
+    // 9. TEACHER WORKSPACE — LIVE NOTICE EDITOR + 3 SECTIONS:
     //    1. PRACTICALS & EXPERIMENTS (+ DEDICATED PRACTICAL PAGE + A4 PDF)
     //    2. BATCHES & STUDENTS
     //    3. STUDY NOTES (CLASSES + CHAPTERS + PDFs)
     // =========================================================================
     function renderTeacherWorkspaceView() {
       if (!currentTeacherUser) {
-        saveSession({ role: "guest" });
-        return renderLandingView();
+        saveSession({ role: "teacher_login" });
+        return renderTeacherLoginView();
       }
 
       const batchId = uiState.teacherBatchId || appData.batches[0]?.id;
       const batch = appData.batches.find((b) => b.id === batchId) || appData.batches[0];
       const students = batch ? getBatchStudents(batch.id) : [];
       const practicals = batch ? getBatchPracticals(batch.id) : [];
+      const notice = appData.announcement || { text: "", tone: "info" };
 
       const activePractical = uiState.activePracticalId
         ? practicals.find((p) => p.id === uiState.activePracticalId)
@@ -1578,7 +1597,7 @@
               <div>
                 <div class="text-xs font-extrabold uppercase tracking-wider text-sky-300">First-Time Cloud Setup</div>
                 <h2 class="text-base sm:text-lg font-extrabold mt-0.5">Your Firestore Database is Ready!</h2>
-                <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Seed the sample Class 11 & Class 12 CBSE Physics dataset (including sample Chapter Notes) to your cloud database.</p>
+                <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Seed the sample Class 11 & Class 12 CBSE Physics dataset (including Chapter Notes & Live Notice) to your cloud database.</p>
               </div>
               <button data-action="seed-cloud-data" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow shrink-0">
                 ☁ Seed Demo Data to Cloud
@@ -1586,6 +1605,44 @@
             </div>`
               : ""
           }
+
+          <!-- Global Live Classroom Notice Editor (Applies to All Classes on Live Board) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase bg-amber-100 text-amber-800 border border-amber-300">
+                  📢 Live Board Notice (All Classes)
+                </span>
+                ${
+                  notice.text?.trim()
+                    ? `<span class="text-xs font-bold text-emerald-700">● Currently Live</span>`
+                    : `<span class="text-xs text-slate-400">No notice active</span>`
+                }
+              </div>
+
+              ${
+                notice.text?.trim()
+                  ? `<button type="button" data-action="clear-live-notice" class="text-xs font-bold text-rose-600 hover:underline">
+                      Clear Notice
+                    </button>`
+                  : ""
+              }
+            </div>
+
+            <form id="teacher-notice-form" class="flex flex-col sm:flex-row gap-2.5">
+              <select name="tone" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-extrabold text-slate-800 shrink-0">
+                <option value="info" ${notice.tone === "info" ? "selected" : ""}>🔵 Info Notice</option>
+                <option value="warning" ${notice.tone === "warning" ? "selected" : ""}>🟠 Important</option>
+                <option value="urgent" ${notice.tone === "urgent" ? "selected" : ""}>🔴 Urgent / Exam</option>
+              </select>
+              <input type="text" name="text" value="${escapeHtml(notice.text || "")}"
+                placeholder="Type an important announcement for all classes on the Live Classroom Board..."
+                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-xs shrink-0">
+                Publish to Live Board
+              </button>
+            </form>
+          </div>
 
           <!-- Top Teacher Console Header & Batch Switcher -->
           <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
@@ -1622,7 +1679,7 @@
                     </div>
                   </div>`
                 : `<div class="text-xs font-bold px-3 py-2 rounded-xl bg-sky-50 text-sky-800 border border-sky-200">
-                    📚 Notes published here appear directly on the Home Page
+                    📚 Notes published here appear in the Study Notes section
                   </div>`
             }
           </div>
@@ -2089,8 +2146,8 @@
         <div class="space-y-4">
           <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="font-extrabold text-base sm:text-lg text-slate-900">Study Notes Library (Visible on Home Page)</h2>
-              <p class="text-xs sm:text-sm text-slate-500">Add a Class (e.g., Class 11 Physics, Class 12 Physics) and upload chapter-wise PDF notes that students can access directly.</p>
+              <h2 class="font-extrabold text-base sm:text-lg text-slate-900">Study Notes Library</h2>
+              <p class="text-xs sm:text-sm text-slate-500">Add a Class (e.g., Class 11 Physics, Class 12 Physics) and upload chapter-wise PDF notes for students.</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
@@ -2137,7 +2194,7 @@
             <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 class="font-extrabold text-base text-slate-900">Chapters in ${escapeHtml(activeClass.name)} (${chapters.length})</h3>
-                <p class="text-xs text-slate-500">Students can download these chapter PDFs directly from the Home Page.</p>
+                <p class="text-xs text-slate-500">Students can download these chapter PDFs from the Study Notes section.</p>
               </div>
               <button data-action="open-add-note-chapter" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow">
                 + Add Chapter & Notes PDF
@@ -2322,7 +2379,7 @@
         <div class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
           <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
             <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
-              <h3 class="font-extrabold text-base">${isEdit ? "Rename Notes Class" : "Add Class to Notes Section"}</h3>
+              <h3 class="font-extrabold text-base">${isEdit ? "Rename Notes Class" : "Add Class to Study Notes"}</h3>
               <button data-action="close-note-class-modal" class="text-slate-400 hover:text-white p-1">✕</button>
             </div>
             <form id="note-class-form" class="p-5 space-y-4">
@@ -2376,7 +2433,7 @@
 
               <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-extrabold uppercase text-slate-800">📄 Chapter Notes PDF (Accessible to Students on Home Page)</span>
+                  <span class="text-xs font-extrabold uppercase text-slate-800">📄 Chapter Notes PDF (Students Can Download Only)</span>
                   ${
                     item.pdfUrl
                       ? `<button type="button" data-action="remove-note-modal-pdf" class="text-xs font-bold text-rose-600 hover:underline">Remove PDF</button>`
@@ -2625,7 +2682,7 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <button data-action="go-home" class="px-3.5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-xs font-extrabold transition">
+              <button data-action="nav-to" data-target="notes" class="px-3.5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-xs font-extrabold transition">
                 📚 Study Notes
               </button>
               <button data-action="open-student-change-pass" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs font-extrabold transition flex items-center gap-1.5">
@@ -2810,13 +2867,14 @@
     }
 
     // =========================================================================
-    // 12. LIVE CLASSROOM BOARD (PUBLIC SMARTBOARD VIEW)
+    // 12. LIVE CLASSROOM BOARD (WITH GLOBAL IMPORTANT NOTICE + ROSTER)
     // =========================================================================
     function renderClassroomBoardView() {
       const batchId = uiState.boardBatchId || appData.batches[0]?.id;
       const batch = appData.batches.find((b) => b.id === batchId) || appData.batches[0];
       const practicals = batch ? getBatchPracticals(batch.id) : [];
       const students = batch ? getBatchStudents(batch.id) : [];
+      const notice = appData.announcement || { text: "", tone: "info" };
 
       let selectedPrac = practicals.find((p) => p.id === uiState.boardPracticalId) || practicals.find((p) => p.isLive) || practicals[0];
 
@@ -2834,6 +2892,20 @@
         });
       }
 
+      const noticeBannerStyle =
+        notice.tone === "urgent"
+          ? "bg-rose-950/90 border-rose-500/60 text-rose-100"
+          : notice.tone === "warning"
+          ? "bg-amber-950/90 border-amber-500/60 text-amber-100"
+          : "bg-indigo-950/90 border-sky-500/50 text-sky-100";
+
+      const noticeTagStyle =
+        notice.tone === "urgent"
+          ? "bg-rose-500 text-white"
+          : notice.tone === "warning"
+          ? "bg-amber-400 text-slate-950"
+          : "bg-sky-400 text-slate-950";
+
       return `
         <main class="flex-1 bg-slate-950 text-white px-4 sm:px-6 py-5">
           <div class="max-w-7xl mx-auto space-y-5">
@@ -2846,13 +2918,30 @@
               <span class="text-xs text-emerald-400 font-bold">● Live Classroom Board</span>
             </div>
 
+            ${
+              notice.text?.trim()
+                ? `
+              <div class="rounded-2xl border p-4 sm:p-5 shadow-xl ${noticeBannerStyle} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider ${noticeTagStyle}">
+                      📢 Important Notice • All Classes
+                    </span>
+                    <span class="text-[11px] opacity-75">Karan Gautam, PGT Physics</span>
+                  </div>
+                  <p class="text-sm sm:text-lg font-bold leading-snug pt-1">${escapeHtml(notice.text)}</p>
+                </div>
+              </div>`
+                : ""
+            }
+
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <div class="flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Live Classroom Projector Board • Privacy Protected</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Live Practical Submission Status • Privacy Protected</span>
                 </div>
-                <h1 class="text-xl sm:text-2xl font-extrabold mt-1">Physics Lab Submission Status</h1>
+                <h1 class="text-xl sm:text-2xl font-extrabold mt-1">Class Practical Roster</h1>
               </div>
 
               <div class="flex flex-wrap items-center gap-2.5">
@@ -2949,8 +3038,14 @@
       let mainContent = "";
       if (session.role === "student") {
         mainContent = renderStudentDashboardView();
+      } else if (session.role === "student_login") {
+        mainContent = renderStudentLoginView();
+      } else if (session.role === "notes") {
+        mainContent = renderPublicNotesView();
       } else if (session.role === "teacher") {
         mainContent = renderTeacherWorkspaceView();
+      } else if (session.role === "teacher_login") {
+        mainContent = currentTeacherUser ? renderTeacherWorkspaceView() : renderTeacherLoginView();
       } else if (session.role === "board") {
         mainContent = renderClassroomBoardView();
       } else {
@@ -2961,7 +3056,7 @@
         ${renderTopHeader()}
         ${mainContent}
         <footer class="no-print bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500 mt-auto">
-          <strong>My Practical Pal</strong> • CBSE Physics Lab & Notes Portal by <strong>Karan Gautam, PGT Physics</strong>
+          <strong>My Physics Pal</strong> • CBSE Physics Classroom, Notes & Practical Portal by <strong>Karan Gautam, PGT Physics</strong>
         </footer>
         ${renderConfirmDialog()}
       `;
@@ -3053,6 +3148,25 @@
             render();
             showToast("Firebase Teacher Login failed: " + (err.message || "Invalid credentials"), "error");
           }
+        });
+      }
+
+      // Teacher Live Notice Form
+      const noticeForm = document.getElementById("teacher-notice-form");
+      if (noticeForm) {
+        noticeForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fd = new FormData(noticeForm);
+          const tone = String(fd.get("tone") || "info");
+          const text = String(fd.get("text") || "").trim();
+
+          commitCloudChange((data) => {
+            data.announcement = {
+              text,
+              tone,
+              updatedAt: new Date().toISOString()
+            };
+          }, text ? "Notice published to Live Classroom Board" : "Notice cleared");
         });
       }
 
@@ -3269,7 +3383,7 @@
               const newId = "nclass-" + Date.now();
               data.notesClasses.push({ id: newId, name });
               uiState.teacherNotesClassId = newId;
-              uiState.homeNotesClassId = newId;
+              uiState.notesViewClassId = newId;
             }, `Added Notes class "${name}"`);
           }
           uiState.noteClassModal = null;
@@ -3481,6 +3595,18 @@
           render();
           break;
 
+        case "nav-to": {
+          const target = btn.getAttribute("data-target");
+          pushViewHistory();
+          if (target === "teacher_login" && currentTeacherUser) {
+            saveSession({ role: "teacher" });
+          } else {
+            saveSession({ role: target });
+          }
+          render();
+          break;
+        }
+
         case "logout":
           if (currentTeacherUser) {
             await signOut(auth).catch(() => {});
@@ -3499,8 +3625,8 @@
           }
           break;
 
-        case "select-home-notes-class":
-          uiState.homeNotesClassId = btn.getAttribute("data-id");
+        case "select-notes-view-class":
+          uiState.notesViewClassId = btn.getAttribute("data-id");
           render();
           break;
 
@@ -3512,12 +3638,6 @@
           uiState.studentLoginBatchId = appData.batches[0]?.id || "batch-12a";
           uiState.studentLoginRoll = "101";
           uiState.studentLoginPass = "phy101";
-          render();
-          break;
-
-        case "open-classroom-board":
-          pushViewHistory();
-          saveSession({ role: "board" });
           render();
           break;
 
@@ -3547,6 +3667,12 @@
 
         case "download-exp-a4-pdf":
           downloadExperimentStatusA4Pdf(btn.getAttribute("data-id"));
+          break;
+
+        case "clear-live-notice":
+          commitCloudChange((data) => {
+            data.announcement = { text: "", tone: "info", updatedAt: new Date().toISOString() };
+          }, "Live notice cleared");
           break;
 
         case "seed-cloud-data": {
@@ -3638,7 +3764,7 @@
                 data.notesClasses = data.notesClasses.filter((c) => c.id !== targetId);
                 data.notesChapters = data.notesChapters.filter((n) => n.classId !== targetId);
                 uiState.teacherNotesClassId = data.notesClasses[0]?.id || "";
-                uiState.homeNotesClassId = data.notesClasses[0]?.id || "";
+                uiState.notesViewClassId = data.notesClasses[0]?.id || "";
               }, `Deleted ${cls.name}`);
             }
           };
